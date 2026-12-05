@@ -1,5 +1,5 @@
 ﻿@using DataGg.Web.Services
-@using MoreLinq
+@using DataGg.Web.Charts
 @inject CacheManager CacheManager
 @{
     var dataCategories = CacheManager.DataCategories.IsCached ?
@@ -7,28 +7,22 @@
         null;
 }
 
-
 @if (dataCategories != null)
 {
-    @foreach (var group in dataCategories.Batch(3))
-    {
-        <div class="row">
-            @foreach (var dc in group)
-            {
-                <div class="col-sm-4 col-md-4">
-                    <a href="/Charts/@dc.Stub" class="category">
-                        <div class="category-image @dc.Image"></div>
-                        <div class="category-detail">
-                            <h3><strong>@dc.Name</strong></h3>
-                            <p>@dc.Desc</p>
-                        </div>
-                    </a>
-                </div>
-            }
-        </div>
-    }
+    <div class="grid grid-3">
+        @foreach (var dc in dataCategories.Where(c => ChartPages.Find(c.Stub) != null))
+        {
+            <a href="/Charts/@dc.Stub" class="category">
+                <span class="category-image @dc.Image" aria-hidden="true"></span>
+                <span>
+                    <h3>@dc.Name</h3>
+                    <p>@dc.Desc</p>
+                </span>
+            </a>
+        }
+    </div>
 }
 else
 {
-    <p>Website still building. Stand by.</p>
+    <p class="notice">The data is still loading. Please check back in a moment.</p>
 }

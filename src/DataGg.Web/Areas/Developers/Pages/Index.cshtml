@@ -1,12 +1,12 @@
-﻿@page "/Developers/{Stub}"
+@page "/Developers/{Stub}"
 @model DataGg.Web.Areas.Developers.Pages.IndexModel
 @{
 }
 
 <h2>@Model.DataCategory.Name</h2>
 
-<div class="table-responsive">
-    <table class="table table-striped">
+<div class="table-wrap">
+    <table>
         <thead>
         <tr>
             <th scope="col">API</th>
@@ -33,9 +33,7 @@
                     {
                         @if (ds.Live)
                         {
-                            <h4>
-                                <span class="badge badge-info">LIVE!</span>
-                            </h4>
+                            <span class="badge">Live</span>
                         }
                         else
                         {
@@ -44,12 +42,10 @@
                     }
                 </td>
                 <td>
-                    <h4>
-                        <a href="/Developers/@Model.DataCategory.Stub/@ds.Stub/View" class="badge badge-primary">View</a>
-                    </h4>
-                    <h4>
-                        <a href="@Url.Action($"{Model.DataCategory.Stub}{ds.Stub}", "Data")" class="badge badge-primary">Json</a>
-                    </h4>
+                    <div class="table-actions">
+                        <a href="/Developers/@Model.DataCategory.Stub/@ds.Stub/View" class="button button-small">View</a>
+                        <a href="@Url.Action($"{Model.DataCategory.Stub}{ds.Stub}", "Data")" class="button button-small">JSON</a>
+                    </div>
                 </td>
             </tr>
         }
@@ -58,5 +54,5 @@
 </div>
 @foreach (var source in Model.DataCategory.DataSets.Select(ds => ds.Source).Distinct().ToArray())
 {
-    <p>Source: <a href="@source">@source</a></p>
+    <p class="muted">Source: <a href="@source">@source</a></p>
 }

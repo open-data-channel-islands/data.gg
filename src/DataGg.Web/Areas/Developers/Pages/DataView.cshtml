@@ -1,4 +1,4 @@
-﻿@page "/Developers/{DataCategoryStub}/{DataSetStub}/View"
+@page "/Developers/{DataCategoryStub}/{DataSetStub}/View"
 @using System.Data
 @model DataGg.Web.Areas.Developers.Pages.DataViewModel
 @{
@@ -10,8 +10,8 @@
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-striped">
+    <div class="table-wrap">
+        <table class="table-data">
             <thead>
                 <tr>
                     @foreach (DataColumn col in Model.DataTable.Columns)

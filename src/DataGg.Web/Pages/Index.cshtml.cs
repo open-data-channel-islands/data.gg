@@ -1,6 +1,8 @@
-﻿using DataGg.Core.Types;
+using DataGg.Core.Types;
+using DataGg.Web.Models;
 using DataGg.Web.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -9,7 +11,8 @@ namespace DataGg.Web.Pages;
 public class IndexModel : PageModel
 {
     private readonly CacheManager _cacheManager;
-    public DataSetDto[] LastUpdated { get; set; } = [];
+    public (DataCategoryDto Category, DataSetDto DataSet)[] LastUpdated { get; set; } = [];
+    public List<HeadlineStat> Headlines { get; set; } = [];
 
     public IndexModel(CacheManager cacheManager)
     {
@@ -21,11 +24,16 @@ public class IndexModel : PageModel
         if (_cacheManager.DataCategories.IsCached)
         {
             LastUpdated = (await _cacheManager.DataCategories.Get())
-                .SelectMany(dc => dc.DataSets)
-                .Where(dc => dc.CurrentDataJson is not null)
-                .OrderByDescending(ds => ds.CurrentDataJson.Stamp)
-                .Take(10)
+                .SelectMany(dc => dc.DataSets.Select(ds => (Category: dc, DataSet: ds)))
+                .Where(x => x.DataSet.CurrentDataJson is not null)
+                .OrderByDescending(x => x.DataSet.CurrentDataJson.Stamp)
+                .Take(8)
                 .ToArray();
+        }
+
+        if (_cacheManager.DataCache.IsCached)
+        {
+            Headlines = HeadlineStats.Build(await _cacheManager.DataCache.Get());
         }
     }
 }

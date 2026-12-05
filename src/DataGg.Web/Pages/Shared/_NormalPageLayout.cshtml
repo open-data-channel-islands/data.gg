@@ -3,8 +3,9 @@
     Layout = "_Layout.cshtml";
 }
 
-<nav aria-label="breadcrumb" id="breadcrumb">
+<div class="band page-band">
     <div class="container">
+    <nav aria-label="Breadcrumb">
         <ol class="breadcrumb">
             @for (int i = 0; i < Model.Breadcrums.Count; i++)
             {
@@ -12,24 +13,24 @@
 
                 @if (i == Model.Breadcrums.Count - 1)
                 {
-                    <li class="breadcrumb-item active">@bc.Name</li>
+                    <li aria-current="page">@bc.Name</li>
                 }
                 else
                 {
-                    <li class="breadcrumb-item"><a href="@bc.Url">@bc.Name</a></li>
+                    <li><a href="@bc.Url">@bc.Name</a></li>
                 }
             }
         </ol>
+    </nav>
+
+    <h1>@ViewData["Title"]</h1>
     </div>
-</nav>
+</div>
 
 <div class="container">
-
-
-    <div class="page-header">
-        <h1>@ViewData["Title"]</h1>
-    </div>
-
-
     @RenderBody()
 </div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

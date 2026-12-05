@@ -1,130 +1,114 @@
-﻿@page
+@page
 @model IndexModel
 @{
     ViewData["Title"] = "Home";
 }
 
-<div class="jumbotron">
+<section class="band hero">
     <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <h2>
-                    <strong>One Source, All The Data.</strong>
-                </h2>
-                <h3>Get the latest Bailiwick of Guernsey data for your apps and websites, any place, any time.</h3>
-            </div>
-            <div class="col-md-6">
-                <img class="img-fluid" style="vertical-align:bottom;" src="/images/apps2.png">
-
-            </div>
+        <h1>One Source, All The Data.</h1>
+        <p>Get the latest Bailiwick of Guernsey data for your apps and websites, any place, any time.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="/Charts">Browse the charts</a>
+            <a class="button" href="/Developers">Use the API</a>
         </div>
     </div>
-</div>
+</section>
 
-@if (Model.LastUpdated is not null && Model.LastUpdated.Length > 0)
-{
-    
-    <div class="jumbotron orange">
-        <div class="container">
-            <h2>
-                <strong>Latest Data Updates</strong>
-            </h2>
-            
-            <ul>
-                @foreach (var item in Model.LastUpdated)
+<div class="container">
+
+    @if (Model.Headlines.Count > 0)
+    {
+        <section class="section" aria-labelledby="headlines-heading">
+            <div class="section-head">
+                <h2 id="headlines-heading">Latest figures</h2>
+            </div>
+            <div class="grid grid-3">
+                @foreach (var stat in Model.Headlines)
                 {
-                    <li>@item.CurrentDataJson.Stamp.ToString("dd/MM/yy") - @item.Name</li>
+                    var points = stat.SparklinePoints();
+                    <a class="card stat" href="@stat.Url">
+                        <div class="stat-label">@stat.Label</div>
+                        <div class="stat-value">@stat.Value</div>
+                        <div class="stat-meta">
+                            <span>@stat.Period</span>
+                            @if (stat.Delta != null)
+                            {
+                                <span><span class="stat-delta">@stat.Delta</span> @stat.DeltaBasis</span>
+                            }
+                        </div>
+                        @if (points != null)
+                        {
+                            <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline points="@points" />
+                            </svg>
+                        }
+                    </a>
                 }
-            </ul>
-        
+            </div>
+        </section>
+    }
+
+    <section class="section split">
+        <div>
+            <div class="section-head">
+                <h2>Bus usage</h2>
+                <a href="/Charts/Buses">Open chart</a>
+            </div>
+            <div class="chart-card">
+                @await Component.InvokeAsync("Chart", new { name = "bus-usage-seasonal" })
+            </div>
         </div>
-    </div>
-}
 
+        @if (Model.LastUpdated.Length > 0)
+        {
+            <div>
+                <div class="section-head">
+                    <h2>Recently updated</h2>
+                </div>
+                <div class="card">
+                    <ul class="update-list">
+                        @foreach (var item in Model.LastUpdated)
+                        {
+                            <li>
+                                <a href="/Developers/@item.Category.Stub">@item.Category.Name: @item.DataSet.Name</a>
+                                <time datetime="@item.DataSet.CurrentDataJson.Stamp.ToString("yyyy-MM-dd")">@item.DataSet.CurrentDataJson.Stamp.ToString("d MMM yyyy")</time>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </section>
 
-<div class="front-page-feature-triangles">
-    <div class="container">
-        <h2 class="faint-heading">Guernsey Data, Visualised</h2>
-
-        @await Component.InvokeAsync("BusUsageChart", new { })
-
-        <h2 class="faint-heading">CHARTS</h2>
-        <p>Charts returning soon</p>
-
-        @*<partial name="Shared/_ChartList.cshtml" />*@
-    </div>
+    <section class="section">
+        <div class="section-head">
+            <h2>Browse by topic</h2>
+            <a href="/Developers">See the API for each</a>
+        </div>
+        <partial name="Shared/_ChartList.cshtml" />
+    </section>
 </div>
 
-<div class="jumbotron orange">
+<section class="band-orange">
     <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <img class="img-fluid" style="vertical-align:bottom;" src="/images/gsysailings_android_framed.png">
-            </div>
-            <div class="col-md-6">
-                <h2>
-                    <strong>Guernsey Sailings</strong>
-                </h2>
-                <p>Monitor Guernsey Harbours arrivals and departures. Available on the <a href="http://www.amazon.co.uk/dp/B00L9EQEG0">Amazon App Store</a> for Android.</p>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<div class="front-page-feature-triangles">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <h2 class="faint-heading">Supply <em>&amp;</em> Contribute</h2>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6">
-                <h3 class="text-center extra-bottom-space">Have some data you want to publish?</h3>
-                <p class="large-text extra-bottom-space text-justify">
-                    If you've got interesting data related to the Bailiwick of Guernsey we'd love to get our hands on it. We're happy to
-                    do all the hard work for you so it can be made available via the data.gg API allowing people to generate reports or so developers can build apps.
+        <div class="grid grid-2">
+            <div>
+                <h3>Have some data you want to publish?</h3>
+                <p>
+                    If you've got interesting data related to the Bailiwick of Guernsey we'd love to get our hands on it.
+                    We're happy to do the hard work so it can be made available through the data.gg API.
                     Send Jason an e-mail at <a href="mailto:contact@jasemagee.com">contact@jasemagee.com</a> and we'll talk more.
                 </p>
             </div>
-
-            <div class="col-md-6">
-                <h3 class="text-center extra-bottom-space">Want to help us build a better data.gg?</h3>
-                <p class="large-text text-justify">
-                    There's a lot of work involved with data.gg, from coming up with ideas, gathering data, standardising and producing data sets,
-                    showing that data in a meaningful format and all the way to publishing the APIs for developers. Just fire Jason an e-mail at
-                    <a href="mailto:contact@jasemagee.com">contact@jasemagee.com</a> so we can talk more.
+            <div>
+                <h3>Want to help us build a better data.gg?</h3>
+                <p>
+                    There's a lot of work involved, from gathering and standardising data to charting it and publishing the APIs.
+                    The code is on <a href="https://github.com/open-data-channel-islands/data.gg">GitHub</a>, or e-mail
+                    <a href="mailto:contact@jasemagee.com">contact@jasemagee.com</a>.
                 </p>
             </div>
         </div>
     </div>
-</div>
-
-<div class="jumbotron orange">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <img class="img-fluid" style="vertical-align:bottom;" src="/images/apps2.png">
-            </div>
-            <div class="col-md-6">
-                <h2>
-                    <strong>Guernsey Flights</strong>
-                </h2>
-                <p>Monitor Guernsey Airports arrivals and departures. Available on the <a href="http://www.amazon.co.uk/dp/B00KRM9FIE">Amazon App Store</a> for Android.</p>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <h2 class="faint-heading">Developers</h2>
-        </div>
-    </div>
-
-    <partial name="Shared/_ApiList.cshtml"/>
-</div>
+</section>

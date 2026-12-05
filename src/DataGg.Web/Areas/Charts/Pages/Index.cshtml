@@ -1,4 +1,34 @@
-﻿@page "/Charts/{Stub}"
+@page "/Charts/{Stub}"
 @model DataGg.Web.Areas.Charts.Pages.IndexModel
 @{
+    ViewData["Title"] = Model.Title;
+}
+
+@if (Model.ChartPage == null)
+{
+    <div class="notice">
+        <p>There are no charts for this topic yet. The underlying data is available on its <a href="/Developers/@Model.Stub">API page</a>.</p>
+    </div>
+}
+else
+{
+    @if (Model.ChartPage.Sections.Length > 1)
+    {
+        <ul class="chart-nav" aria-label="Charts on this page">
+            @foreach (var part in Model.ChartPage.Sections)
+            {
+                <li><a href="#@part.Id">@part.Heading</a></li>
+            }
+        </ul>
+    }
+
+    @foreach (var part in Model.ChartPage.Sections)
+    {
+        <section class="chart-section" id="@part.Id">
+            <h2><a href="#@part.Id">@part.Heading</a></h2>
+            <div class="chart-card">
+                @await Component.InvokeAsync("Chart", new { name = part.Chart })
+            </div>
+        </section>
+    }
 }

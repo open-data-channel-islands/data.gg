@@ -6,19 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Highsoft.Highcharts" Version="11.4.6.5" />
     <PackageReference Include="LigerShark.WebOptimizer.Core" Version="3.0.477" />
-    <PackageReference Include="MailKit" Version="5.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="11.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
     <PackageReference Include="morelinq" Version="4.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Serilog" Version="4.4.2" />
@@ -31,40 +20,6 @@
   <ItemGroup>
     <ProjectReference Include="..\DataGg.Core\DataGg.Core.csproj" />
     <ProjectReference Include="..\DataGg.Database\DataGg.Database.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy %282%29 - Copy.cshtml.cs">
-      <DependentUpon>Buses - Copy (2).cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy %282%29.cshtml.cs">
-      <DependentUpon>Buses.cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy - Copy %282%29.cshtml.cs">
-      <DependentUpon>Buses - Copy.cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy - Copy - Copy.cshtml.cs">
-      <DependentUpon>Buses - Copy - Copy.cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy - Copy.cshtml.cs">
-      <DependentUpon>Buses - Copy.cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\Buses - Copy.cshtml.cs">
-      <DependentUpon>Buses.cshtml.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Areas\Charts\Pages\HousingMeanAvg - Copy.cshtml.cs">
-      <DependentUpon>HousingMeanAvg.cshtml.cs</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <_ContentIncludedByDefault Remove="Pages\Shared\Components\HousingMeanAvgChart\Default.cshtml" />
-    <_ContentIncludedByDefault Remove="Pages\Shared\Components\HousingTransactionsChart\Default.cshtml" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <AdditionalFiles Include="Pages\Shared\Components\GroupChangesAreaChart\Default.cshtml" />
-    <AdditionalFiles Include="Pages\Shared\Components\TourismAirVsSeaChart\Default.cshtml" />
   </ItemGroup>
 
 </Project>

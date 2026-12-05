@@ -1,0 +1,38 @@
+@model DataGg.Web.Charts.ChartViewModel
+
+<figure class="chart" data-chart aria-label="@Model.Spec.Title">
+    <script type="application/json">@Html.Raw(Model.Json)</script>
+
+    <div class="chart-toolbar" data-chart-toolbar hidden></div>
+    <div class="chart-plot" id="@Model.Spec.Id" data-chart-plot></div>
+
+    <figcaption>
+        @if (!string.IsNullOrEmpty(Model.Spec.Note))
+        {
+            <p class="chart-note">@Model.Spec.Note</p>
+        }
+
+        @foreach (var source in Model.Sources)
+        {
+            <p class="chart-meta">
+                @if (Model.Sources.Count > 1)
+                {
+                    <span>@source.Name</span>
+                }
+                @if (source.SourceUrl != null)
+                {
+                    <span>Source: <a href="@source.SourceUrl">@source.SourceHost</a></span>
+                }
+                @if (source.Updated != null)
+                {
+                    <span>Updated <time datetime="@source.Updated.Value.ToString("yyyy-MM-dd")">@source.Updated.Value.ToString("d MMM yyyy")</time></span>
+                }
+                <span><a href="@source.ViewUrl">View data</a></span>
+                @if (source.JsonUrl != null)
+                {
+                    <span><a href="@source.JsonUrl">JSON</a></span>
+                }
+            </p>
+        }
+    </figcaption>
+</figure>

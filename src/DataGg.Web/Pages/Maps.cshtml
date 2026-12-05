@@ -1,16 +1,14 @@
-﻿@page
+@page
 @model MapsModel
 @{
     Layout = "Shared/_NormalPageLayout.cshtml";
     ViewData["Title"] = "Maps";
 }
 
-<div class="page-header">
-    <h1>Guernsey Interactive</h1>
-</div>
+<h2>Guernsey Interactive</h2>
 
 <p class="lead">WASD or arrow keys to move. Q and E to rotate. Mouse Wheel to zoom up/down. Control improvements coming.</p>
-<canvas class="emscripten" style="min-width: 310px; height: 600px; margin: 0 auto" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+<canvas class="emscripten map-canvas" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
 <p>&copy; States of Guernsey 2017 and thanks to <a href="http://www.digimap.gg/">Digimap</a>.</p>
 <script type='text/javascript'>
   var Module = {
@@ -25,15 +23,11 @@
 </script>
 <script src="/unity/guernsey/Release/UnityLoader.js"></script>
 
-<div class="page-header">
-    <h1>Guernsey Mesh</h1>
-    <div>
-        <p class="lead">The mesh has 12,664 vertices and 9,928 faces.</p>
-        <img src="/meshes/guernsey/guernsey-only-mesh-render.png" />
-    </div>
-
-    <br>
-    <a href="/meshes/guernsey/guernsey-only.fbx" class="btn btn-info" role="button">Download</a>
+<div class="section">
+    <h2>Guernsey Mesh</h2>
+    <p class="lead">The mesh has 12,664 vertices and 9,928 faces.</p>
+    <p><img src="/meshes/guernsey/guernsey-only-mesh-render.png" alt="Render of the Guernsey terrain mesh" /></p>
+    <p><a href="/meshes/guernsey/guernsey-only.fbx" class="button">Download</a></p>
     <p>&copy; States of Guernsey 2017 and thanks to <a href="http://www.digimap.gg/">Digimap</a>. NOT FOR COMMERCIAL USE.</p>
 </div>
 
