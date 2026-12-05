@@ -5,15 +5,15 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using CsvHelper;
-using CsvHelper.Configuration;
 
 Console.WriteLine("Hello, World!");
 
 
 using StreamReader reader = new StreamReader("rpix.csv");
-using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
+using var csv = CsvReader.Create(reader, new CsvReaderOptions
 {
-    HasHeaderRecord = false
+    HasHeader = false,
+    FormatProvider = CultureInfo.InvariantCulture
 });
 
 var records = new Dictionary<DateTime, Dictionary<string, InflationRow>>();

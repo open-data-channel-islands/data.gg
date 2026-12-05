@@ -1,4 +1,5 @@
-﻿using MailKit.Net.Smtp;
+﻿using MailKit;
+using MailKit.Net.Smtp;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Configuration;
 using MimeKit;
@@ -53,7 +54,7 @@ namespace DataGg.Web.Services
                 await client.ConnectAsync(_host, _port, _enableSsl);
                 await client.AuthenticateAsync(_username, _password);
 
-                await client.SendAsync(message);
+                await client.SendAsync(new SendRequest(message));
                 await client.DisconnectAsync(true);
             }
 
