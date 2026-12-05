@@ -4,10 +4,10 @@
     Layout = "Shared/_NormalPageLayout.cshtml";
     ViewData["Title"] = "Maps";
     ViewData[Seo.TitleKey] = "3D map of Guernsey - data.gg";
-    ViewData[Seo.DescriptionKey] = "An interactive 3D model of Guernsey's terrain that you can turn, zoom and stretch in height.";
+    ViewData[Seo.DescriptionKey] = "An interactive 3D model of Guernsey, Herm and Sark with the roads laid over the terrain, that you can turn, zoom and stretch in height.";
 }
 
-<h2>Guernsey in 3D</h2>
+<h2>Guernsey, Herm and Sark in 3D</h2>
 
 <p class="lead">Drag to turn the island, scroll or pinch to zoom, and right-drag or two-finger drag to move around.</p>
 
@@ -17,22 +17,63 @@
         <input type="range" min="1" max="5" step="0.5" value="2" data-island-height />
         <span data-island-height-label>2×</span>
     </label>
+    <div class="island-goto" role="group" aria-label="Go to an island">
+        <span>Go to</span>
+        <button type="button" class="button button-small" data-island-goto="-2.585,49.458,1">Guernsey</button>
+        <button type="button" class="button button-small" data-island-goto="-2.450,49.472,0.22">Herm</button>
+        <button type="button" class="button button-small" data-island-goto="-2.362,49.430,0.38">Sark</button>
+    </div>
     <div class="table-actions">
+        <button type="button" class="button button-small" aria-pressed="true" data-island-roads>Roads</button>
         <button type="button" class="button button-small" aria-pressed="false" data-island-wire>Show mesh</button>
         <button type="button" class="button button-small" data-island-reset>Reset view</button>
         <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
     </div>
 </div>
 
-<div class="island" data-island="/meshes/guernsey/guernsey-only.fbx">
+<div class="island-toolbar">
+    <label class="island-title">
+        Title
+        <input type="text" maxlength="80" placeholder="Optional, for a slide" data-island-title-input />
+    </label>
+    <div class="table-actions">
+        <button type="button" class="button button-small" data-island-present>Present</button>
+        <button type="button" class="button button-small" data-island-save>Save as image</button>
+    </div>
+</div>
+
+<div class="island" data-island="/meshes/bailiwick/">
     <p class="island-status" data-island-status>Loading the island…</p>
+    <div class="island-slide" aria-hidden="true">
+        <p class="island-slide-title" data-island-slide-title></p>
+        <span class="island-slide-logo">data<span>.gg</span></span>
+    </div>
+    <button type="button" class="button button-small island-exit" data-island-exit>Exit full screen</button>
     <noscript><img src="/meshes/guernsey/guernsey-only-mesh-render.png" alt="Render of the Guernsey terrain mesh" /></noscript>
 </div>
 
-<p class="muted">The mesh has 12,664 vertices and 9,928 faces. Heights are coloured from the shore up to the highest ground.</p>
+<p class="muted">
+    For a presentation, type a title and choose Present to show the map full screen with the title and the data.gg mark over it,
+    or Save as image to download the view you have set up as a 1920 by 1080 picture for a slide background.
+</p>
+
+<p class="muted">
+    Heights are measured every 30 metres or so and coloured from the shore up to the highest ground. They are of the surface as seen
+    from above, so woods and buildings stand a little proud of the land around them. The roads are the island's public roads, with the main routes in white and the airport runway in grey.
+</p>
 
 <div class="section">
-    <h2>Download the mesh</h2>
+    <h2>Where the map comes from</h2>
+    <p>
+        Terrain: produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018,
+        provided under COPERNICUS by the European Union and ESA; all rights reserved.
+    </p>
+    <p>Roads: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence.</p>
+</div>
+
+<div class="section">
+    <h2>Download the 2017 mesh</h2>
+    <p>The map used to be drawn from this coarser model of Guernsey alone, which is still here to download.</p>
     <p><a href="/meshes/guernsey/guernsey-only.fbx" class="button">Download FBX</a></p>
     <p>&copy; States of Guernsey 2017 and thanks to <a href="http://www.digimap.gg/">Digimap</a>. NOT FOR COMMERCIAL USE.</p>
 </div>
