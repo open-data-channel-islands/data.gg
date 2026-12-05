@@ -1,0 +1,21 @@
+[
+  {"Quarter":"Q1 2019","Staying visitors":25522,"Day trippers":6033,"Yacht":337,"Cruise":0,"Total":32344,"Bed nights":110805,"Average stay":4.30},
+  {"Quarter":"Q2 2019","Staying visitors":67809,"Day trippers":14026,"Yacht":5872,"Cruise":64364,"Total":152462,"Bed nights":298235,"Average stay":4.41},
+  {"Quarter":"Q3 2019","Staying visitors":100506,"Day trippers":21768,"Yacht":10278,"Cruise":50721,"Total":184011,"Bed nights":519137,"Average stay":5.17},
+  {"Quarter":"Q4 2019","Staying visitors":37327,"Day trippers":6470,"Yacht":192,"Cruise":158,"Total":44686,"Bed nights":157209,"Average stay":4.21},
+  {"Quarter":"Q1 2023","Staying visitors":22306,"Day trippers":3719,"Yacht":137,"Cruise":0,"Total":26162,"Bed nights":86022,"Average stay":3.97},
+  {"Quarter":"Q2 2023","Staying visitors":53608,"Day trippers":10660,"Yacht":4889,"Cruise":32819,"Total":101977,"Bed nights":252099,"Average stay":4.74},
+  {"Quarter":"Q3 2023","Staying visitors":74594,"Day trippers":16998,"Yacht":11791,"Cruise":46248,"Total":149630,"Bed nights":403723,"Average stay":5.46},
+  {"Quarter":"Q4 2023","Staying visitors":30344,"Day trippers":4889,"Yacht":562,"Cruise":6474,"Total":42270,"Bed nights":130040,"Average stay":4.32},
+  {"Quarter":"Q1 2024","Staying visitors":21297,"Day trippers":3970,"Yacht":189,"Cruise":0,"Total":25456,"Bed nights":93649,"Average stay":4.47},
+  {"Quarter":"Q2 2024","Staying visitors":58568,"Day trippers":11509,"Yacht":6000,"Cruise":18414,"Total":94491,"Bed nights":279438,"Average stay":4.80},
+  {"Quarter":"Q3 2024","Staying visitors":76307,"Day trippers":13968,"Yacht":12541,"Cruise":19862,"Total":122678,"Bed nights":408490,"Average stay":5.40},
+  {"Quarter":"Q4 2024","Staying visitors":27925,"Day trippers":3357,"Yacht":588,"Cruise":180,"Total":32051,"Bed nights":112291,"Average stay":4.08},
+  {"Quarter":"Q1 2025","Staying visitors":22027,"Day trippers":4187,"Yacht":353,"Cruise":0,"Total":26567,"Bed nights":92287,"Average stay":4.25},
+  {"Quarter":"Q2 2025","Staying visitors":58412,"Day trippers":12864,"Yacht":7309,"Cruise":11982,"Total":90567,"Bed nights":260261,"Average stay":4.47},
+  {"Quarter":"Q3 2025","Staying visitors":78486,"Day trippers":21592,"Yacht":11670,"Cruise":16206,"Total":127954,"Bed nights":388884,"Average stay":4.97},
+  {"Quarter":"Q4 2025","Staying visitors":31715,"Day trippers":4373,"Yacht":642,"Cruise":209,"Total":36939,"Bed nights":124846,"Average stay":3.97},
+  {"Quarter":"Q1 2026","Staying visitors":22258,"Day trippers":4204,"Yacht":169,"Cruise":0,"Total":26631,"Bed nights":96583,"Average stay":4.39},
+  {"Quarter":"Q2 2026","Staying visitors":65714,"Day trippers":15967,"Yacht":7152,"Cruise":7212,"Total":96045,"Bed nights":286831,"Average stay":4.36},
+  {"Quarter":"Q3 2026","Staying visitors":85520,"Day trippers":22535,"Yacht":11609,"Cruise":20110,"Total":139774,"Bed nights":433831,"Average stay":5.12}
+]

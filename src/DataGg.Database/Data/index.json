@@ -1,5 +1,54 @@
 [
   {
+    "Name": "Benefits",
+    "Stub": "Benefits",
+    "Desc": "Pensions and social insurance benefits since 2008",
+    "Image": "i-958-life-preserver-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Claimants",
+        "Stub": "Claimants",
+        "Desc": "People claiming each social insurance benefit at the end of the year",
+        "Filename": "benefits/claimants.json",
+        "Live": false,
+        "Source": "https://gov.gg/article/189483/Social-Security-Contributory-Fund-Accounts-2021",
+        "Stale": null,
+        "Unit": "People",
+        "Notes": "From the key statistics in the Social Security accounts. No figures were found for 2013 and 2014, and none have been published on this basis since 2021.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2021-12-31"
+      },
+      {
+        "Name": "Expenditure",
+        "Stub": "Expenditure",
+        "Desc": "Social insurance benefits paid each year",
+        "Filename": "benefits/expenditure.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/CHttpHandler.ashx?id=181978&p=0",
+        "Stale": null,
+        "Unit": "£ million",
+        "Notes": "Benefits paid from the Guernsey Insurance Fund. 2018 to 2020 are from the fund accounts and 2021 onwards from the 2025 contribution rates policy letter, which restates them under newer accounting rules. The total includes smaller benefits not listed.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "Insurance fund",
+        "Stub": "InsuranceFund",
+        "Desc": "Value of the Guernsey Insurance Fund at the end of the year",
+        "Filename": "benefits/insurance_fund.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/CHttpHandler.ashx?id=181978&p=0",
+        "Stale": null,
+        "Unit": "£ million",
+        "Notes": "Net assets of the fund that pays the States pension. The accounting rules changed in 2020 and 2021, so the years are not exactly comparable. No figure was found for 2013.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2023-12-31"
+      }
+    ]
+  },
+  {
     "Name": "Buses",
     "Stub": "Buses",
     "Desc": "Monthly usage of buses since 2011",
@@ -205,6 +254,55 @@
         "Notes": null,
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2024-11-30"
+      }
+    ]
+  },
+  {
+    "Name": "Elections",
+    "Stub": "Elections",
+    "Desc": "General election results and turnout since 2004",
+    "Image": "i-789-map-location-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Results",
+        "Stub": "Results",
+        "Desc": "Votes for every candidate at the 2020 and 2025 general elections",
+        "Filename": "elections/results.json",
+        "Live": false,
+        "Source": "https://election2025.gg/",
+        "Stale": null,
+        "Unit": "Votes",
+        "Notes": "2025 is from the official results. 2020 is the recount declared on 11 October 2020, as listed on Wikipedia from the official declaration; the top 38 candidates were elected. Every voter had up to 38 votes.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-06-18"
+      },
+      {
+        "Name": "Turnout",
+        "Stub": "Turnout",
+        "Desc": "Electoral roll and turnout at each general election",
+        "Filename": "elections/turnout.json",
+        "Live": false,
+        "Source": "https://election2025.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "2025 is from the official declaration. Earlier years are as listed on Wikipedia from news reports of the declarations, and other reports give slightly different roll figures for 2008 and 2012. Turnout is the share of people on the roll who voted.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-06-18"
+      },
+      {
+        "Name": "Referendum",
+        "Stub": "Referendum",
+        "Desc": "The 2018 referendum on the voting system",
+        "Filename": "elections/referendum.json",
+        "Live": false,
+        "Source": "https://gov.gg/referendum",
+        "Stale": null,
+        "Unit": "Votes",
+        "Notes": "Voters ranked five options and the least popular was removed each round. The final round is from gov.gg and first preferences are as listed on Wikipedia from the official declaration. Turnout was 45.1%.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2018-10-10"
       }
     ]
   },
@@ -423,6 +521,32 @@
     "ShowOnSite": true,
     "DataSets": [
       {
+        "Name": "Causes of death",
+        "Stub": "CausesOfDeath",
+        "Desc": "Share of deaths by cause, 2022 to 2024",
+        "Filename": "health/causes_of_death.json",
+        "Live": false,
+        "Source": "https://gov.gg/publichealthinfo",
+        "Stale": null,
+        "Unit": "% of deaths",
+        "Notes": "Deaths registered in Guernsey and Alderney over 2022 to 2024, grouped by the main chapters of the international classification of diseases. From Guernsey Mortality Trends 2024.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2024-12-31"
+      },
+      {
+        "Name": "Waiting times",
+        "Stub": "WaitingTimes",
+        "Desc": "Hospital waiting time performance, emergency department attendances and the inpatient waiting list",
+        "Filename": "health/waiting_times.json",
+        "Live": false,
+        "Source": "https://gov.gg/secondaryhealthcare",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "From the yearly reports on the secondary healthcare contract. The percentages are the share of patients seen within the contract standard: four hours in the emergency department, and eight weeks for a routine referral. Attendances are published from 2022 and the year-end inpatient waiting list from 2023.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-12-31"
+      },
+      {
         "Name": "Concerns",
         "Stub": "Concerns",
         "Desc": "Concerns found during screenings",
@@ -497,6 +621,32 @@
     "ComingSoon": false,
     "ShowOnSite": true,
     "DataSets": [
+      {
+        "Name": "Supply",
+        "Stub": "Supply",
+        "Desc": "Homes created and removed each year since 2016",
+        "Filename": "houses/supply.json",
+        "Live": false,
+        "Source": "https://gov.gg/property",
+        "Stale": null,
+        "Unit": "Homes",
+        "Notes": "From the Guernsey Annual Residential Property Stock Bulletin 2025. A home counts as created once it has been surveyed and given a postal address. Affordable and private show the net change by tenure. Administrative corrections to the register are left out.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Pipeline",
+        "Stub": "Pipeline",
+        "Desc": "Homes with planning permission and homes permitted each year",
+        "Filename": "houses/pipeline.json",
+        "Live": false,
+        "Source": "https://gov.gg/amr",
+        "Stale": null,
+        "Unit": "Homes",
+        "Notes": "From the Island Development Plan quarterly monitoring report for the end of 2025. Pipeline is the net number of homes with full or outline permission that were not yet finished at the end of the year. Permitted is the net number given full permission in the year, published from 2013.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-12-31"
+      },
       {
         "Name": "Local Prices",
         "Stub": "LocalPrices",
@@ -833,6 +983,58 @@
     "ComingSoon": false,
     "ShowOnSite": true,
     "DataSets": [
+      {
+        "Name": "Visitors",
+        "Stub": "Visitors",
+        "Desc": "Visitors each quarter by kind of visit, with bed nights",
+        "Filename": "tourism/visitors.json",
+        "Live": false,
+        "Source": "https://gov.gg/travel_and_visitor",
+        "Stale": null,
+        "Unit": "People",
+        "Notes": "Estimates from surveys of departing passengers, from the travel and visitor supplementary data. The surveys stopped between March 2020 and early 2023, so those years are left out. Staying visitors spent at least one night; from 2023 that includes stays of up to 90 nights, which 2019 counted separately within the total. Average stay is in nights.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Visitor origin",
+        "Stub": "VisitorOrigin",
+        "Desc": "Visitors each quarter by where they live",
+        "Filename": "tourism/visitor_origin.json",
+        "Live": false,
+        "Source": "https://gov.gg/travel_and_visitor",
+        "Stale": null,
+        "Unit": "People",
+        "Notes": "Where visitors arriving by air and ferry live. It is not recorded for cruise and yacht visitors, who are shown together. The surveys stopped between March 2020 and early 2023.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Occupancy",
+        "Stub": "Occupancy",
+        "Desc": "Monthly occupancy of visitor accommodation since 2011",
+        "Filename": "tourism/occupancy.json",
+        "Live": false,
+        "Source": "https://gov.gg/travel_and_visitor",
+        "Stale": null,
+        "Unit": "%",
+        "Notes": "The way occupancy is measured changed in May 2022, so the Historic and Current figures are not comparable. March and April 2022 were not published. August 2011 is given as 100.9% in the source.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Accommodation capacity",
+        "Stub": "AccommodationCapacity",
+        "Desc": "The most people visitor accommodation can sleep, each year since 1991",
+        "Filename": "tourism/accommodation_capacity.json",
+        "Live": false,
+        "Source": "https://gov.gg/travel_and_visitor",
+        "Stale": null,
+        "Unit": "People",
+        "Notes": "Does not include the extra capacity that opens only in summer, which has been about 300 to 350 people since 2023.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2026-12-31"
+      },
       {
         "Name": "Cruises",
         "Stub": "Cruises",
@@ -1307,6 +1509,19 @@
     "ComingSoon": false,
     "ShowOnSite": true,
     "DataSets": [
+      {
+        "Name": "Tax income",
+        "Stub": "TaxIncome",
+        "Desc": "States tax income by source since 2010",
+        "Filename": "economy/tax_income.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/accounts",
+        "Stale": null,
+        "Unit": "£ million",
+        "Notes": "From the notes to the States of Guernsey Accounts, with 2025 from the 2027 Budget Report. The breakdown for 2024 has not been found. Company income tax includes banks, and in 2025 includes the new minimum tax on large multinationals. Property tax is the Tax on Real Property. From 2021 Alderney keeps its own property tax, fuel duty and document duty.",
+        "Updated": "2026-12-05T18:00:00",
+        "DataTo": "2025-12-31"
+      },
       {
         "Name": "GDP",
         "Stub": "Gdp",

@@ -502,6 +502,141 @@ namespace DataGg.Web.Controllers
         }
 
         [HttpGet]
+        [Route("elections/results")]
+        [Route("elections/results.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Elections.Results>> ElectionsResults()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.ElectionsResults;
+        }
+
+        [HttpGet]
+        [Route("elections/turnout")]
+        [Route("elections/turnout.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Elections.Turnout>> ElectionsTurnout()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.ElectionsTurnout;
+        }
+
+        [HttpGet]
+        [Route("elections/referendum")]
+        [Route("elections/referendum.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Elections.Referendum>> ElectionsReferendum()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.ElectionsReferendum;
+        }
+
+        [HttpGet]
+        [Route("benefits/claimants")]
+        [Route("benefits/claimants.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Benefits.Claimants>> BenefitsClaimants()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.BenefitsClaimants;
+        }
+
+        [HttpGet]
+        [Route("benefits/expenditure")]
+        [Route("benefits/expenditure.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Benefits.Expenditure>> BenefitsExpenditure()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.BenefitsExpenditure;
+        }
+
+        [HttpGet]
+        [Route("benefits/insurance_fund")]
+        [Route("benefits/insurance_fund.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Benefits.InsuranceFund>> BenefitsInsuranceFund()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.BenefitsInsuranceFund;
+        }
+
+        [HttpGet]
+        [Route("health/causes_of_death")]
+        [Route("health/causes_of_death.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Health.CausesOfDeath>> HealthCausesOfDeath()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.HealthCausesOfDeath;
+        }
+
+        [HttpGet]
+        [Route("health/waiting_times")]
+        [Route("health/waiting_times.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Health.WaitingTimes>> HealthWaitingTimes()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.HealthWaitingTimes;
+        }
+
+        [HttpGet]
+        [Route("houses/supply")]
+        [Route("houses/supply.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Houses.Supply>> HousesSupply()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.HousesSupply;
+        }
+
+        [HttpGet]
+        [Route("houses/pipeline")]
+        [Route("houses/pipeline.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Houses.Pipeline>> HousesPipeline()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.HousesPipeline;
+        }
+
+        [HttpGet]
+        [Route("tourism/visitors")]
+        [Route("tourism/visitors.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Tourism.Visitors>> TourismVisitors()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismVisitors;
+        }
+
+        [HttpGet]
+        [Route("tourism/visitor_origin")]
+        [Route("tourism/visitor_origin.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Tourism.VisitorOrigin>> TourismVisitorOrigin()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismVisitorOrigin;
+        }
+
+        [HttpGet]
+        [Route("tourism/occupancy")]
+        [Route("tourism/occupancy.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Tourism.Occupancy>> TourismOccupancy()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismOccupancy;
+        }
+
+        [HttpGet]
+        [Route("tourism/accommodation_capacity")]
+        [Route("tourism/accommodation_capacity.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Tourism.AccommodationCapacity>> TourismAccommodationCapacity()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismAccommodationCapacity;
+        }
+
+        [HttpGet]
+        [Route("economy/tax_income")]
+        [Route("economy/tax_income.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Economy.TaxIncome>> EconomyTaxIncome()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.EconomyTaxIncome;
+        }
+
+        [HttpGet]
         [Route("education/gcse_attainment")]
         [Route("education/gcse_attainment.json")]
         public async Task<IEnumerable<DataGg.Core.Guernsey.Education.GcseAttainment>> EducationGcseAttainment()

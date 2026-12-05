@@ -306,6 +306,11 @@ thead th { border-top: 0; font-size: 0.8125rem; font-weight: 600; color: var(--i
 tbody tr:hover { background: var(--bg); }
 .table-data td, .table-data th { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .table-actions { display: flex; gap: 0.375rem; flex-wrap: wrap; }
+/* the list of a topic's datasets: only the description wraps, so every row keeps its buttons on one line */
+.table-api .table-api-name { font-weight: 600; white-space: nowrap; }
+.table-api .table-api-updated { white-space: nowrap; }
+.table-api .table-actions { flex-wrap: nowrap; justify-content: flex-end; }
+.table-api td:nth-child(2) { min-width: 16rem; }
 
 /* ---------- charts ---------- */
 

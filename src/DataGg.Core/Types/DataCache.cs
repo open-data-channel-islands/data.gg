@@ -93,6 +93,21 @@ public class DataCache
     public IEnumerable<DataGg.Core.Guernsey.Environment.AsianHornets> EnvironmentAsianHornets { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Freight> EconomyFreight { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Education.GcseAttainment> EducationGcseAttainment { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Tourism.Visitors> TourismVisitors { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Tourism.VisitorOrigin> TourismVisitorOrigin { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Tourism.Occupancy> TourismOccupancy { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Tourism.AccommodationCapacity> TourismAccommodationCapacity { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Economy.TaxIncome> EconomyTaxIncome { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Elections.Results> ElectionsResults { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Elections.Turnout> ElectionsTurnout { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Elections.Referendum> ElectionsReferendum { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Benefits.Claimants> BenefitsClaimants { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Benefits.Expenditure> BenefitsExpenditure { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Benefits.InsuranceFund> BenefitsInsuranceFund { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Health.CausesOfDeath> HealthCausesOfDeath { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Health.WaitingTimes> HealthWaitingTimes { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Houses.Supply> HousesSupply { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Houses.Pipeline> HousesPipeline { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Companies> EconomyCompanies { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Gdp> EconomyGdp { get; init; }
     public IEnumerable<Traffic> Traffic { get; init; }

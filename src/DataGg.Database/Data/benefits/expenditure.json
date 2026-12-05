@@ -1,0 +1,8 @@
+[
+  {"Year":2018,"Pension":123.5,"Incapacity":8.6,"Sickness":4.1,"Parental":2.3,"Bereavement":1.5,"Unemployment":0.9,"Total":144.9},
+  {"Year":2019,"Pension":128.7,"Incapacity":8.8,"Sickness":4.5,"Parental":2.5,"Bereavement":1.4,"Unemployment":0.9,"Total":150.7},
+  {"Year":2020,"Pension":133.9,"Incapacity":9.5,"Sickness":4.7,"Parental":2.6,"Bereavement":1.3,"Unemployment":2.1,"Total":157.9},
+  {"Year":2021,"Pension":138.4,"Incapacity":10.3,"Sickness":4.7,"Parental":2.5,"Bereavement":1.9,"Unemployment":1.0,"Total":163.0},
+  {"Year":2022,"Pension":142.8,"Incapacity":10.4,"Sickness":5.0,"Parental":2.7,"Bereavement":1.9,"Unemployment":0.5,"Total":164.2},
+  {"Year":2023,"Pension":154.2,"Incapacity":11.3,"Sickness":5.2,"Parental":2.6,"Bereavement":1.9,"Unemployment":1.1,"Total":177.3}
+]

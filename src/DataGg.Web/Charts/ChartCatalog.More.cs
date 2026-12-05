@@ -11,6 +11,29 @@ public static partial class ChartCatalog
     private static readonly Dictionary<string, Func<DataCache, ChartSpec>> MoreBuilders = new(StringComparer.OrdinalIgnoreCase)
     {
         ["education-gcse-attainment"] = EducationGcseAttainment,
+        ["tourism-visitors"] = TourismVisitors,
+        ["tourism-visitors-yearly"] = TourismVisitorsYearly,
+        ["tourism-visitor-origin"] = TourismVisitorOrigin,
+        ["tourism-bed-nights"] = TourismBedNights,
+        ["tourism-occupancy"] = TourismOccupancy,
+        ["tourism-accommodation-capacity"] = TourismAccommodationCapacity,
+        ["economy-tax-income"] = EconomyTaxIncome,
+        ["elections-results-2025"] = d => ElectionsResults(d, 2025),
+        ["elections-results-2020"] = d => ElectionsResults(d, 2020),
+        ["elections-turnout"] = ElectionsTurnout,
+        ["elections-roll"] = ElectionsRoll,
+        ["elections-referendum"] = ElectionsReferendum,
+        ["benefits-pension"] = BenefitsPension,
+        ["benefits-claimants"] = BenefitsClaimants,
+        ["benefits-expenditure"] = BenefitsExpenditure,
+        ["benefits-insurance-fund"] = BenefitsInsuranceFund,
+        ["health-causes-of-death"] = HealthCausesOfDeath,
+        ["health-waiting-times"] = HealthWaitingTimes,
+        ["health-emergency-attendances"] = HealthEmergencyAttendances,
+        ["health-inpatient-waiting-list"] = HealthInpatientWaitingList,
+        ["housing-supply"] = HousingSupply,
+        ["housing-supply-tenure"] = HousingSupplyTenure,
+        ["housing-pipeline"] = HousingPipeline,
         ["economy-gdp"] = EconomyGdp,
         ["economy-gdp-per-capita"] = EconomyGdpPerCapita,
         ["economy-companies"] = EconomyCompanies,
@@ -247,5 +270,401 @@ public static partial class ChartCatalog
             ("Referred to MARAC", r => r.CasesReferredToMarac)),
         Note = "MARAC is the multi-agency conference that handles the highest-risk cases.",
         DataFiles = ["crime/domestic_abuse.json"]
+    };
+    // ---- elections ----
+
+    private static ChartSpec ElectionsResults(DataCache data, long year)
+    {
+        var rows = data.ElectionsResults.Where(r => r.Year == year && r.Elected).OrderByDescending(r => r.Votes).ToList();
+
+        return new ChartSpec
+        {
+            Title = $"Votes for the deputies elected in {year}",
+            Kind = "bar",
+            XType = "category",
+            XTitle = "Deputy",
+            Categories = rows.Select(r => r.Candidate).ToArray(),
+            YTitle = "Votes",
+            Series = [new ChartSeries { Name = "Votes", Data = rows.Select(r => (object)r.Votes).ToList() }],
+            Note = year == 2020
+                ? "The 38 candidates elected, from the recount declared on 11 October 2020. Every voter had up to 38 votes. The data file lists all 119 candidates."
+                : "The 38 candidates elected on 18 June 2025. Every voter had up to 38 votes. The data file lists all 82 candidates.",
+            DataFiles = ["elections/results.json"]
+        };
+    }
+
+    private static ChartSpec ElectionsTurnout(DataCache data)
+    {
+        var rows = data.ElectionsTurnout.OrderBy(r => r.Year).ToList();
+
+        return new ChartSpec
+        {
+            Title = "General election turnout",
+            Kind = "column",
+            XType = "category",
+            XTitle = "Election",
+            Categories = rows.Select(r => r.Year.ToString()).ToArray(),
+            YTitle = "Share of the electoral roll who voted",
+            Suffix = "%",
+            Decimals = 1,
+            Series = [new ChartSeries { Name = "Turnout", Data = rows.Select(r => (object)r.TurnoutPercent).ToList() }],
+            Note = "Turnout is measured against the electoral roll, which people have to sign up to, not against everyone old enough to vote. Elections before 2020 were held in seven districts.",
+            DataFiles = ["elections/turnout.json"]
+        };
+    }
+
+    private static ChartSpec ElectionsRoll(DataCache data)
+    {
+        var rows = data.ElectionsTurnout.OrderBy(r => r.Year).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Electoral roll and voters",
+            Kind = "column",
+            XType = "category",
+            XTitle = "Election",
+            Categories = rows.Select(r => r.Year.ToString()).ToArray(),
+            YTitle = "People",
+            Series =
+            [
+                new ChartSeries { Name = "On the electoral roll", Data = rows.Select(r => (object)r.ElectoralRoll).ToList() },
+                new ChartSeries { Name = "Voted", Data = rows.Select(r => (object)r.Voters).ToList() }
+            ],
+            Note = "A new electoral roll is drawn up before each election. Reports differ slightly on the size of the roll in 2008 and 2012.",
+            DataFiles = ["elections/turnout.json"]
+        };
+    }
+
+    private static ChartSpec ElectionsReferendum(DataCache data)
+    {
+        var rows = data.ElectionsReferendum.OrderBy(r => r.Option).ToList();
+
+        return new ChartSpec
+        {
+            Title = "2018 referendum on the voting system",
+            Kind = "bar",
+            XType = "category",
+            XTitle = "Option",
+            Categories = rows.Select(r => $"{r.Option}: {r.System}").ToArray(),
+            YTitle = "Votes",
+            Series =
+            [
+                new ChartSeries { Name = "First preferences", Data = rows.Select(r => (object)r.FirstPreferences).ToList() },
+                new ChartSeries { Name = "Final round", Data = rows.Select(r => (object)r.FinalRound).ToList() }
+            ],
+            Note = "Voters ranked the options. The least popular was removed each round and its votes passed on, until option A beat option C by 6,017 votes to 5,448. Turnout was 45.1%.",
+            DataFiles = ["elections/referendum.json"]
+        };
+    }
+
+    // ---- benefits ----
+
+    private static ChartSpec BenefitsPension(DataCache data) => new()
+    {
+        Title = "People receiving a States pension",
+        YTitle = "People",
+        Series = Yearly(data.BenefitsClaimants, r => r.Year, ("Pension", r => r.Pension)),
+        Note = "People receiving a Guernsey pension at the end of each year, wherever they live. No figures were found for 2013 and 2014.",
+        DataFiles = ["benefits/claimants.json"]
+    };
+
+    private static ChartSpec BenefitsClaimants(DataCache data) => new()
+    {
+        Title = "People claiming other social insurance benefits",
+        YTitle = "People",
+        Series = Yearly(data.BenefitsClaimants, r => r.Year,
+            ("Incapacity", r => r.Incapacity),
+            ("Sickness", r => r.Sickness),
+            ("Bereavement", r => r.Bereavement),
+            ("Unemployment", r => r.Unemployment),
+            ("Industrial disablement", r => r.IndustrialDisablement)),
+        Note = "Claimants at the end of each year. Incapacity benefit was called invalidity benefit before 2013. No figures were found for 2013 and 2014.",
+        DataFiles = ["benefits/claimants.json"]
+    };
+
+    private static ChartSpec BenefitsExpenditure(DataCache data) => new()
+    {
+        Title = "Social insurance benefits paid",
+        Kind = "column",
+        Stacked = true,
+        YTitle = "Benefits paid",
+        Prefix = "£",
+        Suffix = "m",
+        Decimals = 1,
+        Series = Yearly(data.BenefitsExpenditure, r => r.Year,
+            ("Pension", r => r.Pension),
+            ("Incapacity", r => r.Incapacity),
+            ("Sickness", r => r.Sickness),
+            ("Parental", r => r.Parental),
+            ("Bereavement", r => r.Bereavement),
+            ("Unemployment", r => r.Unemployment)),
+        Note = "Benefits paid from the Guernsey Insurance Fund, which is funded by social security contributions. Income support and family allowance are paid from general taxation and are not included.",
+        DataFiles = ["benefits/expenditure.json"]
+    };
+
+    private static ChartSpec BenefitsInsuranceFund(DataCache data) => new()
+    {
+        Title = "Guernsey Insurance Fund",
+        YTitle = "Net assets",
+        Prefix = "£",
+        Suffix = "m",
+        Decimals = 1,
+        Series = Yearly(data.BenefitsInsuranceFund, r => r.Year, ("Net assets", r => r.NetAssets)),
+        Note = "The value of the fund that pays the States pension, at the end of each year. The accounting rules changed in 2020 and 2021, so the years are not exactly comparable. No figure was found for 2013.",
+        DataFiles = ["benefits/insurance_fund.json"]
+    };
+
+    // ---- health ----
+
+    private static ChartSpec HealthCausesOfDeath(DataCache data)
+    {
+        var rows = data.HealthCausesOfDeath.ToList();
+
+        return new ChartSpec
+        {
+            Title = "Causes of death, 2022 to 2024",
+            Kind = "bar",
+            XType = "category",
+            XTitle = "Cause",
+            Categories = rows.Select(r => r.Cause).ToArray(),
+            YTitle = "Share of deaths",
+            Suffix = "%",
+            Series =
+            [
+                new ChartSeries { Name = "Everyone", Data = rows.Select(r => (object)r.All).ToList() },
+                new ChartSeries { Name = "Males", Data = rows.Select(r => (object)r.Males).ToList() },
+                new ChartSeries { Name = "Females", Data = rows.Select(r => (object)r.Females).ToList() }
+            ],
+            Note = "The 1,957 deaths registered in Guernsey and Alderney over the three years 2022 to 2024.",
+            DataFiles = ["health/causes_of_death.json"]
+        };
+    }
+
+    private static ChartSpec HealthWaitingTimes(DataCache data) => new()
+    {
+        Title = "Hospital patients seen within the target time",
+        YTitle = "Share of patients",
+        Suffix = "%",
+        Decimals = 1,
+        Series = Yearly(data.HealthWaitingTimes, r => r.Year,
+            ("Emergency department, within 4 hours", r => r.EmergencyWithinFourHours),
+            ("Outpatients", r => r.OutpatientsSeenInTime),
+            ("Inpatients", r => r.InpatientsSeenInTime)),
+        Note = "The target for each is 95%. Outpatients and inpatients are measured against the standards in the hospital contract, which is eight weeks for a routine referral.",
+        DataFiles = ["health/waiting_times.json"]
+    };
+
+    private static ChartSpec HealthEmergencyAttendances(DataCache data) => new()
+    {
+        Title = "Emergency department attendances",
+        Kind = "column",
+        YTitle = "Attendances",
+        Series = Yearly(data.HealthWaitingTimes.Where(r => r.EmergencyAttendances != null), r => r.Year,
+            ("Attendances", r => r.EmergencyAttendances)),
+        Note = "Attendances at the Princess Elizabeth Hospital's emergency department in each calendar year. Earlier years were not published as exact figures.",
+        DataFiles = ["health/waiting_times.json"]
+    };
+
+    private static ChartSpec HealthInpatientWaitingList(DataCache data) => new()
+    {
+        Title = "Inpatient waiting list",
+        Kind = "column",
+        YTitle = "People waiting",
+        Series = Yearly(data.HealthWaitingTimes.Where(r => r.InpatientWaitingList != null), r => r.Year,
+            ("People waiting", r => r.InpatientWaitingList)),
+        Note = "Everyone waiting for an operation or procedure at the end of each year, including private patients. It was first published for the end of 2023.",
+        DataFiles = ["health/waiting_times.json"]
+    };
+
+    // ---- housing supply ----
+
+    private static ChartSpec HousingSupply(DataCache data) => new()
+    {
+        Title = "Homes created and removed",
+        Kind = "column",
+        YTitle = "Homes",
+        Series = Yearly(data.HousesSupply, r => r.Year,
+            ("Created", r => r.Created),
+            ("Removed", r => r.Removed),
+            ("Net change", r => r.NetChange)),
+        Note = "Created covers new builds, conversions and subdivisions; removed covers demolitions and homes merged together. A home counts once it has been surveyed and given a postal address.",
+        DataFiles = ["houses/supply.json"]
+    };
+
+    private static ChartSpec HousingSupplyTenure(DataCache data) => new()
+    {
+        Title = "Net new homes by tenure",
+        Kind = "column",
+        Stacked = true,
+        YTitle = "Homes",
+        Series = Yearly(data.HousesSupply, r => r.Year,
+            ("Affordable", r => r.Affordable),
+            ("Private", r => r.Private)),
+        Note = "The net change in homes each year. Affordable housing is social rented and partial ownership homes.",
+        DataFiles = ["houses/supply.json"]
+    };
+
+    private static ChartSpec HousingPipeline(DataCache data) => new()
+    {
+        Title = "Homes with planning permission",
+        YTitle = "Homes",
+        Series = Yearly(data.HousesPipeline, r => r.Year,
+            ("With permission, not yet finished", r => r.Homes),
+            ("Permitted in the year", r => r.Permitted)),
+        Note = "With permission counts homes that had full or outline permission at the end of the year but were not finished. Permitted in the year counts full permissions only and is published from 2013.",
+        DataFiles = ["houses/pipeline.json"]
+    };
+    // ---- visitors ----
+
+    private const string VisitorSurveyNote = "Estimates from surveys of departing passengers. The surveys stopped between March 2020 and early 2023, so those years are missing.";
+
+    private static ChartSpec TourismVisitors(DataCache data)
+    {
+        var rows = data.TourismVisitors.OrderBy(r => ParseQuarter(r.Quarter)).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Visitors each quarter",
+            Kind = "column",
+            Stacked = true,
+            XFormat = "quarter",
+            YTitle = "Visitors",
+            Series =
+            [
+                Dated(rows, r => ParseQuarter(r.Quarter), "Staying visitors", r => r.StayingVisitors),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Day trippers", r => r.DayTrippers),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Cruise", r => r.Cruise),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Yacht", r => r.Yacht)
+            ],
+            Note = VisitorSurveyNote + " Staying visitors and day trippers came by air or ferry.",
+            DataFiles = ["tourism/visitors.json"]
+        };
+    }
+
+    private static ChartSpec TourismVisitorsYearly(DataCache data)
+    {
+        // only years with all four quarters, so a part year is not read as a fall
+        var years = data.TourismVisitors
+            .GroupBy(r => ParseQuarter(r.Quarter).Year)
+            .Where(g => g.Count() == 4)
+            .OrderBy(g => g.Key)
+            .ToList();
+
+        ChartSeries Total(string name, Func<Core.Guernsey.Tourism.Visitors, long?> value) => new()
+        {
+            Name = name,
+            Data = years.Select(g => (object)g.Sum(r => value(r) ?? 0)).ToList()
+        };
+
+        return new ChartSpec
+        {
+            Title = "Visitors each year",
+            Kind = "column",
+            Stacked = true,
+            XType = "category",
+            XTitle = "Year",
+            Categories = years.Select(g => g.Key.ToString()).ToArray(),
+            YTitle = "Visitors",
+            Series =
+            [
+                Total("Staying visitors", r => r.StayingVisitors),
+                Total("Day trippers", r => r.DayTrippers),
+                Total("Cruise", r => r.Cruise),
+                Total("Yacht", r => r.Yacht)
+            ],
+            Note = "The four quarters of each year added together. " + VisitorSurveyNote,
+            DataFiles = ["tourism/visitors.json"]
+        };
+    }
+
+    private static ChartSpec TourismVisitorOrigin(DataCache data)
+    {
+        var rows = data.TourismVisitorOrigin.OrderBy(r => ParseQuarter(r.Quarter)).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Visitors by where they live",
+            Kind = "column",
+            Stacked = true,
+            XFormat = "quarter",
+            YTitle = "Visitors",
+            Series =
+            [
+                Dated(rows, r => ParseQuarter(r.Quarter), "UK", r => r.Uk),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Jersey", r => r.Jersey),
+                Dated(rows, r => ParseQuarter(r.Quarter), "France", r => r.France),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Rest of world", r => r.RestOfWorld)
+            ],
+            Note = "Visitors by air and ferry only: where cruise and yacht visitors live is not recorded. " + VisitorSurveyNote,
+            DataFiles = ["tourism/visitor_origin.json"]
+        };
+    }
+
+    private static ChartSpec TourismBedNights(DataCache data)
+    {
+        var rows = data.TourismVisitors.OrderBy(r => ParseQuarter(r.Quarter)).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Visitor bed nights",
+            Kind = "column",
+            XFormat = "quarter",
+            YTitle = "Bed nights",
+            Series = [Dated(rows, r => ParseQuarter(r.Quarter), "Bed nights", r => r.BedNights)],
+            Note = "One visitor staying one night is one bed night. " + VisitorSurveyNote,
+            DataFiles = ["tourism/visitors.json"]
+        };
+    }
+
+    private static ChartSpec TourismOccupancy(DataCache data)
+    {
+        var rows = data.TourismOccupancy.OrderBy(r => r.Date).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Visitor accommodation occupancy",
+            XFormat = "month",
+            YTitle = "Occupancy",
+            Suffix = "%",
+            Decimals = 1,
+            Series =
+            [
+                Dated(rows.Where(r => r.Method == "Historic"), r => r.Date, "To February 2022", r => r.Percent),
+                Dated(rows.Where(r => r.Method == "Current"), r => r.Date, "From May 2022", r => r.Percent)
+            ],
+            Note = "The way occupancy is measured changed in May 2022, so the two lines are not comparable.",
+            DataFiles = ["tourism/occupancy.json"]
+        };
+    }
+
+    private static ChartSpec TourismAccommodationCapacity(DataCache data) => new()
+    {
+        Title = "Visitor accommodation capacity",
+        YTitle = "People",
+        Series = Yearly(data.TourismAccommodationCapacity, r => r.Year, ("Capacity", r => r.Capacity)),
+        Note = "The most people the island's hotels, guest houses, self-catering and campsites can sleep, not counting extra summer-only capacity.",
+        DataFiles = ["tourism/accommodation_capacity.json"]
+    };
+
+    // ---- tax ----
+
+    private static ChartSpec EconomyTaxIncome(DataCache data) => new()
+    {
+        Title = "States tax income by source",
+        Kind = "column",
+        Stacked = true,
+        YTitle = "Tax income",
+        Prefix = "£",
+        Suffix = "m",
+        Decimals = 1,
+        Series = Yearly(data.EconomyTaxIncome, r => r.Year,
+            ("Income tax, individuals", r => r.IncomeTaxIndividuals),
+            ("Income tax, companies", r => r.IncomeTaxCompanies),
+            ("Income tax, distributed profits", r => r.IncomeTaxDistributedProfits),
+            ("Excise and import duties", r => r.ExciseAndImportDuties),
+            ("Property tax", r => r.PropertyTax),
+            ("Document duty", r => r.DocumentDuty)),
+        Note = "The main taxes only. The breakdown for 2024 has not been found. Company tax in 2025 includes the new minimum tax on large multinationals. Social security contributions are not included.",
+        DataFiles = ["economy/tax_income.json"]
     };
 }

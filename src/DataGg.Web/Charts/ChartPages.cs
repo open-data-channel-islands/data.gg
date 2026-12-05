@@ -25,6 +25,12 @@ public static class ChartPages
             new ChartSection("worried", "Worry about crime", "crime-worried"),
             new ChartSection("domestic-abuse", "Domestic abuse", "crime-domestic-abuse")),
 
+        ["Benefits"] = new("Benefits",
+            new ChartSection("pension", "People receiving a States pension", "benefits-pension"),
+            new ChartSection("expenditure", "Benefits paid", "benefits-expenditure"),
+            new ChartSection("claimants", "Other benefit claimants", "benefits-claimants"),
+            new ChartSection("insurance-fund", "Guernsey Insurance Fund", "benefits-insurance-fund")),
+
         ["Earnings"] = new("Earnings",
             new ChartSection("sex", "Earnings by sex", "earnings-sex"),
             new ChartSection("sector", "Earnings by sector", "earnings-sector"),
@@ -34,7 +40,8 @@ public static class ChartPages
             new ChartSection("gdp", "Gross domestic product", "economy-gdp"),
             new ChartSection("gdp-per-capita", "GDP per person", "economy-gdp-per-capita"),
             new ChartSection("companies", "Registered companies", "economy-companies"),
-            new ChartSection("freight", "Freight", "economy-freight")),
+            new ChartSection("freight", "Freight", "economy-freight"),
+            new ChartSection("tax-income", "Tax income", "economy-tax-income")),
 
         ["Education"] = new("Education",
             new ChartSection("attainment-8", "GCSE Attainment 8", "education-gcse-attainment"),
@@ -43,6 +50,13 @@ public static class ChartPages
             new ChartSection("a-level", "A level grades", "education-a-level"),
             new ChartSection("btec", "BTEC grades", "education-btec"),
             new ChartSection("students-in-uk", "Students studying in the UK", "education-students-in-uk")),
+
+        ["Elections"] = new("Elections",
+            new ChartSection("turnout", "Turnout", "elections-turnout"),
+            new ChartSection("roll", "Electoral roll and voters", "elections-roll"),
+            new ChartSection("results-2025", "2025 general election", "elections-results-2025"),
+            new ChartSection("results-2020", "2020 general election", "elections-results-2020"),
+            new ChartSection("referendum", "2018 referendum", "elections-referendum")),
 
         ["Emissions"] = new("Emissions",
             new ChartSection("sources", "By source", "emission-sources"),
@@ -86,6 +100,10 @@ public static class ChartPages
             new ChartSection("screenings", "Chest and heart screenings", "health-screenings"),
             new ChartSection("life-expectancy", "Life expectancy at birth", "health-life-expectancy"),
             new ChartSection("life-expectancy-at-65", "Life expectancy at 65", "health-life-expectancy-at-65"),
+            new ChartSection("waiting-times", "Waiting times", "health-waiting-times"),
+            new ChartSection("emergency-attendances", "Emergency department attendances", "health-emergency-attendances"),
+            new ChartSection("waiting-list", "Inpatient waiting list", "health-inpatient-waiting-list"),
+            new ChartSection("causes-of-death", "Causes of death", "health-causes-of-death"),
             new ChartSection("concerns", "Concerns found at screenings", "health-concerns")),
 
         ["Housing"] = new("Housing",
@@ -96,7 +114,10 @@ public static class ChartPages
             new ChartSection("types", "Units by type", "housing-types"),
             new ChartSection("rents", "Local market rents", "housing-rents"),
             new ChartSection("affordability", "Prices compared with earnings", "housing-affordability"),
-            new ChartSection("bedrooms", "Units by bedrooms", "housing-bedrooms")),
+            new ChartSection("bedrooms", "Units by bedrooms", "housing-bedrooms"),
+            new ChartSection("supply", "Homes created and removed", "housing-supply"),
+            new ChartSection("supply-tenure", "Net new homes by tenure", "housing-supply-tenure"),
+            new ChartSection("pipeline", "Homes with planning permission", "housing-pipeline")),
 
         ["Inflation"] = new("Inflation",
             new ChartSection("annual", "Annual inflation rate", "inflation-annual"),
@@ -120,6 +141,12 @@ public static class ChartPages
             new ChartSection("cruise-passengers", "Cruise ship passengers", "sailings-cruise-passengers")),
 
         ["Tourism"] = new("Tourism",
+            new ChartSection("visitors-yearly", "Visitors each year", "tourism-visitors-yearly"),
+            new ChartSection("visitors", "Visitors each quarter", "tourism-visitors"),
+            new ChartSection("origin", "Where visitors live", "tourism-visitor-origin"),
+            new ChartSection("bed-nights", "Bed nights", "tourism-bed-nights"),
+            new ChartSection("occupancy", "Accommodation occupancy", "tourism-occupancy"),
+            new ChartSection("capacity", "Accommodation capacity", "tourism-accommodation-capacity"),
             new ChartSection("departures", "Departing passengers", "tourism-departures"),
             new ChartSection("airVsSea", "Passenger movements to 2023", "tourism-air-vs-sea"),
             new ChartSection("cruises", "Cruise passengers", "tourism-cruises")),

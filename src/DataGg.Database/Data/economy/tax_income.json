@@ -1,0 +1,17 @@
+[
+  {"Year":2010,"Income tax, individuals":204.8,"Income tax, companies":41.3,"Income tax, distributed profits":11.5,"Excise and import duties":31.9,"Property tax":13.9,"Document duty":17.8},
+  {"Year":2011,"Income tax, individuals":218.1,"Income tax, companies":39.8,"Income tax, distributed profits":12.1,"Excise and import duties":33.2,"Property tax":14.9,"Document duty":17.1},
+  {"Year":2012,"Income tax, individuals":227.5,"Income tax, companies":40.3,"Income tax, distributed profits":13.2,"Excise and import duties":35.1,"Property tax":16.0,"Document duty":17.1},
+  {"Year":2013,"Income tax, individuals":227.1,"Income tax, companies":44.1,"Income tax, distributed profits":10.4,"Excise and import duties":35.5,"Property tax":16.3,"Document duty":15.5},
+  {"Year":2014,"Income tax, individuals":236.8,"Income tax, companies":51.4,"Income tax, distributed profits":9.8,"Excise and import duties":36.8,"Property tax":17.2,"Document duty":13.1},
+  {"Year":2015,"Income tax, individuals":238.4,"Income tax, companies":41.5,"Income tax, distributed profits":10.1,"Excise and import duties":37.5,"Property tax":19.0,"Document duty":12.3},
+  {"Year":2016,"Income tax, individuals":245.8,"Income tax, companies":47.2,"Income tax, distributed profits":9.7,"Excise and import duties":41.1,"Property tax":20.0,"Document duty":12.7},
+  {"Year":2017,"Income tax, individuals":253.8,"Income tax, companies":58.8,"Income tax, distributed profits":11.5,"Excise and import duties":41.0,"Property tax":20.7,"Document duty":17.0},
+  {"Year":2018,"Income tax, individuals":260.8,"Income tax, companies":60.7,"Income tax, distributed profits":11.0,"Excise and import duties":44.1,"Property tax":22.9,"Document duty":17.6},
+  {"Year":2019,"Income tax, individuals":276.6,"Income tax, companies":62.3,"Income tax, distributed profits":10.2,"Excise and import duties":44.5,"Property tax":25.3,"Document duty":18.2},
+  {"Year":2020,"Income tax, individuals":267.0,"Income tax, companies":52.9,"Income tax, distributed profits":8.5,"Excise and import duties":51.3,"Property tax":29.1,"Document duty":23.0},
+  {"Year":2021,"Income tax, individuals":290.3,"Income tax, companies":57.6,"Income tax, distributed profits":13.6,"Excise and import duties":48.1,"Property tax":28.8,"Document duty":32.3},
+  {"Year":2022,"Income tax, individuals":308.2,"Income tax, companies":65.7,"Income tax, distributed profits":15.3,"Excise and import duties":43.6,"Property tax":31.0,"Document duty":28.9},
+  {"Year":2023,"Income tax, individuals":334.9,"Income tax, companies":76.7,"Income tax, distributed profits":15.4,"Excise and import duties":46.4,"Property tax":34.1,"Document duty":18.4},
+  {"Year":2025,"Income tax, individuals":363.4,"Income tax, companies":148.8,"Income tax, distributed profits":15.4,"Excise and import duties":50.2,"Property tax":39.9,"Document duty":26.7}
+]

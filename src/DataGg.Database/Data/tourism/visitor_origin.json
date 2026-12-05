@@ -1,0 +1,21 @@
+[
+  {"Quarter":"Q1 2019","UK":22645,"Jersey":4933,"France":914,"Rest of world":3515,"Cruise and yacht":337},
+  {"Quarter":"Q2 2019","UK":50848,"Jersey":5087,"France":11325,"Rest of world":14967,"Cruise and yacht":70236},
+  {"Quarter":"Q3 2019","UK":79798,"Jersey":6201,"France":15838,"Rest of world":21175,"Cruise and yacht":60999},
+  {"Quarter":"Q4 2019","UK":33663,"Jersey":4477,"France":1753,"Rest of world":4443,"Cruise and yacht":350},
+  {"Quarter":"Q1 2023","UK":19593,"Jersey":3192,"France":651,"Rest of world":2589,"Cruise and yacht":137},
+  {"Quarter":"Q2 2023","UK":43909,"Jersey":5217,"France":5815,"Rest of world":9327,"Cruise and yacht":37708},
+  {"Quarter":"Q3 2023","UK":63885,"Jersey":5968,"France":8025,"Rest of world":13713,"Cruise and yacht":58039},
+  {"Quarter":"Q4 2023","UK":27277,"Jersey":3830,"France":402,"Rest of world":3724,"Cruise and yacht":7036},
+  {"Quarter":"Q1 2024","UK":18155,"Jersey":3988,"France":360,"Rest of world":2764,"Cruise and yacht":189},
+  {"Quarter":"Q2 2024","UK":46376,"Jersey":6137,"France":6967,"Rest of world":10598,"Cruise and yacht":24414},
+  {"Quarter":"Q3 2024","UK":63853,"Jersey":4795,"France":8228,"Rest of world":13399,"Cruise and yacht":32403},
+  {"Quarter":"Q4 2024","UK":23782,"Jersey":3154,"France":1006,"Rest of world":3341,"Cruise and yacht":768},
+  {"Quarter":"Q1 2025","UK":19672,"Jersey":3450,"France":740,"Rest of world":2351,"Cruise and yacht":353},
+  {"Quarter":"Q2 2025","UK":44110,"Jersey":5515,"France":12106,"Rest of world":9545,"Cruise and yacht":19291},
+  {"Quarter":"Q3 2025","UK":63706,"Jersey":6301,"France":13538,"Rest of world":16533,"Cruise and yacht":27876},
+  {"Quarter":"Q4 2025","UK":25844,"Jersey":4003,"France":1645,"Rest of world":4597,"Cruise and yacht":851},
+  {"Quarter":"Q1 2026","UK":19852,"Jersey":2879,"France":1185,"Rest of world":2547,"Cruise and yacht":169},
+  {"Quarter":"Q2 2026","UK":49307,"Jersey":7242,"France":12801,"Rest of world":12332,"Cruise and yacht":14364},
+  {"Quarter":"Q3 2026","UK":67103,"Jersey":5754,"France":16319,"Rest of world":18879,"Cruise and yacht":31719}
+]

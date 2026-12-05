@@ -1,0 +1,10 @@
+[
+  {"Year":2018,"Emergency department within 4 hours":91.2,"Referrals seen in time":81.5,"Outpatients seen in time":77,"Inpatients seen in time":84,"Emergency department attendances":null,"Inpatient waiting list":null},
+  {"Year":2019,"Emergency department within 4 hours":91.0,"Referrals seen in time":75.0,"Outpatients seen in time":82,"Inpatients seen in time":71,"Emergency department attendances":null,"Inpatient waiting list":null},
+  {"Year":2020,"Emergency department within 4 hours":89.0,"Referrals seen in time":69.0,"Outpatients seen in time":72,"Inpatients seen in time":62,"Emergency department attendances":null,"Inpatient waiting list":null},
+  {"Year":2021,"Emergency department within 4 hours":89.3,"Referrals seen in time":67.4,"Outpatients seen in time":71,"Inpatients seen in time":61,"Emergency department attendances":null,"Inpatient waiting list":null},
+  {"Year":2022,"Emergency department within 4 hours":89,"Referrals seen in time":67,"Outpatients seen in time":71,"Inpatients seen in time":61,"Emergency department attendances":21848,"Inpatient waiting list":null},
+  {"Year":2023,"Emergency department within 4 hours":89,"Referrals seen in time":61,"Outpatients seen in time":68,"Inpatients seen in time":53,"Emergency department attendances":23957,"Inpatient waiting list":2799},
+  {"Year":2024,"Emergency department within 4 hours":89,"Referrals seen in time":62,"Outpatients seen in time":66,"Inpatients seen in time":54,"Emergency department attendances":24153,"Inpatient waiting list":2207},
+  {"Year":2025,"Emergency department within 4 hours":88,"Referrals seen in time":61,"Outpatients seen in time":64,"Inpatients seen in time":57,"Emergency department attendances":25079,"Inpatient waiting list":2184}
+]

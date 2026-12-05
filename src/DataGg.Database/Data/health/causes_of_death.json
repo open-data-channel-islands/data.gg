@@ -1,0 +1,10 @@
+[
+  {"Cause":"Cancers","All":27,"Males":29,"Females":24},
+  {"Cause":"Circulatory diseases","All":26,"Males":27,"Females":26},
+  {"Cause":"Respiratory diseases","All":11,"Males":12,"Females":10},
+  {"Cause":"Mental and behavioural disorders, mainly dementia","All":11,"Males":7,"Females":15},
+  {"Cause":"Diseases of the nervous system","All":7,"Males":7,"Females":7},
+  {"Cause":"Digestive diseases","All":4,"Males":5,"Females":4},
+  {"Cause":"External causes","All":3,"Males":3,"Females":2},
+  {"Cause":"Other","All":11,"Males":11,"Females":12}
+]

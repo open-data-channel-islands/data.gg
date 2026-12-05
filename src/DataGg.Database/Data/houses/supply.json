@@ -1,0 +1,12 @@
+[
+  {"Year":2016,"Created":132,"Removed":89,"Net change":43,"Affordable":35,"Private":8},
+  {"Year":2017,"Created":131,"Removed":41,"Net change":90,"Affordable":57,"Private":33},
+  {"Year":2018,"Created":284,"Removed":55,"Net change":229,"Affordable":47,"Private":182},
+  {"Year":2019,"Created":184,"Removed":74,"Net change":110,"Affordable":69,"Private":41},
+  {"Year":2020,"Created":136,"Removed":53,"Net change":83,"Affordable":22,"Private":61},
+  {"Year":2021,"Created":198,"Removed":43,"Net change":155,"Affordable":33,"Private":122},
+  {"Year":2022,"Created":181,"Removed":56,"Net change":125,"Affordable":16,"Private":109},
+  {"Year":2023,"Created":145,"Removed":51,"Net change":94,"Affordable":0,"Private":94},
+  {"Year":2024,"Created":142,"Removed":70,"Net change":72,"Affordable":1,"Private":71},
+  {"Year":2025,"Created":127,"Removed":65,"Net change":62,"Affordable":0,"Private":62}
+]

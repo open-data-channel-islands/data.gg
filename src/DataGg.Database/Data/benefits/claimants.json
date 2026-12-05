@@ -1,0 +1,14 @@
+[
+  {"Year":2008,"Pension":14369,"Incapacity":790,"Sickness":518,"Bereavement":346,"Unemployment":182,"Industrial disablement":255},
+  {"Year":2009,"Pension":14782,"Incapacity":861,"Sickness":551,"Bereavement":328,"Unemployment":266,"Industrial disablement":249},
+  {"Year":2010,"Pension":15047,"Incapacity":937,"Sickness":498,"Bereavement":276,"Unemployment":222,"Industrial disablement":238},
+  {"Year":2011,"Pension":15690,"Incapacity":885,"Sickness":405,"Bereavement":255,"Unemployment":243,"Industrial disablement":216},
+  {"Year":2012,"Pension":16188,"Incapacity":856,"Sickness":372,"Bereavement":239,"Unemployment":288,"Industrial disablement":209},
+  {"Year":2015,"Pension":17381,"Incapacity":856,"Sickness":418,"Bereavement":188,"Unemployment":213,"Industrial disablement":185},
+  {"Year":2016,"Pension":17653,"Incapacity":851,"Sickness":388,"Bereavement":208,"Unemployment":183,"Industrial disablement":170},
+  {"Year":2017,"Pension":17964,"Incapacity":856,"Sickness":400,"Bereavement":200,"Unemployment":153,"Industrial disablement":165},
+  {"Year":2018,"Pension":18229,"Incapacity":865,"Sickness":424,"Bereavement":159,"Unemployment":107,"Industrial disablement":162},
+  {"Year":2019,"Pension":18508,"Incapacity":872,"Sickness":493,"Bereavement":157,"Unemployment":150,"Industrial disablement":163},
+  {"Year":2020,"Pension":18692,"Incapacity":960,"Sickness":505,"Bereavement":139,"Unemployment":186,"Industrial disablement":159},
+  {"Year":2021,"Pension":18733,"Incapacity":963,"Sickness":479,"Bereavement":146,"Unemployment":79,"Industrial disablement":154}
+]

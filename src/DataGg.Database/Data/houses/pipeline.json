@@ -1,0 +1,20 @@
+[
+  {"Year":2008,"Pipeline":684,"Permitted":null},
+  {"Year":2009,"Pipeline":683,"Permitted":null},
+  {"Year":2010,"Pipeline":680,"Permitted":null},
+  {"Year":2011,"Pipeline":620,"Permitted":null},
+  {"Year":2012,"Pipeline":796,"Permitted":null},
+  {"Year":2013,"Pipeline":736,"Permitted":317},
+  {"Year":2014,"Pipeline":845,"Permitted":346},
+  {"Year":2015,"Pipeline":854,"Permitted":211},
+  {"Year":2016,"Pipeline":1415,"Permitted":528},
+  {"Year":2017,"Pipeline":1177,"Permitted":138},
+  {"Year":2018,"Pipeline":767,"Permitted":156},
+  {"Year":2019,"Pipeline":594,"Permitted":131},
+  {"Year":2020,"Pipeline":540,"Permitted":162},
+  {"Year":2021,"Pipeline":531,"Permitted":186},
+  {"Year":2022,"Pipeline":568,"Permitted":247},
+  {"Year":2023,"Pipeline":619,"Permitted":256},
+  {"Year":2024,"Pipeline":929,"Permitted":236},
+  {"Year":2025,"Pipeline":1193,"Permitted":356}
+]

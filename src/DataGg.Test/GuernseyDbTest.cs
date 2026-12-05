@@ -663,6 +663,126 @@ namespace DataGg.Test
         }
 
         [TestMethod]
+        public async Task ElectionsResults()
+        {
+            var rows = await _guernseyDb.GetElectionsResults();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task ElectionsTurnout()
+        {
+            var rows = await _guernseyDb.GetElectionsTurnout();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task ElectionsReferendum()
+        {
+            var rows = await _guernseyDb.GetElectionsReferendum();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task BenefitsClaimants()
+        {
+            var rows = await _guernseyDb.GetBenefitsClaimants();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task BenefitsExpenditure()
+        {
+            var rows = await _guernseyDb.GetBenefitsExpenditure();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task BenefitsInsuranceFund()
+        {
+            var rows = await _guernseyDb.GetBenefitsInsuranceFund();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HealthCausesOfDeath()
+        {
+            var rows = await _guernseyDb.GetHealthCausesOfDeath();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HealthWaitingTimes()
+        {
+            var rows = await _guernseyDb.GetHealthWaitingTimes();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HousesSupply()
+        {
+            var rows = await _guernseyDb.GetHousesSupply();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HousesPipeline()
+        {
+            var rows = await _guernseyDb.GetHousesPipeline();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task TourismVisitors()
+        {
+            var rows = await _guernseyDb.GetTourismVisitors();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task TourismVisitorOrigin()
+        {
+            var rows = await _guernseyDb.GetTourismVisitorOrigin();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task TourismOccupancy()
+        {
+            var rows = await _guernseyDb.GetTourismOccupancy();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task TourismAccommodationCapacity()
+        {
+            var rows = await _guernseyDb.GetTourismAccommodationCapacity();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EconomyTaxIncome()
+        {
+            var rows = await _guernseyDb.GetEconomyTaxIncome();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
         public async Task EducationGcseAttainment()
         {
             var rows = await _guernseyDb.GetEducationGcseAttainment();
