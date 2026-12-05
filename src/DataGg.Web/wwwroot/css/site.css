@@ -56,7 +56,7 @@
     --accent-soft: #14263f;
     --brand: #1f4f8f;
     --header: #191919;
-    --pattern-filter: invert(1);
+    --pattern-filter: grayscale(1) invert(1) brightness(2.2);
     --series-1: #338ced;
     --series-2: #e76624;
     --series-3: #00a888;
@@ -81,7 +81,7 @@
   --accent-soft: #14263f;
   --brand: #1f4f8f;
   --header: #191919;
-  --pattern-filter: invert(1);
+  --pattern-filter: grayscale(1) invert(1) brightness(2.2);
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
