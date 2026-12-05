@@ -382,6 +382,44 @@
         });
     }
 
+    // ---------- "Share this chart" links ----------
+    //
+    // On a phone or tablet the link opens the system share sheet; elsewhere it copies the chart's address.
+    // If neither is possible the link is left to work as an ordinary link to the chart.
+
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('[data-share]');
+        if (!link) return;
+
+        var url = link.href;
+        var title = link.getAttribute('data-share-title') || document.title;
+        var status = link.parentNode.querySelector('[data-share-status]');
+        var touch = window.matchMedia('(pointer: coarse)').matches;
+
+        function say(text) {
+            if (!status) return;
+            status.textContent = text;
+            clearTimeout(status.shareTimer);
+            status.shareTimer = setTimeout(function () { status.textContent = ''; }, 2500);
+        }
+
+        function count(method) {
+            if (window.plausible) window.plausible('Share chart', { props: { chart: title, method: method } });
+        }
+
+        if (touch && navigator.share) {
+            event.preventDefault();
+            navigator.share({ title: title + ' - data.gg', url: url })
+                .then(function () { count('share sheet'); })
+                .catch(function () { /* closed without sharing */ });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            event.preventDefault();
+            navigator.clipboard.writeText(url)
+                .then(function () { say('Link copied'); count('copy'); })
+                .catch(function () { window.location.href = url; });
+        }
+    });
+
     // ---------- data grid on the "View" pages (Tabulator) ----------
 
     (function () {

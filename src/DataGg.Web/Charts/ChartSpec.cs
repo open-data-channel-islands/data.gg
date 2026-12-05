@@ -78,4 +78,7 @@ public class ChartViewModel
     public ChartSpec Spec { get; set; }
     public string Json { get; set; }
     public List<ChartSource> Sources { get; set; } = [];
+
+    /// <summary>The chart's own address (its topic page and section), for the Share link; null when it has none.</summary>
+    public string ShareUrl { get; set; }
 }

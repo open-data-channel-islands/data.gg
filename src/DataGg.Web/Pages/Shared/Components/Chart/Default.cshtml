@@ -43,5 +43,14 @@
                 <p class="chart-note">@source.Notes</p>
             }
         }
+
+        @if (Model.ShareUrl != null)
+        {
+            @* js/site.js copies the address, or opens the share sheet on a phone; without JavaScript it is a plain link *@
+            <p class="chart-meta chart-share">
+                <a href="@Model.ShareUrl" data-share data-share-title="@Model.Spec.Title">Share this chart</a>
+                <span class="chart-share-status" data-share-status role="status"></span>
+            </p>
+        }
     </figcaption>
 </figure>

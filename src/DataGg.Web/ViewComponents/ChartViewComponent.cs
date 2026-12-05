@@ -45,6 +45,11 @@ public class ChartViewComponent : ViewComponent
             Json = JsonSerializer.Serialize(spec, JsonOptions)
         };
 
+        if (ChartPages.Locate(name) is var (stub, sectionId))
+        {
+            model.ShareUrl = $"/Charts/{stub}#{sectionId}";
+        }
+
         if (_cacheManager.DataCategories.IsCached)
         {
             foreach (var category in await _cacheManager.DataCategories.Get())
