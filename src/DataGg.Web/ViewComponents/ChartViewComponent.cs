@@ -59,6 +59,8 @@ public class ChartViewComponent : ViewComponent
                         SourceUrl = sourceUri?.ToString(),
                         SourceHost = sourceUri?.Host.Replace("www.", ""),
                         Updated = dataSet.CurrentDataJson?.Stamp,
+                        DataTo = dataSet.CurrentDataJson?.DataTo,
+                        Notes = dataSet.Notes,
                         ViewUrl = $"/Developers/{category.Stub}/{dataSet.Stub}/View",
                         JsonUrl = Url.Action($"{category.Stub}{dataSet.Stub}", "Data")
                     });

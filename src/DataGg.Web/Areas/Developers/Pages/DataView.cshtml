@@ -23,6 +23,21 @@ else
         </div>
     </div>
 
+    @if (!string.IsNullOrEmpty(Model.DataSet.Unit) || !string.IsNullOrEmpty(Model.DataSet.Notes) || Model.DataSet.CurrentDataJson?.DataTo != null)
+    {
+        <p class="muted">
+            @if (!string.IsNullOrEmpty(Model.DataSet.Unit))
+            {
+                <span>Unit: @Model.DataSet.Unit.</span>
+            }
+            @if (Model.DataSet.CurrentDataJson?.DataTo != null)
+            {
+                <span>Data to @Model.DataSet.CurrentDataJson.DataTo.Value.ToString("MMM yyyy").</span>
+            }
+            @Model.DataSet.Notes
+        </p>
+    }
+
     @* The grid is built from the stored JSON by js/site.js; the plain table below is what shows without JavaScript. *@
     <div class="data-grid" data-grid hidden></div>
     <script type="application/json" data-grid-data>@Html.Raw((Model.Json ?? "[]").Replace("</", "<\\/"))</script>

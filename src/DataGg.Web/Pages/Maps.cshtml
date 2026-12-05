@@ -5,29 +5,42 @@
     ViewData["Title"] = "Maps";
 }
 
-<h2>Guernsey Interactive</h2>
+<h2>Guernsey in 3D</h2>
 
-<p class="lead">WASD or arrow keys to move. Q and E to rotate. Mouse Wheel to zoom up/down. Control improvements coming.</p>
-<canvas class="emscripten map-canvas" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
-<p>&copy; States of Guernsey 2017 and thanks to <a href="http://www.digimap.gg/">Digimap</a>.</p>
-<script type='text/javascript'>
-  var Module = {
-    TOTAL_MEMORY: 268435456,
-    errorhandler: null,     // arguments: err, url, line. This function must return 'true' if the error is handled, otherwise 'false'
-    compatibilitycheck: null,
-    dataUrl: "/unity/guernsey/Release/DataGgMaps.data",
-    codeUrl: "/unity/guernsey/Release/DataGgMaps.js",
-    memUrl: "/unity/guernsey/Release/DataGgMaps.mem",
+<p class="lead">Drag to turn the island, scroll or pinch to zoom, and right-drag or two-finger drag to move around.</p>
 
-  };
-</script>
-<script src="/unity/guernsey/Release/UnityLoader.js"></script>
+<div class="island-toolbar">
+    <label class="island-height">
+        Height
+        <input type="range" min="1" max="5" step="0.5" value="2" data-island-height />
+        <span data-island-height-label>2×</span>
+    </label>
+    <div class="table-actions">
+        <button type="button" class="button button-small" aria-pressed="false" data-island-wire>Show mesh</button>
+        <button type="button" class="button button-small" data-island-reset>Reset view</button>
+        <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
+    </div>
+</div>
+
+<div class="island" data-island="/meshes/guernsey/guernsey-only.fbx">
+    <p class="island-status" data-island-status>Loading the island…</p>
+    <noscript><img src="/meshes/guernsey/guernsey-only-mesh-render.png" alt="Render of the Guernsey terrain mesh" /></noscript>
+</div>
+
+<p class="muted">The mesh has 12,664 vertices and 9,928 faces. Heights are coloured from the shore up to the highest ground.</p>
 
 <div class="section">
-    <h2>Guernsey Mesh</h2>
-    <p class="lead">The mesh has 12,664 vertices and 9,928 faces.</p>
-    <p><img src="/meshes/guernsey/guernsey-only-mesh-render.png" alt="Render of the Guernsey terrain mesh" /></p>
-    <p><a href="/meshes/guernsey/guernsey-only.fbx" class="button">Download</a></p>
+    <h2>Download the mesh</h2>
+    <p><a href="/meshes/guernsey/guernsey-only.fbx" class="button">Download FBX</a></p>
     <p>&copy; States of Guernsey 2017 and thanks to <a href="http://www.digimap.gg/">Digimap</a>. NOT FOR COMMERCIAL USE.</p>
 </div>
 
+<!script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@@0.187.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@@0.187.0/examples/jsm/"
+    }
+}
+</!script>
+<script type="module" src="~/js/island.js" asp-append-version="true"></script>

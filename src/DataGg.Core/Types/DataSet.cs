@@ -14,12 +14,18 @@ public class DataSet
     public bool Live { get; set; }
     public string Source { get; set; }
     public DateTime? Stale { get; set; }
+
+    /// <summary>What the figures are measured in, when one unit covers the whole dataset.</summary>
+    public string Unit { get; set; }
+
+    /// <summary>Anything a reader needs to interpret the data.</summary>
+    public string Notes { get; set; }
 }
 
 public class DataSetDto : DataSet
 {
     public DataJson[] DataJsons { get; set; }
 
-    public DataJson CurrentDataJson => DataJsons.OrderByDescending(dj => dj.Stamp).FirstOrDefault(dj => !dj.Draft);
+    public DataJson CurrentDataJson => DataJsons?.OrderByDescending(dj => dj.Stamp).FirstOrDefault(dj => !dj.Draft);
 
 }

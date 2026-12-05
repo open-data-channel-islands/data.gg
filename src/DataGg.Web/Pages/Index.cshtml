@@ -72,7 +72,13 @@
                         {
                             <li>
                                 <a href="/Developers/@item.Category.Stub">@item.Category.Name: @item.DataSet.Name</a>
-                                <time datetime="@item.DataSet.CurrentDataJson.Stamp.ToString("yyyy-MM-dd")">@item.DataSet.CurrentDataJson.Stamp.ToString("d MMM yyyy")</time>
+                                <span class="update-meta">
+                                    @if (item.DataSet.CurrentDataJson.DataTo != null)
+                                    {
+                                        <span>Data to @item.DataSet.CurrentDataJson.DataTo.Value.ToString("MMM yyyy")</span>
+                                    }
+                                    <span>Updated <time datetime="@item.DataSet.CurrentDataJson.Stamp.ToString("yyyy-MM-dd")">@item.DataSet.CurrentDataJson.Stamp.ToString("d MMM yyyy")</time></span>
+                                </span>
                             </li>
                         }
                     </ul>

@@ -23,6 +23,10 @@
                 {
                     <span>Source: <a href="@source.SourceUrl">@source.SourceHost</a></span>
                 }
+                @if (source.DataTo != null)
+                {
+                    <span>Data to @source.DataTo.Value.ToString("MMM yyyy")</span>
+                }
                 @if (source.Updated != null)
                 {
                     <span>Updated <time datetime="@source.Updated.Value.ToString("yyyy-MM-dd")">@source.Updated.Value.ToString("d MMM yyyy")</time></span>
@@ -34,6 +38,10 @@
                     <span><a href="@source.JsonUrl">JSON</a></span>
                 }
             </p>
+            @if (!string.IsNullOrEmpty(source.Notes))
+            {
+                <p class="chart-note">@source.Notes</p>
+            }
         }
     </figcaption>
 </figure>

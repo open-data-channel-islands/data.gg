@@ -21,6 +21,7 @@ public class RootDb : DatabaseBase
 
         var dataCategories = await selectBlocks.ReadAsync<DataCategoryDto>();
         var dataSets = await selectBlocks.ReadAsync<DataSetDto>();
+        // the current version of each dataset (every version, before db/7 has been run)
         var dataJsons = await selectBlocks.ReadAsync<DataJson>();
 
         // stich up the parent/childs
@@ -37,17 +38,33 @@ public class RootDb : DatabaseBase
         return dataCategories.ToArray();
     }
 
-    public async Task InsertDataJson(DataJson dataJson)
+    /// <summary>
+    /// Stores a new version of a dataset and returns its Id. A draft is not shown on the site until
+    /// <see cref="PublishDataJson"/> is called. Needs db/7 to have been run.
+    /// </summary>
+    public async Task<int> InsertDataJson(DataJson dataJson)
     {
         await using var conn = await OpenConnectionAsync();
 
-        await conn.ExecuteAsync("dbo.InsertDataJson", 
+        return await conn.ExecuteScalarAsync<int>("dbo.InsertDataJson",
             new
             {
                 dataJson.DataSetId,
                 dataJson.Stamp,
-                dataJson.Json
+                dataJson.Json,
+                dataJson.Draft,
+                dataJson.DataTo
             },
+            commandType: System.Data.CommandType.StoredProcedure);
+    }
+
+    /// <summary>Makes a draft version the live one. Needs db/7 to have been run.</summary>
+    public async Task PublishDataJson(int id)
+    {
+        await using var conn = await OpenConnectionAsync();
+
+        await conn.ExecuteAsync("dbo.PublishDataJson",
+            new { id },
             commandType: System.Data.CommandType.StoredProcedure);
     }
 

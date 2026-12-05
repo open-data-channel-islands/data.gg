@@ -22,7 +22,17 @@
             <tr>
                 <td>@ds.Name</td>
                 <td>1.0</td>
-                <td>@ds.Desc</td>
+                <td>
+                    @ds.Desc
+                    @if (!string.IsNullOrEmpty(ds.Unit))
+                    {
+                        <br /><span class="muted">Unit: @ds.Unit</span>
+                    }
+                    @if (!string.IsNullOrEmpty(ds.Notes))
+                    {
+                        <br /><span class="muted">@ds.Notes</span>
+                    }
+                </td>
                 <td>
                     @if (ds.Stale.HasValue)
                     {
@@ -37,7 +47,11 @@
                         }
                         else
                         {
-                            <span>@ds.CurrentDataJson.Stamp.ToString("ddd dd MMM yy")</span>
+                            <span>@ds.CurrentDataJson?.Stamp.ToString("ddd dd MMM yy")</span>
+                            @if (ds.CurrentDataJson?.DataTo != null)
+                            {
+                                <br /><span class="muted">Data to @ds.CurrentDataJson.DataTo.Value.ToString("MMM yyyy")</span>
+                            }
                         }
                     }
                 </td>

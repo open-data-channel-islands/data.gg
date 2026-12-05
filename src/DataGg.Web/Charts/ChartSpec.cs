@@ -67,6 +67,8 @@ public class ChartSource
     public string SourceUrl { get; set; }
     public string SourceHost { get; set; }
     public System.DateTime? Updated { get; set; }
+    public System.DateTime? DataTo { get; set; }
+    public string Notes { get; set; }
     public string ViewUrl { get; set; }
     public string JsonUrl { get; set; }
 }
