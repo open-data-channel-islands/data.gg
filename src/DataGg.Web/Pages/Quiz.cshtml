@@ -1,0 +1,78 @@
+@page
+@model QuizModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+    ViewData["Title"] = "Guernsey quiz";
+    ViewData[Seo.TitleKey] = "Guernsey quiz: test what you know about the island - data.gg";
+    ViewData[Seo.DescriptionKey] = "A ten-question quiz about Guernsey for children and grown-ups, with questions drawn fresh from the island's published data every time you play.";
+}
+
+<p class="lead">Ten questions about Guernsey, drawn fresh from the island's data every time you play.</p>
+
+@if (!Model.HasData)
+{
+    <div class="notice"><p>The data is still loading. Please try again in a moment.</p></div>
+}
+else
+{
+    <noscript>
+        <div class="notice"><p>The quiz needs JavaScript. You can still explore the figures on the <a href="/Charts">charts</a> and <a href="/Facts">facts</a> pages.</p></div>
+    </noscript>
+
+    <div class="quiz" data-quiz hidden>
+        <script type="application/json" data-quiz-data>@Html.Raw(Model.Json)</script>
+
+        <section class="card quiz-card" data-quiz-start aria-labelledby="quiz-start-heading">
+            <h2 id="quiz-start-heading">Choose your quiz</h2>
+            <div class="quiz-levels">
+                <button type="button" class="quiz-level" data-quiz-level="kids">
+                    <strong>Kids</strong>
+                    <span>Which is bigger? Has it gone up or down? Fog, fish, buses and hornets.</span>
+                </button>
+                <button type="button" class="quiz-level" data-quiz-level="adults">
+                    <strong>Grown-ups</strong>
+                    <span>Guess the figure and pick the record year. House prices, people and money.</span>
+                </button>
+            </div>
+            <p class="quiz-small">Every answer comes from the same published figures as the <a href="/Charts">charts</a>.</p>
+        </section>
+
+        <section class="card quiz-card" data-quiz-play hidden aria-label="Question">
+            <div class="quiz-status">
+                <span data-quiz-count></span>
+                <span data-quiz-score></span>
+            </div>
+            <div class="quiz-bar" aria-hidden="true"><div data-quiz-bar></div></div>
+
+            <h2 class="quiz-text" data-quiz-text tabindex="-1"></h2>
+            <div class="quiz-options" data-quiz-options></div>
+
+            <div class="quiz-feedback" data-quiz-feedback role="status" hidden>
+                <p class="quiz-verdict" data-quiz-verdict></p>
+                <p data-quiz-explain></p>
+                <p class="quiz-small"><a data-quiz-chart target="_blank" rel="noopener">See the chart (opens in a new tab)</a></p>
+            </div>
+
+            <button type="button" class="button button-primary" data-quiz-next hidden>Next question</button>
+        </section>
+
+        <section class="card quiz-card" data-quiz-end hidden aria-label="Your score">
+            <h2 class="quiz-text" data-quiz-result tabindex="-1"></h2>
+            <p class="lead" data-quiz-message></p>
+
+            <div class="quiz-actions">
+                <button type="button" class="button button-primary" data-quiz-again>Play again</button>
+                <button type="button" class="button" data-quiz-switch></button>
+                <button type="button" class="button" data-quiz-share>Copy my score</button>
+                <span class="quiz-small" data-quiz-share-status role="status"></span>
+            </div>
+
+            <h3>Your answers</h3>
+            <ol class="quiz-review" data-quiz-review></ol>
+        </section>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/quiz.js" asp-append-version="true"></script>
+}

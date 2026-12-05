@@ -1,4 +1,6 @@
 using DataGg.Core.Types;
+using DataGg.Web.Charts;
+using System;
 using DataGg.Web.Models;
 using DataGg.Web.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -13,6 +15,9 @@ public class IndexModel : PageModel
     private readonly CacheManager _cacheManager;
     public (DataCategoryDto Category, DataSetDto DataSet)[] LastUpdated { get; set; } = [];
     public List<HeadlineStat> Headlines { get; set; } = [];
+
+    /// <summary>One quiz question that stays the same all day.</summary>
+    public QuizQuestion Daily { get; set; }
 
     public IndexModel(CacheManager cacheManager)
     {
@@ -34,6 +39,7 @@ public class IndexModel : PageModel
         if (_cacheManager.DataCache.IsCached)
         {
             Headlines = HeadlineStats.Build(await _cacheManager.DataCache.Get());
+            Daily = Quiz.OfTheDay(await _cacheManager.DataCache.Get(), DateTime.UtcNow);
         }
     }
 }

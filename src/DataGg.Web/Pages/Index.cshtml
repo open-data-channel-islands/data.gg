@@ -88,6 +88,29 @@
         }
     </section>
 
+    @if (Model.Daily != null)
+    {
+        <section class="section" aria-labelledby="daily-heading">
+            <div class="section-head">
+                <h2 id="daily-heading">Question of the day</h2>
+            </div>
+            <div class="card quiz-daily">
+                <h3>@Model.Daily.Text</h3>
+                <ul>
+                    @foreach (var option in Model.Daily.Options)
+                    {
+                        <li>@option</li>
+                    }
+                </ul>
+                <details>
+                    <summary>Show the answer</summary>
+                    <p><strong>@Model.Daily.Options[Model.Daily.Answer].</strong> @Model.Daily.Explain</p>
+                </details>
+                <a class="button button-primary" href="/Quiz">Play the full quiz</a>
+            </div>
+        </section>
+    }
+
     <section class="section">
         <div class="section-head">
             <h2>Browse by topic</h2>

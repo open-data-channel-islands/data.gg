@@ -44,6 +44,7 @@ public class SitemapController : ControllerBase
             Entry("/", latest),
             Entry("/Charts", latest),
             Entry("/Facts", latest),
+            Entry("/Quiz", latest),
             Entry("/Developers", latest)
         };
 
