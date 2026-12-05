@@ -1,20 +1,49 @@
-﻿@{
+@{
     var path = Context.Request.Path.Value ?? "/";
     string Current(string prefix) =>
         path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+
+    var title = ViewData[Seo.TitleKey] as string ?? $"{ViewData["Title"]} - data.gg";
+    var description = ViewData[Seo.DescriptionKey] as string ?? Seo.DefaultDescription;
+    var robots = ViewData[Seo.RobotsKey] as string;
+
+    // Routes ignore case and some pages take query strings, so every page names one address as the real one.
+    var canonicalPath = ViewData[Seo.CanonicalKey] as string ?? ViewContext.RouteData.Values["page"] as string ?? path;
+    if (canonicalPath == "/Index")
+    {
+        canonicalPath = "/";
+    }
+    var canonical = Seo.Site + canonicalPath;
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - data.gg</title>
-    <meta name="description" content="Guernsey data and statistics.">
+    <title>@title</title>
+    <meta name="description" content="@description">
+    @if (robots != null)
+    {
+        <meta name="robots" content="@robots">
+    }
+    else
+    {
+        <link rel="canonical" href="@canonical">
+    }
 
-    <meta property="og:image" content="https://data.gg/favicon.png">
-    <meta property="og:description" content="Guernsey data and statistics.">
-    <meta property="og:title" content="@ViewData["Title"] - data.gg">
-    <meta name="twitter:title" content="@ViewData["Title"] - data.gg">
+    <meta property="og:site_name" content="data.gg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="@canonical">
+    <meta property="og:title" content="@title">
+    <meta property="og:description" content="@description">
+    <meta property="og:image" content="@Seo.Site/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="data.gg: Guernsey data and statistics">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@title">
+    <meta name="twitter:description" content="@description">
+    <meta name="twitter:image" content="@Seo.Site/images/share.png">
 
     @* Apply a saved theme choice before first paint so the page doesn't flash. *@
     <script>

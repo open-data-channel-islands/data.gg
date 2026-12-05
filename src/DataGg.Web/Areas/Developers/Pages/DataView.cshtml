@@ -3,6 +3,8 @@
 @model DataGg.Web.Areas.Developers.Pages.DataViewModel
 @{
     ViewData["Title"] = $"{Model.DataCategory.Name}: {Model.DataSet.Name}";
+    // The raw table is thin next to the chart and API pages, so it stays out of search results.
+    ViewData[DataGg.Web.Seo.RobotsKey] = DataGg.Web.Seo.NoIndex;
     var viewUrl = $"/Developers/{Model.DataCategory.Stub}/{Model.DataSet.Stub}/View";
 }
 

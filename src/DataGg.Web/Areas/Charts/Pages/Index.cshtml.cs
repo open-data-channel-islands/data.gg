@@ -17,8 +17,8 @@ namespace DataGg.Web.Areas.Charts.Pages
 
         public void OnGet(string stub)
         {
-            Stub = stub;
             ChartPage = ChartPages.Find(stub);
+            Stub = ChartPages.Stub(stub) ?? stub;
             Title = ChartPage?.Title ?? stub;
             Breadcrums.Add(new Breadcrum(Title, $"/Charts/{stub}"));
         }

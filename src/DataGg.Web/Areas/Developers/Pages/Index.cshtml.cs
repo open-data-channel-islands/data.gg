@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using DataGg.Core.Types;
 using DataGg.Web.Models;
 using DataGg.Web.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DataGg.Web.Areas.Developers.Pages;
 
@@ -18,19 +19,21 @@ public class IndexModel : BreadcrumPageModel
         _cacheManager = cacheManager;
     }
 
-    public async Task OnGetAsync(string stub)
+    public async Task<IActionResult> OnGetAsync(string stub)
     {
-        Breadcrums.Add(new Breadcrum(stub, $"/Developers/{stub}"));
-
         var dataCategories = await _cacheManager.DataCategories.Get();
 
-        var stubDataCategory = dataCategories
+        DataCategory = dataCategories
             .FirstOrDefault(dc => dc.Stub.Equals(stub, StringComparison.OrdinalIgnoreCase));
 
-        if (stubDataCategory != null)
+        if (DataCategory == null)
         {
-            DataCategory = stubDataCategory;
+            return NotFound();
         }
+
+        Breadcrums.Add(new Breadcrum(DataCategory.Name, $"/Developers/{DataCategory.Stub}"));
+
+        return Page();
     }
 
 }

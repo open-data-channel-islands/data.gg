@@ -2,6 +2,16 @@
 @model DataGg.Web.Areas.Charts.Pages.IndexModel
 @{
     ViewData["Title"] = Model.Title;
+    ViewData[DataGg.Web.Seo.CanonicalKey] = $"/Charts/{Model.Stub}";
+    if (Model.ChartPage == null)
+    {
+        ViewData[DataGg.Web.Seo.RobotsKey] = DataGg.Web.Seo.NoIndex;
+    }
+    else
+    {
+        ViewData[DataGg.Web.Seo.TitleKey] = DataGg.Web.Seo.ChartsTitle(Model.Stub, Model.Title);
+        ViewData[DataGg.Web.Seo.DescriptionKey] = DataGg.Web.Seo.ChartsDescription(Model.Stub, Model.ChartPage);
+    }
 }
 
 @if (Model.ChartPage == null)

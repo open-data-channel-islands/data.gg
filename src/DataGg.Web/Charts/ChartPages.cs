@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DataGg.Web.Charts;
 
@@ -148,6 +149,10 @@ public static class ChartPages
 
         return null;
     }
+
+    /// <summary>A topic's URL stub in its proper case, or null when the topic has no charts.</summary>
+    public static string Stub(string stub) =>
+        stub == null ? null : Pages.Keys.FirstOrDefault(key => string.Equals(key, stub, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>The chart page for a topic, or null when the topic has no charts.</summary>
     public static ChartPage Find(string stub) =>

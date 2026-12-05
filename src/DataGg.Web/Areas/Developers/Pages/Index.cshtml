@@ -1,7 +1,13 @@
 @page "/Developers/{Stub}"
 @model DataGg.Web.Areas.Developers.Pages.IndexModel
 @{
+    ViewData[DataGg.Web.Seo.CanonicalKey] = $"/Developers/{Model.DataCategory.Stub}";
+    ViewData[DataGg.Web.Seo.TitleKey] = DataGg.Web.Seo.ApiTitle(Model.DataCategory.Stub, Model.DataCategory.Name);
+    ViewData[DataGg.Web.Seo.DescriptionKey] = DataGg.Web.Seo.ApiDescription(Model.DataCategory);
 }
+
+@* schema.org markup for each dataset, which is what Google Dataset Search reads. *@
+<script type="application/ld+json">@Html.Raw(DataGg.Web.Seo.DatasetsJson(Model.DataCategory, ds => Url.Action($"{Model.DataCategory.Stub}{ds.Stub}", "Data")))</script>
 
 <h2>@Model.DataCategory.Name</h2>
 
