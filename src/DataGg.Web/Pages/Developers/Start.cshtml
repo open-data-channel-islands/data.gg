@@ -1,0 +1,108 @@
+@page
+@using DataGg.Web.Pages.Developers
+@model DataGg.Web.Pages.Developers.StartModel
+@{
+    Layout = "_NormalPageLayout";
+    ViewData["Title"] = "Starter kit";
+    ViewData[Seo.TitleKey] = "Your first Guernsey data chart in five minutes - data.gg";
+    ViewData[Seo.DescriptionKey] = "Copy-and-paste starters for Guernsey open data: JavaScript, Python, Google Sheets, and no-code tools like Make and Zapier. No sign-up and no key.";
+}
+
+<div class="prose starter">
+    <h2>Your first chart in five minutes</h2>
+    <p>
+        Every dataset on data.gg has an address you can read from anywhere. There is no sign-up and no key,
+        and it is free. Add <code>.csv</code> to the end of any address to get a spreadsheet-friendly file instead of JSON.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <tbody>
+                <tr><th scope="row">JSON</th><td><a href="/api/1.0/economy/gdp"><code>@StartModel.JsonUrl</code></a></td></tr>
+                <tr><th scope="row">CSV</th><td><a href="/api/1.0/economy/gdp.csv"><code>@StartModel.CsvUrl</code></a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        The examples below all draw Guernsey's GDP. To use something else, find it in the
+        <a href="/Developers">list of datasets</a> and swap the address.
+    </p>
+
+    <ul class="chart-nav">
+        <li><a href="#javascript">JavaScript</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#spreadsheet">Spreadsheet</a></li>
+        <li><a href="#no-code">Make or Zapier</a></li>
+        <li><a href="#no-code-at-all">No code at all</a></li>
+    </ul>
+
+    <section id="javascript">
+        <h3>JavaScript</h3>
+        <p>Save this as a file ending in <code>.html</code> and open it in a browser. It reads the data and draws a line chart with the free Chart.js library.</p>
+        <pre class="code"><code>@Model.JavaScript</code></pre>
+        <p class="muted">The data can be read from a page on any website. Each row is an object whose keys are the column names you see on the dataset's page.</p>
+    </section>
+
+    <section id="python">
+        <h3>Python</h3>
+        <p>pandas reads the CSV address directly, so it is three lines to a chart. This works the same in a Jupyter notebook.</p>
+        <pre class="code"><code>@Model.Python</code></pre>
+    </section>
+
+    <section id="spreadsheet">
+        <h3>Spreadsheet</h3>
+        <p><strong>Google Sheets:</strong> paste this into cell A1 of an empty sheet. The data fills in below and to the right, and Sheets refreshes it by itself from time to time.</p>
+        <pre class="code"><code>@Model.Sheets</code></pre>
+        <p>Then select the columns you want and choose <em>Insert</em>, then <em>Chart</em>.</p>
+        <p><strong>Excel:</strong> on the <em>Data</em> tab choose <em>From Web</em>, paste the CSV address and load it. <em>Refresh All</em> fetches the latest figures.</p>
+    </section>
+
+    <section id="no-code">
+        <h3>Make or Zapier</h3>
+        <p>Both tools can fetch an address on a schedule and pass the rows on to something else, such as a sheet, an email or a chat message. The menu names below may differ slightly as the tools change.</p>
+
+        <h4>Make</h4>
+        <ol>
+            <li>Create a scenario and add the <em>HTTP</em> module <em>Make a request</em>.</li>
+            <li>Set the URL to <code>@StartModel.JsonUrl</code>, the method to GET, and turn on <em>Parse response</em>.</li>
+            <li>Add an <em>Iterator</em> on the response data to get one bundle per row, or use the last item for the latest figure.</li>
+            <li>Send it on: for example <em>Google Sheets</em>, <em>Add a row</em>, or <em>Slack</em>, <em>Create a message</em>.</li>
+            <li>Set the schedule. Most datasets change monthly, quarterly or yearly, so once a day is plenty.</li>
+        </ol>
+
+        <h4>Zapier</h4>
+        <ol>
+            <li>Create a Zap whose trigger is <em>Webhooks by Zapier</em>, <em>Retrieve Poll</em> (a paid Zapier feature).</li>
+            <li>Set the URL to <code>@StartModel.JsonUrl</code> and the deduplication key to the column that identifies a row, here <code>Year</code>.</li>
+            <li>Zapier then runs the Zap whenever a new row appears, so add the action you want: a message, an email or a spreadsheet row.</li>
+        </ol>
+    </section>
+
+    <section id="no-code-at-all">
+        <h3>No code at all</h3>
+        <div class="grid grid-3">
+            <a class="card card-link" href="/Developers/Embed">
+                <strong>Embed a chart or figure</strong>
+                <span>Paste one line into your website to show a live chart or number.</span>
+            </a>
+            <a class="card card-link" href="/Developers/Mcp">
+                <strong>Ask an AI assistant</strong>
+                <span>Connect Claude and other assistants to the data so they can answer with real figures.</span>
+            </a>
+            <a class="card card-link" href="/Charts">
+                <strong>Download from a chart</strong>
+                <span>Every chart has a CSV link beneath it and a menu to save it as an image.</span>
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h3>Good to know</h3>
+        <ul>
+            <li>The data comes from official Guernsey sources. Each dataset's page names its source, its unit and anything you need to read it correctly.</li>
+            <li>Please say where the data came from, and link to data.gg if you can.</li>
+            <li>Addresses that start <code>/api/1.0/</code> will keep working. From a command line: <code>@Model.Curl</code></li>
+        </ul>
+    </section>
+</div>

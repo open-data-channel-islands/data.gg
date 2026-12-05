@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model DevelopersModel
 @{
     Layout = "Shared/_NormalPageLayout.cshtml";
@@ -6,5 +6,23 @@
     ViewData[Seo.TitleKey] = "Guernsey open data API: JSON and CSV - data.gg";
     ViewData[Seo.DescriptionKey] = "A free JSON API and CSV downloads for Guernsey data, from population and house prices to live flights and sailings.";
 }
+
+<div class="grid grid-3 developer-starts">
+    <a class="card card-link" href="/Developers/Start">
+        <strong>Starter kit</strong>
+        <span>Your first chart in five minutes, with JavaScript, Python, a spreadsheet or a no-code tool.</span>
+    </a>
+    <a class="card card-link" href="/Developers/Embed">
+        <strong>Embed a chart or figure</strong>
+        <span>Show a live Guernsey figure on your own website with one line.</span>
+    </a>
+    <a class="card card-link" href="/Developers/Mcp">
+        <strong>AI assistants</strong>
+        <span>Connect Claude and other assistants to the data with the MCP server.</span>
+    </a>
+</div>
+
+<h2>Datasets</h2>
+<p class="muted">Free to use, with no key. Each dataset is available as JSON and CSV.</p>
 
 <partial name="Shared/_ApiList.cshtml" />

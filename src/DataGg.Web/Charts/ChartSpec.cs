@@ -75,6 +75,9 @@ public class ChartSource
 
 public class ChartViewModel
 {
+    /// <summary>The chart's name in the catalog, which is what an embed asks for.</summary>
+    public string Name { get; set; }
+
     public ChartSpec Spec { get; set; }
     public string Json { get; set; }
     public List<ChartSource> Sources { get; set; } = [];

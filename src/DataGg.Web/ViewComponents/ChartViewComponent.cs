@@ -25,7 +25,8 @@ public class ChartViewComponent : ViewComponent
         _cacheManager = cacheManager;
     }
 
-    public async Task<IViewComponentResult> InvokeAsync(string name)
+    /// <param name="embed">Draw the cut-down version that sits in a frame on another website.</param>
+    public async Task<IViewComponentResult> InvokeAsync(string name, bool embed = false)
     {
         ChartSpec spec;
         try
@@ -41,6 +42,7 @@ public class ChartViewComponent : ViewComponent
 
         var model = new ChartViewModel
         {
+            Name = name.ToLowerInvariant(),
             Spec = spec,
             Json = JsonSerializer.Serialize(spec, JsonOptions)
         };
@@ -73,6 +75,6 @@ public class ChartViewComponent : ViewComponent
             }
         }
 
-        return View(model);
+        return View(embed ? "Embed" : "Default", model);
     }
 }

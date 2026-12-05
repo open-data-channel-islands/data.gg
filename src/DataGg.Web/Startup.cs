@@ -1,4 +1,5 @@
 using DataGg.Database;
+using DataGg.Web.Mcp;
 using DataGg.Web.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -11,6 +12,9 @@ namespace DataGg.Web;
 
 public class Startup
 {
+    /// <summary>Lets a page on any other website read the data: it is public and read-only.</summary>
+    public const string OpenDataCors = "OpenData";
+
     public Startup(IConfiguration configuration)
     {
         Configuration = configuration;
@@ -58,6 +62,19 @@ public class Startup
         // normal services
         services.AddSingleton<CacheManager>();
         services.AddSingleton<NewsService>();
+        services.AddSingleton<DatasetCatalog>();
+
+        services.AddCors(options => options.AddPolicy(OpenDataCors, policy =>
+            policy.AllowAnyOrigin().WithMethods("GET").AllowAnyHeader()));
+
+        // data.gg for AI assistants, at /mcp. Stateless: every call stands alone, so there are no sessions to keep.
+        services.AddMcpServer(options =>
+            {
+                options.ServerInfo = new() { Name = "data.gg", Title = "data.gg: Guernsey open data", Version = "1.0.0" };
+                options.ServerInstructions = "Guernsey (Channel Islands) open data from data.gg. Use get_headline_figures for a quick latest figure, list_datasets to find a dataset and get_dataset to read it. Say which period the figures cover and name data.gg and the original source.";
+            })
+            .WithHttpTransport(options => options.Stateless = true)
+            .WithTools<DataGgTools>();
 
         // hosted services
         services.AddHostedService<CacheBackgroundService>();
@@ -96,12 +113,16 @@ public class Startup
 
         app.UseRouting();
 
+        app.UseCors();
+
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapRazorPages();
 
             /* ADDED FROM API EXAMPLE SLN */
             endpoints.MapControllers();
+
+            endpoints.MapMcp("/mcp");
             /**/
         });
     }

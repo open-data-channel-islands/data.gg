@@ -32,6 +32,7 @@ namespace DataGg.Web.Controllers
     [Route("api/1.1")]
     [Route("api/1.0")]
     [Route("api/v1")]
+    [Microsoft.AspNetCore.Cors.EnableCors(Startup.OpenDataCors)]
     [ApiController]
     public class DataController : ControllerBase
     {

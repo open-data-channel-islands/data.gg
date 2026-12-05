@@ -51,31 +51,10 @@ namespace DataGg.Web.Areas.Developers.Pages
                 return StatusCode(500);
             }
 
-            var csv = new StringBuilder();
-            csv.AppendLine(string.Join(",", DataTable.Columns.Cast<DataColumn>().Select(c => CsvField(c.ColumnName))));
-
-            foreach (DataRow row in DataTable.Rows)
-            {
-                csv.AppendLine(string.Join(",", row.ItemArray.Select(CsvField)));
-            }
-
             // the byte order mark makes Excel read the file as UTF-8
-            var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
+            var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(DatasetCatalog.Csv(DataTable))).ToArray();
 
             return File(bytes, "text/csv", $"{DataCategory.Stub}-{DataSet.Stub}.csv".ToLowerInvariant());
-        }
-
-        private static string CsvField(object value)
-        {
-            var text = value switch
-            {
-                null or DBNull => string.Empty,
-                DateTime d => d.TimeOfDay == TimeSpan.Zero ? d.ToString("yyyy-MM-dd") : d.ToString("s"),
-                IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
-                _ => value.ToString()
-            };
-
-            return text.IndexOfAny([',', '"', '\n', '\r']) >= 0 ? $"\"{text.Replace("\"", "\"\"")}\"" : text;
         }
 
         private async Task<bool> Load(string dataCategoryStub, string dataSetStub)

@@ -1,0 +1,14 @@
+@page "/Embed/Chart/{name}"
+@model DataGg.Web.Pages.Embed.ChartModel
+@{
+    Layout = "_EmbedLayout";
+    ViewData["Title"] = Model.Title;
+}
+
+@await Component.InvokeAsync("Chart", new { name = Model.Name, embed = true })
+
+@section Scripts {
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}

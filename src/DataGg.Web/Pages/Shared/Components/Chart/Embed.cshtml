@@ -1,0 +1,28 @@
+@model DataGg.Web.Charts.ChartViewModel
+@{
+    var dataTo = Model.Sources.Where(s => s.DataTo != null).Select(s => s.DataTo).Max();
+    var link = Seo.Site + (Model.ShareUrl ?? "/Charts");
+}
+
+<figure class="chart embed-chart" data-chart aria-label="@Model.Spec.Title">
+    <script type="application/json">@Html.Raw(Model.Json)</script>
+
+    <h1>@Model.Spec.Title</h1>
+    <div class="chart-toolbar" data-chart-toolbar hidden></div>
+    <div class="chart-plot" id="@Model.Spec.Id" data-chart-plot></div>
+
+    <figcaption>
+        @if (!string.IsNullOrEmpty(Model.Spec.Note))
+        {
+            <p class="chart-note">@Model.Spec.Note</p>
+        }
+        <p class="chart-meta">
+            <span class="embed-credit">Guernsey data from <a href="@link">data.gg</a></span>
+            @if (dataTo != null)
+            {
+                <span>Data to @dataTo.Value.ToString("MMM yyyy")</span>
+            }
+            <span><a href="@link">Explore this chart</a></span>
+        </p>
+    </figcaption>
+</figure>

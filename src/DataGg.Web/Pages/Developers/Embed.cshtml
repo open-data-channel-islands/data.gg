@@ -1,0 +1,82 @@
+@page
+@using DataGg.Web.Pages.Developers
+@using DataGg.Web.Charts
+@model DataGg.Web.Pages.Developers.EmbedModel
+@{
+    Layout = "_NormalPageLayout";
+    ViewData["Title"] = "Embed";
+    ViewData[Seo.TitleKey] = "Embed live Guernsey charts and figures on your website - data.gg";
+    ViewData[Seo.DescriptionKey] = "Show a live Guernsey chart or figure on your blog, school or business website with one line of code. Free, and it keeps itself up to date.";
+}
+
+<div class="prose starter">
+    <h2>Put a live Guernsey figure on your website</h2>
+    <p>
+        Paste one line into your page and a chart or a number from data.gg appears there. It is free, needs no account,
+        and updates by itself whenever the data does.
+    </p>
+
+    <section id="figure">
+        <h3>A number</h3>
+        <pre class="code"><code>@Embeds.Snippet("figure", EmbedModel.ExampleFigure)</code></pre>
+        <p>That line shows this:</p>
+        <script src="/embed.js" data-figure="@EmbedModel.ExampleFigure"></script>
+        <p>Pick any figure from the <a href="#figures">list below</a>.</p>
+    </section>
+
+    <section id="chart">
+        <h3>A chart</h3>
+        <pre class="code"><code>@Embeds.Snippet("chart", EmbedModel.ExampleChart)</code></pre>
+        <p>That line shows this:</p>
+        <script src="/embed.js" data-chart="@EmbedModel.ExampleChart"></script>
+        <p>
+            Every chart on the site can be embedded. Open any <a href="/Charts">chart</a> and choose
+            <em>Embed this chart</em> beneath it to get its line.
+        </p>
+    </section>
+
+    <section id="options">
+        <h3>Options</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Add</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                    <tr><td><code>data-theme="dark"</code></td><td>Dark colours, for a dark website. <code>auto</code> follows the visitor's device. Light if left out.</td></tr>
+                    <tr><td><code>data-width="320px"</code></td><td>The widest it may be. Charts fill the space they are given; numbers are 22rem wide unless you say otherwise.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            If your website builder removes scripts, use a frame instead. Set the height to suit:
+            about 190 for a number and 520 for a chart.
+        </p>
+        <pre class="code"><code>&lt;iframe src="@Seo.Site/Embed/Figure/@EmbedModel.ExampleFigure" width="350" height="190" style="border:0" title="Guernsey population"&gt;&lt;/iframe&gt;</code></pre>
+        <p class="muted">The small "Guernsey data from data.gg" line is part of the embed. Please leave it showing.</p>
+    </section>
+
+    <section id="figures">
+        <h3>Every figure</h3>
+        @if (Model.Figures.Count == 0)
+        {
+            <p class="notice">The data is still loading. Please check back in a moment.</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table-api">
+                    <thead><tr><th scope="col">Figure</th><th scope="col">Now</th><th scope="col">Use</th></tr></thead>
+                    <tbody>
+                        @foreach (var figure in Model.Figures)
+                        {
+                            <tr>
+                                <td><a href="/Embed/Figure/@figure.Id">@figure.Fact.Label</a><br /><span class="muted">@figure.Fact.Topic</span></td>
+                                <td class="table-api-updated">@figure.Fact.EndValue<br /><span class="muted">@figure.Fact.EndPeriod</span></td>
+                                <td><code>data-figure="@figure.Id"</code></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>

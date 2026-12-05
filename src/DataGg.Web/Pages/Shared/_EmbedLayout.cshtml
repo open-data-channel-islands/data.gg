@@ -1,0 +1,45 @@
+@*
+    The page inside an embedded chart or number widget. It is shown in a frame on someone else's
+    website, so it carries no menu or footer, and it tells the page around it how tall it is.
+*@
+@{
+    // a visitor's own dark mode says nothing about the website the widget sits in, so light unless asked
+    var theme = Context.Request.Query["theme"].ToString() switch
+    {
+        "dark" => "dark",
+        "auto" => null,
+        _ => "light"
+    };
+}
+<!DOCTYPE html>
+<html lang="en" data-theme="@theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - data.gg</title>
+    <meta name="robots" content="noindex">
+    <base target="_blank">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="@Assets.CssBundle" />
+</head>
+<body class="embed">
+    @RenderBody()
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // tell the page around the frame how tall the widget is, so there is no scrollbar or gap
+        (function () {
+            if (window.parent === window) return;
+            function tell() {
+                window.parent.postMessage({ datagg: 'height', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+            }
+            tell();
+            window.addEventListener('load', tell);
+            if (window.ResizeObserver) new ResizeObserver(tell).observe(document.body);
+        })();
+    </script>
+</body>
+</html>

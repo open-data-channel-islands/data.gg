@@ -1,0 +1,65 @@
+@page
+@using DataGg.Web.Pages.Developers
+@model DataGg.Web.Pages.Developers.McpModel
+@{
+    Layout = "_NormalPageLayout";
+    ViewData["Title"] = "AI assistants";
+    ViewData[Seo.TitleKey] = "Guernsey data for AI assistants: the data.gg MCP server";
+    ViewData[Seo.DescriptionKey] = "Connect Claude and other AI assistants to Guernsey open data with the data.gg MCP server, so they answer with real, dated figures.";
+}
+
+<div class="prose starter">
+    <h2>Ask an AI assistant about Guernsey, with real figures</h2>
+    <p>
+        data.gg has an MCP server. MCP (the Model Context Protocol) is the standard way for AI assistants such as Claude to
+        use outside sources. Once connected, the assistant looks figures up on data.gg instead of guessing, and can tell you
+        the period they cover and where they came from.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <tbody>
+                <tr><th scope="row">Address</th><td><code>@McpModel.Url</code></td></tr>
+                <tr><th scope="row">Sign-in</th><td>None. It is free and only reads public data.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section id="connect">
+        <h3>Connecting</h3>
+        <p><strong>Claude:</strong> in Settings, open <em>Connectors</em>, choose <em>Add custom connector</em> and paste the address above.</p>
+        <p><strong>Claude Code:</strong></p>
+        <pre class="code"><code>@Model.ClaudeCode</code></pre>
+        <p><strong>Other assistants and tools:</strong> anything that supports remote MCP servers over HTTP can use the address. Many take a settings file like this:</p>
+        <pre class="code"><code>@Model.Config</code></pre>
+    </section>
+
+    <section id="ask">
+        <h3>Things to ask</h3>
+        <ul>
+            <li>What is Guernsey's population, and how has it changed in ten years?</li>
+            <li>How have local market house prices moved since 2020?</li>
+            <li>Which parish has the most people?</li>
+            <li>What was the turnout at the last general election?</li>
+            <li>Chart visitor numbers by quarter for the last three years.</li>
+        </ul>
+    </section>
+
+    <section id="tools">
+        <h3>What the assistant can do</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                    <tr><td><code>get_headline_figures</code></td><td>The latest value of each headline figure, its period and its change over a year.</td></tr>
+                    <tr><td><code>list_datasets</code></td><td>Finds datasets by topic or by words, with each one's unit, notes, source and dates.</td></tr>
+                    <tr><td><code>get_dataset</code></td><td>Reads the rows of one dataset. Long datasets return the latest 500 rows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="muted">
+            The server can only read. It holds the same public data as the <a href="/Developers">API</a>, and nothing you ask is stored by data.gg beyond ordinary web server logs.
+            An assistant can still misread a figure, so check anything important against the dataset's own page.
+        </p>
+    </section>
+</div>

@@ -1,0 +1,26 @@
+@page "/Embed/Figure/{id}"
+@model DataGg.Web.Pages.Embed.FigureModel
+@{
+    Layout = "_EmbedLayout";
+    ViewData["Title"] = Model.Figure.Fact.Label;
+
+    var fact = Model.Figure.Fact;
+    var points = fact.SparklinePoints();
+    var link = Seo.Site + (fact.Url ?? "/Facts");
+}
+
+<a class="card stat embed-figure" href="@link">
+    <div class="stat-label">@fact.Label</div>
+    <div class="stat-value">@fact.EndValue</div>
+    <div class="stat-meta">
+        <span>@fact.EndPeriod</span>
+        <span><span class="stat-delta">@(fact.PercentText ?? fact.Change)</span> vs @fact.StartPeriod</span>
+    </div>
+    @if (points != null)
+    {
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="@points" />
+        </svg>
+    }
+    <div class="embed-credit">Guernsey data from <span>data.gg</span></div>
+</a>

@@ -96,6 +96,10 @@ public static partial class ChartCatalog
             ["weather-frost-days"] = WeatherFrostDays
         };
 
+    /// <summary>Whether there is a chart with this name.</summary>
+    public static bool Has(string name) =>
+        !string.IsNullOrEmpty(name) && (Builders.ContainsKey(name) || MoreBuilders.ContainsKey(name));
+
     public static ChartSpec Build(string name, DataCache data)
     {
         if (!Builders.TryGetValue(name, out var builder) && !MoreBuilders.TryGetValue(name, out builder))

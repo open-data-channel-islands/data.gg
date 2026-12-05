@@ -17,7 +17,7 @@ public class SitemapController : ControllerBase
     private static readonly XNamespace Ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
 
     private static readonly string[] StaticPages =
-        ["/Maps", "/Apps", "/About", "/Help", "/Privacy"];
+        ["/Developers/Start", "/Developers/Embed", "/Developers/Mcp", "/Maps", "/Apps", "/About", "/Help", "/Privacy"];
 
     private readonly CacheManager _cacheManager;
     private readonly NewsService _news;
