@@ -1,0 +1,65 @@
+@*
+    The layout for the installable Flights and Sailings pages. They are meant to be added to a phone's
+    home screen, so there is no site navigation: one bar, the board, and a short footer.
+    A page sets ViewData["App"] to "flights" or "sailings".
+*@
+@{
+    var app = ViewData["App"] as string;
+    var appName = ViewData["Title"] as string;
+    var title = ViewData[Seo.TitleKey] as string ?? $"{appName} - data.gg";
+    var description = ViewData[Seo.DescriptionKey] as string ?? Seo.DefaultDescription;
+    var canonical = Seo.Site + (ViewContext.RouteData.Values["page"] as string);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>@title</title>
+    <meta name="description" content="@description">
+    <link rel="canonical" href="@canonical">
+
+    <link rel="manifest" href="/@(app).webmanifest">
+    <meta name="theme-color" content="#2b68b8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="@appName">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="/images/apps/@(app)-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/apps/@(app)-192.png">
+
+    <meta property="og:site_name" content="data.gg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="@canonical">
+    <meta property="og:title" content="@title">
+    <meta property="og:description" content="@description">
+    <meta property="og:image" content="@Seo.Site/images/apps/@(app)-512.png">
+
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="@Assets.CssBundle" />
+
+    <script defer data-domain="data.gg" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="app">
+    <header class="app-bar">
+        <img src="/images/apps/@(app)-192.png" alt="" width="32" height="32">
+        <h1>@appName</h1>
+        <a href="/" class="app-bar-link">data.gg</a>
+    </header>
+
+    <main class="app-main">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/board.js" asp-append-version="true"></script>
+</body>
+</html>

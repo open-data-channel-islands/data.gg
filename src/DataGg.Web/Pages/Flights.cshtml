@@ -1,0 +1,11 @@
+@page
+@model FlightsModel
+@{
+    Layout = "Shared/_AppLayout.cshtml";
+    ViewData["App"] = "flights";
+    ViewData["Title"] = "Guernsey Flights";
+    ViewData[Seo.TitleKey] = "Guernsey Airport arrivals and departures, live - data.gg";
+    ViewData[Seo.DescriptionKey] = "Live Guernsey Airport arrivals and departures. Track a flight and get an alert when it lands. Add it to your phone's home screen to use it like an app.";
+}
+
+<partial name="_Board" model='"flights"' />

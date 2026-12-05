@@ -1,0 +1,18 @@
+{
+  "id": "/Flights",
+  "name": "Guernsey Flights",
+  "short_name": "Flights",
+  "description": "Live Guernsey Airport arrivals and departures, with alerts for the flights you track.",
+  "start_url": "/Flights",
+  "scope": "/Flights",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2b68b8",
+  "background_color": "#f9f9f9",
+  "lang": "en-GB",
+  "categories": ["travel"],
+  "icons": [
+    { "src": "/images/apps/flights-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/apps/flights-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,11 @@
+@page
+@model SailingsModel
+@{
+    Layout = "Shared/_AppLayout.cshtml";
+    ViewData["App"] = "sailings";
+    ViewData["Title"] = "Guernsey Sailings";
+    ViewData[Seo.TitleKey] = "Guernsey harbour sailings, live arrivals and departures - data.gg";
+    ViewData[Seo.DescriptionKey] = "Live arrivals and departures at Guernsey's harbour. Track a sailing and get an alert when it arrives. Add it to your phone's home screen to use it like an app.";
+}
+
+<partial name="_Board" model='"sailings"' />

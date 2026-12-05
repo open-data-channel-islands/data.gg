@@ -1,0 +1,57 @@
+@*
+    The live board shared by the Flights and Sailings pages. The model is the kind of board:
+    "flights" or "sailings". Everything inside is drawn by js/board.js.
+*@
+@model string
+@{
+    var flights = Model == "flights";
+    var thing = flights ? "flight" : "sailing";
+    var done = flights ? "lands or takes off" : "arrives or leaves";
+}
+
+<div class="board" data-board="@Model" hidden>
+    <div class="board-install" data-board-install hidden>
+        <span data-board-install-text></span>
+        <button type="button" class="button button-small" data-board-install-button hidden>Install</button>
+        <button type="button" class="board-dismiss" data-board-install-dismiss aria-label="Hide this">×</button>
+    </div>
+
+    <div class="board-tabs" role="tablist" aria-label="Arrivals or departures">
+        <button type="button" role="tab" data-board-tab="arrivals" aria-selected="true">Arrivals</button>
+        <button type="button" role="tab" data-board-tab="departures" aria-selected="false">Departures</button>
+    </div>
+
+    <p class="board-updated" data-board-updated role="status">Loading the latest times…</p>
+
+    <section data-board-tracked-section hidden aria-labelledby="board-tracked-heading">
+        <h2 id="board-tracked-heading" class="board-heading">Tracking</h2>
+        <ul class="board-list" data-board-tracked></ul>
+
+        <div class="board-alerts" data-board-alerts hidden>
+            <span data-board-alerts-text></span>
+            <button type="button" class="button button-small button-primary" data-board-alerts-button hidden>Turn on alerts</button>
+        </div>
+    </section>
+
+    <div data-board-days></div>
+
+    <p class="board-empty" data-board-empty hidden>Nothing on the board at the moment.</p>
+
+    <div class="board-toast" data-board-toast role="alert" hidden></div>
+</div>
+
+<noscript>
+    <div class="notice">
+        <p>This board needs JavaScript. The same times are in the <a href="/Developers/@(flights ? "Flights" : "Sailings")">data.gg API</a>.</p>
+    </div>
+</noscript>
+
+<footer class="app-foot">
+    <p>Tap the star to track a @thing. With alerts on, you are told when it @done, as long as this app is open or running in the background.</p>
+    <p>
+        Times from @(flights ? "Guernsey Airport" : "Guernsey Harbours"), checked every minute.
+        <a href="/@(flights ? "Sailings" : "Flights")">@(flights ? "Sailings" : "Flights")</a> ·
+        <a href="/Developers/@(flights ? "Flights" : "Sailings")">API</a> ·
+        <a href="/">data.gg</a>
+    </p>
+</footer>
