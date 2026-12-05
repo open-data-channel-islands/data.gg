@@ -448,6 +448,16 @@ namespace DataGg.Test
         }
 
         [TestMethod]
+        public async Task TourismDeparturesByMonth()
+        {
+            var air = await _guernseyDb.GetTourismAirDeparturesByMonth();
+            var sea = await _guernseyDb.GetTourismSeaDeparturesByMonth();
+
+            Assert.IsTrue(air.Length > 0);
+            Assert.IsTrue(sea.Length > 0);
+        }
+
+        [TestMethod]
         public async Task TourismAirByMonth()
         {
             var tourismAirByMonth = await _guernseyDb.GetTourismAirByMonth();

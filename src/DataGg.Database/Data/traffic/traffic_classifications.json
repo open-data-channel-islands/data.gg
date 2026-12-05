@@ -14,5 +14,10 @@
   {"Year":2017,"Fatal":2,"Serious":18,"Slight":101},
   {"Year":2018,"Fatal":0,"Serious":7,"Slight":119},
   {"Year":2019,"Fatal":0,"Serious":7,"Slight":119},
-  {"Year":2020,"Fatal":0,"Serious":8,"Slight":79}
+  {"Year":2020,"Fatal":0,"Serious":8,"Slight":79},
+  {"Year":2021,"Fatal":2,"Serious":9,"Slight":96},
+  {"Year":2022,"Fatal":1,"Serious":10,"Slight":91},
+  {"Year":2023,"Fatal":0,"Serious":7,"Slight":102},
+  {"Year":2024,"Fatal":1,"Serious":5,"Slight":127},
+  {"Year":2025,"Fatal":1,"Serious":8,"Slight":101}
 ]

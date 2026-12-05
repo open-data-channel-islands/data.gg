@@ -100,7 +100,8 @@ public static class ChartPages
             new ChartSection("cruise-passengers", "Cruise ship passengers", "sailings-cruise-passengers")),
 
         ["Tourism"] = new("Tourism",
-            new ChartSection("airVsSea", "Air vs sea", "tourism-air-vs-sea"),
+            new ChartSection("departures", "Departing passengers", "tourism-departures"),
+            new ChartSection("airVsSea", "Passenger movements to 2023", "tourism-air-vs-sea"),
             new ChartSection("cruises", "Cruise passengers", "tourism-cruises")),
 
         ["Traffic"] = new("Traffic",

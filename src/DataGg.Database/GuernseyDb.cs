@@ -82,6 +82,8 @@ public class GuernseyDb
             TourismAirByMonth = await GetTourismAirByMonth(),
             TourismCruises = await GetTourismCruises(),
             TourismSeaByMonth = await GetTourismSeaByMonth(),
+            TourismAirDeparturesByMonth = await GetTourismAirDeparturesByMonth(),
+            TourismSeaDeparturesByMonth = await GetTourismSeaDeparturesByMonth(),
             Traffic = await GetTraffic(),
             TrafficClassifications = await GetTrafficClassifications(),
             TrafficCollisions = await GetTrafficCollisions(),
@@ -269,10 +271,10 @@ public class GuernseyDb
         return attendances;
     }
 
-    public async Task<Breakdown[]> GetGovSpendingBreakdown()
+    public async Task<BreakdownContainer[]> GetGovSpendingBreakdown()
     {
         var json = await ReadJson("government_spending/breakdown.json");
-        var breakdown = JsonSerializer.Deserialize<Breakdown[]>(json);
+        var breakdown = JsonSerializer.Deserialize<BreakdownContainer[]>(json);
         return breakdown;
     }
 
@@ -433,6 +435,18 @@ public class GuernseyDb
         var json = await ReadJson("sailings/cruises.json");
         var cruises = JsonSerializer.Deserialize<Core.Guernsey.Sailings.Cruises[]>(json);
         return cruises;
+    }
+
+    public async Task<AirByMonth[]> GetTourismAirDeparturesByMonth()
+    {
+        var json = await ReadJson("tourism/air_departures_by_month.json");
+        return JsonSerializer.Deserialize<AirByMonth[]>(json);
+    }
+
+    public async Task<SeaByMonth[]> GetTourismSeaDeparturesByMonth()
+    {
+        var json = await ReadJson("tourism/sea_departures_by_month.json");
+        return JsonSerializer.Deserialize<SeaByMonth[]>(json);
     }
 
     public async Task<AirByMonth[]> GetTourismAirByMonth()

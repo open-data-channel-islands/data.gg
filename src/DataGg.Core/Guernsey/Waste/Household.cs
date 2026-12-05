@@ -17,7 +17,7 @@ public class Household
     public double Recycled { get; set; }
 
     [JsonPropertyName("Composted")]
-    public double Composted { get; set; }
+    public double? Composted { get; set; }
 
     [JsonPropertyName("Total")]
     public double Total { get; set; }

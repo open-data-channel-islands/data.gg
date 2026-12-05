@@ -39,9 +39,9 @@
         "Source": "http://www.guernsey.police.uk/article/6078/Publications",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "From 2018 the police record crime under the UK crime recording standard and Home Office counting rules, which count some incidents that were not recorded as crimes before. Years from 2018 are published totals for each crime category, for Guernsey, without detection figures, and are not comparable with earlier years.",
+        "Updated": "2026-12-05T07:22:38",
+        "DataTo": "2025-12-31"
       },
       {
         "Name": "Prison Population",
@@ -101,9 +101,9 @@
         "Source": "http://www.gov.gg/earnings",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2023-06-08T19:12:09",
-        "DataTo": null
+        "Notes": "Median earnings in pounds. From 2023 the electricity and gas sector and the water and waste sector are published as one figure. The first two quarters of 2023 are not in the published figures.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2024-06-30"
       },
       {
         "Name": "Earnings Sex",
@@ -248,9 +248,9 @@
         "Source": "http://www.gov.gg/pru",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2023-06-08T19:25:14",
-        "DataTo": null
+        "Notes": "From 2023 the electricity and gas sector and the water and waste sector are published as one figure. The combined column covers every quarter; the two separate columns stop at the end of 2022.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2024-06-30"
       }
     ]
   },
@@ -346,9 +346,9 @@
         "Source": "http://www.gov.gg/pru",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "Total deposits are in millions of pounds. The number of banking licences is not in the published figures after mid-2017.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2026-03-31"
       },
       {
         "Name": "Funds under Management",
@@ -359,9 +359,9 @@
         "Source": "http://www.gov.gg/pru",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "Net asset values are in pounds. After early 2017 only the total net asset value is published, so the fund counts and the closed-ended and open-ended split are empty.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2026-03-31"
       }
     ]
   },
@@ -592,7 +592,7 @@
         "Stale": null,
         "Unit": null,
         "Notes": null,
-        "Updated": "2026-12-05T07:07:53",
+        "Updated": "2026-12-05T07:15:47",
         "DataTo": "2025-12-31"
       }
     ]
@@ -666,9 +666,9 @@
         "Source": "http://www.gov.gg/population",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "People resident at 31 March. These are first estimates and are not revised later, unlike the total population figures.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2023-03-31"
       },
       {
         "Name": "Changes",
@@ -782,30 +782,56 @@
         "DataTo": "2026-09-30"
       },
       {
+        "Name": "Air Departures by Month",
+        "Stub": "AirDeparturesByMonth",
+        "Desc": "Passengers departing by air, by month from 2019",
+        "Filename": "tourism/air_departures_by_month.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "passengers",
+        "Notes": "Departing passenger movements, including visitors returning home.",
+        "Updated": "2026-12-05T07:16:49",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Sea Departures by Month",
+        "Stub": "SeaDeparturesByMonth",
+        "Desc": "Passengers departing by sea, by month from 2019",
+        "Filename": "tourism/sea_departures_by_month.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "passengers",
+        "Notes": "Departing passenger movements, including visitors returning home.",
+        "Updated": "2026-12-05T07:16:49",
+        "DataTo": "2026-09-30"
+      },
+      {
         "Name": "Air by Month",
         "Stub": "AirByMonth",
-        "Desc": "Incoming air passengers by month",
+        "Desc": "Air passenger movements by month, 2002 to June 2023",
         "Filename": "tourism/air_by_month.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
+        "Notes": "An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
         "Updated": "2024-05-16T19:06:15",
-        "DataTo": null
+        "DataTo": "2023-06-30"
       },
       {
         "Name": "Sea by Month",
         "Stub": "SeaByMonth",
-        "Desc": "Incoming sea passengers by month",
+        "Desc": "Sea passenger movements by month, 2002 to June 2023",
         "Filename": "tourism/sea_by_month.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
+        "Notes": "An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
         "Updated": "2024-05-16T19:12:17",
-        "DataTo": null
+        "DataTo": "2023-06-30"
       }
     ]
   },
@@ -826,9 +852,9 @@
         "Source": "http://www.guernsey.police.uk/article/6078/Publications",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "Offence names are as published each year and change between years. 2020 to 2023 are missing because the tables in those reports could not be read reliably.",
+        "Updated": "2026-12-05T07:22:38",
+        "DataTo": "2025-12-31"
       },
       {
         "Name": "Collisions",
@@ -840,8 +866,8 @@
         "Stale": null,
         "Unit": null,
         "Notes": null,
-        "Updated": "2021-08-12T17:03:39",
-        "DataTo": null
+        "Updated": "2026-12-05T07:22:38",
+        "DataTo": "2025-12-31"
       },
       {
         "Name": "Injuries",
@@ -865,9 +891,9 @@
         "Source": "http://www.guernsey.police.uk/article/6078/Publications",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2021-08-12T17:12:57",
-        "DataTo": null
+        "Notes": "People injured in road collisions, by severity. The 2019 figures are identical to 2018 in the published report.",
+        "Updated": "2026-12-05T07:22:38",
+        "DataTo": "2025-12-31"
       }
     ]
   },
@@ -1154,7 +1180,7 @@
         "Stale": null,
         "Unit": null,
         "Notes": null,
-        "Updated": "2026-12-05T07:07:53",
+        "Updated": "2026-12-05T07:15:47",
         "DataTo": "2024-12-31"
       }
     ]
@@ -1196,9 +1222,9 @@
         "Source": "https://www.gov.gg/data",
         "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2019-12-11T00:00:00",
-        "DataTo": null
+        "Notes": "Amounts are in pounds. Years from 2022 have no per-person figures or detailed breakdown and do not include capital investment; 2025 is published rounded to the nearest hundred thousand pounds.",
+        "Updated": "2026-12-05T07:15:47",
+        "DataTo": "2025-12-31"
       }
     ]
   }

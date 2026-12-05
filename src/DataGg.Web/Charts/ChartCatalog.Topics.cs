@@ -20,7 +20,7 @@ public static partial class ChartCatalog
             .GroupBy(r => r.Year)
             .Select(g => (Year: g.Key,
                 Reported: (double?)g.Sum(r => r.Reported ?? 0),
-                Detected: (double?)g.Sum(r => r.Detected ?? 0)))
+                Detected: g.Any(r => r.Detected != null) ? (double?)g.Sum(r => r.Detected ?? 0) : null))
             .ToList();
 
         return new ChartSpec
@@ -29,7 +29,7 @@ public static partial class ChartCatalog
             Kind = "column",
             YTitle = "Offences",
             Series = Yearly(totals, r => r.Year, ("Reported", r => r.Reported), ("Detected", r => r.Detected)),
-            Note = "Each year's total is the sum of every offence category published for that year. The categories change between years.",
+            Note = "Each year's total is the sum of every offence category published for that year. From 2018 crime is recorded under the UK recording standard, which counts some incidents that were not recorded before, and detections are no longer published, so 2018 onwards is not comparable with earlier years.",
             DataFiles = ["crime/crime.json"]
         };
     }
@@ -38,6 +38,12 @@ public static partial class ChartCatalog
     {
         var latest = data.Crime.Max(r => r.Year);
         var rows = data.Crime.Where(r => r.Year == latest).OrderByDescending(r => r.Reported ?? 0).Take(12).ToList();
+        var series = new List<ChartSeries> { new() { Name = "Reported", Data = rows.Select(r => (object)r.Reported).ToList() } };
+
+        if (rows.Any(r => r.Detected != null))
+        {
+            series.Add(new ChartSeries { Name = "Detected", Data = rows.Select(r => (object)r.Detected).ToList() });
+        }
 
         return new ChartSpec
         {
@@ -47,11 +53,7 @@ public static partial class ChartCatalog
             XTitle = "Offence",
             Categories = rows.Select(r => r.Offence).ToArray(),
             YTitle = "Offences",
-            Series =
-            [
-                new ChartSeries { Name = "Reported", Data = rows.Select(r => (object)r.Reported).ToList() },
-                new ChartSeries { Name = "Detected", Data = rows.Select(r => (object)r.Detected).ToList() }
-            ],
+            Series = series,
             Note = $"The twelve most reported offence categories in {latest}, the latest year published.",
             DataFiles = ["crime/crime.json"]
         };
@@ -272,7 +274,6 @@ public static partial class ChartCatalog
         Decimals = 1,
         Series = [Dated(data.FinanceBanking.OrderBy(r => ParseQuarter(r.Quarter)), r => ParseQuarter(r.Quarter),
             "Total deposits", r => Math.Round(r.TotalDeposits / 1000d, 1))],
-        Note = "Assumes the published figures are in millions of pounds; the data does not state its unit.",
         DataFiles = ["finance/banking.json"]
     };
 
@@ -281,7 +282,7 @@ public static partial class ChartCatalog
         Title = "Banking licences",
         XFormat = "quarter",
         YTitle = "Licences",
-        Series = [Dated(data.FinanceBanking.OrderBy(r => ParseQuarter(r.Quarter)), r => ParseQuarter(r.Quarter),
+        Series = [Dated(data.FinanceBanking.Where(r => r.BankingLicences != null).OrderBy(r => ParseQuarter(r.Quarter)), r => ParseQuarter(r.Quarter),
             "Banking licences", r => r.BankingLicences)],
         DataFiles = ["finance/banking.json"]
     };
@@ -302,16 +303,20 @@ public static partial class ChartCatalog
             Decimals = 1,
             Series =
             [
-                Dated(rows, r => ParseQuarter(r.Quarter), "Closed-ended funds", r => Math.Round(r.ClosedEndedFundNav / 1e9, 1)),
-                Dated(rows, r => ParseQuarter(r.Quarter), "Open-ended funds", r => Math.Round(r.OpenEndedFundNav / 1e9, 1))
+                Dated(rows, r => ParseQuarter(r.Quarter), "Closed-ended funds", r => Billions(r.ClosedEndedFundNav)),
+                Dated(rows, r => ParseQuarter(r.Quarter), "Open-ended funds", r => Billions(r.OpenEndedFundNav)),
+                Dated(rows, r => ParseQuarter(r.Quarter), "All funds", r => r.ClosedEndedFundNav == null && r.OpenEndedFundNav == null ? Billions(r.TotalNav) : null)
             ],
+            Note = "The split between closed-ended and open-ended funds is not in the published figures after early 2017, so later quarters show all funds together.",
             DataFiles = ["finance/fundsundermanagement.json"]
         };
     }
 
+    private static double? Billions(long? pounds) => pounds == null ? null : Math.Round(pounds.Value / 1e9, 1);
+
     private static ChartSpec FinanceFundsCount(DataCache data)
     {
-        var rows = data.FinanceFundsUnderManagement.OrderBy(r => ParseQuarter(r.Quarter)).ToList();
+        var rows = data.FinanceFundsUnderManagement.Where(r => r.TotalFunds != null).OrderBy(r => ParseQuarter(r.Quarter)).ToList();
 
         return new ChartSpec
         {
@@ -331,21 +336,15 @@ public static partial class ChartCatalog
 
     private static ChartSpec GovSpending(DataCache data)
     {
-        // The file holds more than one year's figures back to back with no year column,
-        // so only the first set is charted.
-        var first = new List<(string Name, double? Value)>();
-        foreach (var row in data.GovSpendingBreakdown)
-        {
-            if (first.Any(r => r.Name == row.Expenditure)) break;
-            first.Add((row.Expenditure, Math.Round(row.Amount / 1e6, 1)));
-        }
+        var year = data.GovSpendingBreakdown.Max(r => r.Year);
+        var latest = data.GovSpendingBreakdown.Where(r => r.Year == year)
+            .Select(r => (r.Expenditure, (double?)Math.Round(r.Amount / 1e6, 1)));
 
-        var spec = Ranked("Government spending by area", "Spending", "Area", first);
+        var spec = Ranked($"Government spending by area, {year}", "Spending", "Area", latest);
         spec.YTitle = "Spending";
         spec.Prefix = "£";
         spec.Suffix = "m";
         spec.Decimals = 1;
-        spec.Note = "The published data holds more than one year's figures without saying which year each is for. This is the first set in the file.";
         spec.DataFiles = ["government_spending/breakdown.json"];
         return spec;
     }

@@ -1,4 +1,13 @@
 [
+  {"Year":1999,"Landfill":15.6,"Recovery":null,"Recycled":2.9,"Composted":null,"Total":18.6},
+  {"Year":2000,"Landfill":15.7,"Recovery":null,"Recycled":3.2,"Composted":null,"Total":18.9},
+  {"Year":2001,"Landfill":15.6,"Recovery":null,"Recycled":3.4,"Composted":null,"Total":19.1},
+  {"Year":2002,"Landfill":16.2,"Recovery":null,"Recycled":3.7,"Composted":null,"Total":19.9},
+  {"Year":2003,"Landfill":16.8,"Recovery":null,"Recycled":3.9,"Composted":null,"Total":20.7},
+  {"Year":2004,"Landfill":17.2,"Recovery":null,"Recycled":4.1,"Composted":null,"Total":21.3},
+  {"Year":2005,"Landfill":17.7,"Recovery":null,"Recycled":4.3,"Composted":null,"Total":22},
+  {"Year":2006,"Landfill":17.3,"Recovery":null,"Recycled":6.3,"Composted":null,"Total":23.6},
+  {"Year":2007,"Landfill":16.3,"Recovery":null,"Recycled":7.4,"Composted":null,"Total":23.8},
   {"Year":2008,"Landfill":15.6,"Recovery":null,"Recycled":7.2,"Composted":1.3,"Total":24.1},
   {"Year":2009,"Landfill":15.3,"Recovery":null,"Recycled":7.3,"Composted":1.4,"Total":24},
   {"Year":2010,"Landfill":14.3,"Recovery":null,"Recycled":8.4,"Composted":3.7,"Total":26.5},

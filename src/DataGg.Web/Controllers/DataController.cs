@@ -45,7 +45,7 @@ namespace DataGg.Web.Controllers
         [HttpGet]
         [Route("government-spending/breakdown")]
         [Route("government-spending/breakdown.json")]
-        public async Task<IEnumerable<Breakdown>> GovernmentSpendingBreakdown()
+        public async Task<IEnumerable<BreakdownContainer>> GovernmentSpendingBreakdown()
         {
             var dataCache = await _cacheManager.DataCache.Get();
 
@@ -263,7 +263,7 @@ namespace DataGg.Web.Controllers
 /*        [HttpGet]
         [Route("")]
         [Route("")]
-        public async Task<IEnumerable<Breakdown>> GovSpendingBreakdown()
+        public async Task<IEnumerable<BreakdownContainer>> GovSpendingBreakdown()
         {
             var dataCache = await _cacheManager.DataCache.Get();
             return dataCache.GovSpendingBreakdown;
@@ -481,6 +481,24 @@ namespace DataGg.Web.Controllers
         {
             var dataCache = await _cacheManager.DataCache.Get();
             return dataCache.SailingsCruises;
+        }
+
+        [HttpGet]
+        [Route("tourism/air_departures_by_month")]
+        [Route("tourism/air_departures_by_month.json")]
+        public async Task<IEnumerable<AirByMonth>> TourismAirDeparturesByMonth()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismAirDeparturesByMonth;
+        }
+
+        [HttpGet]
+        [Route("tourism/sea_departures_by_month")]
+        [Route("tourism/sea_departures_by_month.json")]
+        public async Task<IEnumerable<SeaByMonth>> TourismSeaDeparturesByMonth()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.TourismSeaDeparturesByMonth;
         }
 
         [HttpGet]

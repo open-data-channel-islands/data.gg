@@ -51,7 +51,7 @@ public class DataCache
     public IEnumerable<Banking> FinanceBanking { get; init; }
     public IEnumerable<FundsUnderManagement> FinanceFundsUnderManagement { get; init; }
     public IEnumerable<Attendances> FireAndRescueAttendances { get; init; }
-    public IEnumerable<Breakdown> GovSpendingBreakdown { get; init; }
+    public IEnumerable<BreakdownContainer> GovSpendingBreakdown { get; init; }
     public IEnumerable<ChestAndHeartConcerns> HealthChestAndHeartConcerns { get; init; }
     public IEnumerable<ChestAndHeartTotals> HealthChestAndHeartTotals { get; init; }
     public IEnumerable<MedUnitBedDaysFiveYrAvg> HealthMedUnitBedDaysFiveYrAvg { get; init; }
@@ -78,6 +78,8 @@ public class DataCache
     public IEnumerable<AirByMonth> TourismAirByMonth { get; init; }
     public IEnumerable<Guernsey.Tourism.Cruises> TourismCruises { get; init; }
     public IEnumerable<SeaByMonth> TourismSeaByMonth { get; init; }
+    public IEnumerable<AirByMonth> TourismAirDeparturesByMonth { get; init; }
+    public IEnumerable<SeaByMonth> TourismSeaDeparturesByMonth { get; init; }
     public IEnumerable<Traffic> Traffic { get; init; }
     public IEnumerable<TrafficClassifications> TrafficClassifications { get; init; }
     public IEnumerable<TrafficCollisions> TrafficCollisions { get; init; }

@@ -8,7 +8,7 @@ public class Banking
     public string Quarter { get; set; }
 
     [JsonPropertyName("BankingLicences")]
-    public long BankingLicences { get; set; }
+    public long? BankingLicences { get; set; }
 
     [JsonPropertyName("TotalDeposits")]
     public long TotalDeposits { get; set; }

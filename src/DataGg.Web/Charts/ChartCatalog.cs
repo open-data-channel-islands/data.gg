@@ -36,6 +36,7 @@ public static partial class ChartCatalog
             ["inflation-index"] = InflationIndex,
             ["inflation-rpi-groups"] = InflationRpiGroups,
             ["overseas-aid"] = OverseasAid,
+            ["tourism-departures"] = TourismDepartures,
             ["tourism-air-vs-sea"] = TourismAirVsSea,
             ["registered-vehicles"] = RegisteredVehicles,
             ["waste-household"] = WasteHousehold,
@@ -403,6 +404,32 @@ public static partial class ChartCatalog
 
     // ---- tourism ----
 
+    private static ChartSpec TourismDepartures(DataCache data)
+    {
+        var air = new ChartSeries { Name = "Air" };
+        var sea = new ChartSeries { Name = "Sea" };
+
+        foreach (var year in data.TourismAirDeparturesByMonth.OrderBy(y => y.Year))
+        {
+            AddMonths(air, year.Year, Months(year));
+        }
+
+        foreach (var year in data.TourismSeaDeparturesByMonth.OrderBy(y => y.Year))
+        {
+            AddMonths(sea, year.Year, Months(year));
+        }
+
+        return new ChartSpec
+        {
+            Title = "Departing passengers by air and sea",
+            XFormat = "month",
+            YTitle = "Passengers",
+            Series = [air, sea],
+            Note = "Covid-19 travel restrictions cut passenger numbers sharply in 2020 and 2021.",
+            DataFiles = ["tourism/air_departures_by_month.json", "tourism/sea_departures_by_month.json"]
+        };
+    }
+
     private static ChartSpec TourismAirVsSea(DataCache data)
     {
         var air = new ChartSeries { Name = "Air" };
@@ -420,10 +447,11 @@ public static partial class ChartCatalog
 
         return new ChartSpec
         {
-            Title = "Incoming passengers by air and sea",
+            Title = "Passenger movements by air and sea, 2002 to mid-2023",
             XFormat = "month",
             YTitle = "Passengers",
             Series = [air, sea],
+            Note = "An earlier series that is no longer published. Its figures are about twice the departures above, so it appears to count arrivals and departures together.",
             DataFiles = ["tourism/air_by_month.json", "tourism/sea_by_month.json"]
         };
     }

@@ -17,7 +17,7 @@ public class BreakdownContainer
     public double Percent { get; set; }
 
     [JsonPropertyName("Per Capita")]
-    public double PerCapita { get; set; }
+    public double? PerCapita { get; set; }
 
     [JsonPropertyName("Breakdown")]
     public Breakdown[] Breakdown { get; set; }

@@ -42,4 +42,8 @@ public class Contributions
 
     [JsonPropertyName("Middle East Emergency Relief")]
     public long? MiddleEastEmergencyRelief { get; set; }
+
+    /// <summary>Contributions to the VaccinAid appeal, which are not attributed to a region.</summary>
+    [JsonPropertyName("VaccinAid")]
+    public long? VaccinAid { get; set; }
 }
