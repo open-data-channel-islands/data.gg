@@ -879,9 +879,9 @@
         "Filename": "tourism/air_by_month.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": "An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
+        "Notes": "Archived. An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
         "Updated": "2024-05-16T19:06:15",
         "DataTo": "2023-06-30"
       },
@@ -892,9 +892,9 @@
         "Filename": "tourism/sea_by_month.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": "An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
+        "Notes": "Archived. An earlier series that is no longer published. The figures are about twice the departures published since, so they appear to count arrivals and departures together.",
         "Updated": "2024-05-16T19:12:17",
         "DataTo": "2023-06-30"
       }
