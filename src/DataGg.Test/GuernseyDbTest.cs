@@ -645,5 +645,117 @@ namespace DataGg.Test
             Assert.IsNotNull(weatherMetOfficeMonthly);
             Assert.IsTrue(weatherMetOfficeMonthly.Length > 0);
         }
+
+        [TestMethod]
+        public async Task EconomyGdp()
+        {
+            var rows = await _guernseyDb.GetEconomyGdp();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EconomyCompanies()
+        {
+            var rows = await _guernseyDb.GetEconomyCompanies();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EconomyFreight()
+        {
+            var rows = await _guernseyDb.GetEconomyFreight();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EnvironmentAsianHornets()
+        {
+            var rows = await _guernseyDb.GetEnvironmentAsianHornets();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EnvironmentCattle()
+        {
+            var rows = await _guernseyDb.GetEnvironmentCattle();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task EnvironmentAirQuality()
+        {
+            var rows = await _guernseyDb.GetEnvironmentAirQuality();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task FishingCatches()
+        {
+            var rows = await _guernseyDb.GetFishingCatches();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HealthLifeExpectancy()
+        {
+            var rows = await _guernseyDb.GetHealthLifeExpectancy();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task TransportElectricVehicles()
+        {
+            var rows = await _guernseyDb.GetTransportElectricVehicles();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task WeatherSeaTemperature()
+        {
+            var rows = await _guernseyDb.GetWeatherSeaTemperature();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task WeatherFog()
+        {
+            var rows = await _guernseyDb.GetWeatherFog();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HousingLocalRents()
+        {
+            var rows = await _guernseyDb.GetHousingLocalRents();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task HousingAffordability()
+        {
+            var rows = await _guernseyDb.GetHousingAffordability();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
+        public async Task CrimeDomesticAbuse()
+        {
+            var rows = await _guernseyDb.GetCrimeDomesticAbuse();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
     }
 }

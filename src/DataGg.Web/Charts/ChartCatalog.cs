@@ -98,7 +98,7 @@ public static partial class ChartCatalog
 
     public static ChartSpec Build(string name, DataCache data)
     {
-        if (!Builders.TryGetValue(name, out var builder))
+        if (!Builders.TryGetValue(name, out var builder) && !MoreBuilders.TryGetValue(name, out builder))
         {
             throw new ArgumentException($"There is no chart called '{name}'.", nameof(name));
         }

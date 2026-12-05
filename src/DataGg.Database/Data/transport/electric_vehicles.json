@@ -1,0 +1,13 @@
+[
+  {"Year":2015,"Electric vehicles":28,"Electric motorcycles":12,"Hybrid vehicles":181},
+  {"Year":2016,"Electric vehicles":52,"Electric motorcycles":16,"Hybrid vehicles":236},
+  {"Year":2017,"Electric vehicles":147,"Electric motorcycles":21,"Hybrid vehicles":288},
+  {"Year":2018,"Electric vehicles":281,"Electric motorcycles":23,"Hybrid vehicles":384},
+  {"Year":2019,"Electric vehicles":420,"Electric motorcycles":51,"Hybrid vehicles":496},
+  {"Year":2020,"Electric vehicles":669,"Electric motorcycles":89,"Hybrid vehicles":695},
+  {"Year":2021,"Electric vehicles":1063,"Electric motorcycles":115,"Hybrid vehicles":1012},
+  {"Year":2022,"Electric vehicles":1370,"Electric motorcycles":167,"Hybrid vehicles":1338},
+  {"Year":2023,"Electric vehicles":1800,"Electric motorcycles":213,"Hybrid vehicles":1757},
+  {"Year":2024,"Electric vehicles":2205,"Electric motorcycles":233,"Hybrid vehicles":2354},
+  {"Year":2025,"Electric vehicles":2693,"Electric motorcycles":241,"Hybrid vehicles":3020}
+]

@@ -80,6 +80,20 @@ public class DataCache
     public IEnumerable<SeaByMonth> TourismSeaByMonth { get; init; }
     public IEnumerable<AirByMonth> TourismAirDeparturesByMonth { get; init; }
     public IEnumerable<SeaByMonth> TourismSeaDeparturesByMonth { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Crime.DomesticAbuse> CrimeDomesticAbuse { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Houses.Affordability> HousingAffordability { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Houses.LocalRents> HousingLocalRents { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Weather.Fog> WeatherFog { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Weather.SeaTemperature> WeatherSeaTemperature { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Transport.ElectricVehicles> TransportElectricVehicles { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Health.LifeExpectancy> HealthLifeExpectancy { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Fishing.Catches> FishingCatches { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Environment.AirQuality> EnvironmentAirQuality { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Environment.Cattle> EnvironmentCattle { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Environment.AsianHornets> EnvironmentAsianHornets { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Economy.Freight> EconomyFreight { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Economy.Companies> EconomyCompanies { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Economy.Gdp> EconomyGdp { get; init; }
     public IEnumerable<Traffic> Traffic { get; init; }
     public IEnumerable<TrafficClassifications> TrafficClassifications { get; init; }
     public IEnumerable<TrafficCollisions> TrafficCollisions { get; init; }

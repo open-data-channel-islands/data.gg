@@ -68,6 +68,19 @@
         "Notes": null,
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
+      },
+      {
+        "Name": "Domestic Abuse",
+        "Stub": "DomesticAbuse",
+        "Desc": "Domestic abuse cases referred to the police and to MARAC",
+        "Filename": "crime/domestic_abuse.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "From 2018 the police record crime under the UK recording standard, which counts some incidents that were not recorded before. MARAC is the multi-agency risk assessment conference, which handles the highest-risk cases.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
       }
     ]
   },
@@ -447,6 +460,19 @@
         "Notes": null,
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Life Expectancy",
+        "Stub": "LifeExpectancy",
+        "Desc": "Life expectancy at birth and at 65, three-year averages",
+        "Filename": "health/life_expectancy.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "years",
+        "Notes": "Each figure is an average over three years. At 65 is the further years a 65 year old can expect to live.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2022-12-31"
       }
     ]
   },
@@ -522,6 +548,32 @@
         "Notes": null,
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Local Market Rents",
+        "Stub": "LocalRents",
+        "Desc": "Local market monthly rent and rental index by quarter",
+        "Filename": "houses/local_rents.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "Monthly rent is the mix-adjusted average in pounds. The index is 100 in the fourth quarter of 2009.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2026-06-30"
+      },
+      {
+        "Name": "Affordability",
+        "Stub": "Affordability",
+        "Desc": "Local market purchase price and rent compared with earnings",
+        "Filename": "houses/affordability.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "Price to earnings is the average local market purchase price as a multiple of median annual earnings. Rent to earnings is annual rent as a share of median annual earnings.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2024-09-30"
       }
     ]
   },
@@ -917,6 +969,19 @@
         "Notes": null,
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Electric Vehicles",
+        "Stub": "ElectricVehicles",
+        "Desc": "Registered electric and hybrid vehicles",
+        "Filename": "transport/electric_vehicles.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "vehicles",
+        "Notes": "Registered at the end of each year. Electric vehicles excludes motorcycles, which are counted separately.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
       }
     ]
   },
@@ -1067,6 +1132,32 @@
         "Notes": null,
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Sea Temperature",
+        "Stub": "SeaTemperature",
+        "Desc": "Annual average, minimum and maximum sea temperature from 1980",
+        "Filename": "weather/sea_temperature.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "°C",
+        "Notes": null,
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Fog",
+        "Stub": "Fog",
+        "Desc": "Days and hours of fog at the airport",
+        "Filename": "weather/fog.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "Fog means visibility below 600 metres during airport operating hours.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
       }
     ]
   },
@@ -1196,13 +1287,124 @@
     ]
   },
   {
-    "Name": "Fishing",
-    "Stub": "Fishing",
-    "Desc": "Coming soon",
-    "Image": "i-1029-fish-2x",
-    "ComingSoon": true,
+    "Name": "Economy",
+    "Stub": "Economy",
+    "Desc": "GDP, companies and freight",
+    "Image": "i-798-filter-2x",
+    "ComingSoon": false,
     "ShowOnSite": true,
     "DataSets": [
+      {
+        "Name": "GDP",
+        "Stub": "Gdp",
+        "Desc": "Gross domestic product, nominal and real, from 2009",
+        "Filename": "economy/gdp.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "GDP is in millions of pounds; GDP per capita is in pounds. Real figures are restated in 2023 prices.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "Companies",
+        "Stub": "Companies",
+        "Desc": "Companies on the Guernsey Registry at 31 March",
+        "Filename": "economy/companies.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "companies",
+        "Notes": "Counted at 31 March each year.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2026-03-31"
+      },
+      {
+        "Name": "Freight",
+        "Stub": "Freight",
+        "Desc": "Freight imported and exported through the harbours and airport",
+        "Filename": "economy/freight.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "tonnes",
+        "Notes": null,
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Environment",
+    "Stub": "Environment",
+    "Desc": "Air quality, farming and Asian hornets",
+    "Image": "i-883-beaker-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Asian Hornets",
+        "Stub": "AsianHornets",
+        "Desc": "Asian hornet sightings, queens captured and nests found",
+        "Filename": "environment/asian_hornets.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "The 2026 figures cover January to September.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Cattle",
+        "Stub": "Cattle",
+        "Desc": "Dairy farms and cattle numbers",
+        "Filename": "environment/cattle.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": "Counted at the end of each year.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Air Quality",
+        "Stub": "AirQuality",
+        "Desc": "Island average nitrogen dioxide and sulphur dioxide levels",
+        "Filename": "environment/air_quality.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "micrograms per cubic metre",
+        "Notes": "Island averages. The legal maximum is 40 for nitrogen dioxide and 20 for sulphur dioxide.",
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Fishing",
+    "Stub": "Fishing",
+    "Desc": "Shellfish and wetfish catches",
+    "Image": "i-1029-fish-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Catches",
+        "Stub": "Catches",
+        "Desc": "Shellfish and wetfish landed, by type",
+        "Filename": "fishing/catches.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": "tonnes",
+        "Notes": null,
+        "Updated": "2026-12-05T07:27:21",
+        "DataTo": "2024-12-31"
+      }
     ]
   },
   {

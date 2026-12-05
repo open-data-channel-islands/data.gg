@@ -22,12 +22,19 @@ public static class ChartPages
             new ChartSection("totals", "Crimes reported and detected", "crime-totals"),
             new ChartSection("offences", "Most reported offences", "crime-offences"),
             new ChartSection("prison", "Prison population", "prison-population"),
-            new ChartSection("worried", "Worry about crime", "crime-worried")),
+            new ChartSection("worried", "Worry about crime", "crime-worried"),
+            new ChartSection("domestic-abuse", "Domestic abuse", "crime-domestic-abuse")),
 
         ["Earnings"] = new("Earnings",
             new ChartSection("sex", "Earnings by sex", "earnings-sex"),
             new ChartSection("sector", "Earnings by sector", "earnings-sector"),
             new ChartSection("age", "Earnings by age group", "earnings-age-group")),
+
+        ["Economy"] = new("Economy",
+            new ChartSection("gdp", "Gross domestic product", "economy-gdp"),
+            new ChartSection("gdp-per-capita", "GDP per person", "economy-gdp-per-capita"),
+            new ChartSection("companies", "Registered companies", "economy-companies"),
+            new ChartSection("freight", "Freight", "economy-freight")),
 
         ["Education"] = new("Education",
             new ChartSection("gcse", "GCSE results", "education-gcse-overall"),
@@ -52,6 +59,11 @@ public static class ChartPages
             new ChartSection("gas", "Gas usage", "energy-gas"),
             new ChartSection("oil", "Oil imports", "energy-oil")),
 
+        ["Environment"] = new("Environment",
+            new ChartSection("air-quality", "Air quality", "environment-air-quality"),
+            new ChartSection("asian-hornets", "Asian hornets", "environment-asian-hornets"),
+            new ChartSection("cattle", "Cattle", "environment-cattle")),
+
         ["Finance"] = new("Finance",
             new ChartSection("deposits", "Bank deposits", "finance-deposits"),
             new ChartSection("licences", "Banking licences", "finance-licences"),
@@ -61,6 +73,9 @@ public static class ChartPages
         ["FireAndRescue"] = new("Fire and Rescue",
             new ChartSection("attendances", "Attendances", "fire-attendances")),
 
+        ["Fishing"] = new("Fishing",
+            new ChartSection("catches", "Fish and shellfish landed", "fishing-catches")),
+
         ["GovernmentSpending"] = new("Government Spending",
             new ChartSection("breakdown", "Spending by area", "government-spending")),
 
@@ -68,6 +83,8 @@ public static class ChartPages
             new ChartSection("bed-days", "Hospital bed days by specialty", "health-bed-days"),
             new ChartSection("bed-days-by-cause", "Medical unit bed days by cause", "health-bed-days-by-cause"),
             new ChartSection("screenings", "Chest and heart screenings", "health-screenings"),
+            new ChartSection("life-expectancy", "Life expectancy at birth", "health-life-expectancy"),
+            new ChartSection("life-expectancy-at-65", "Life expectancy at 65", "health-life-expectancy-at-65"),
             new ChartSection("concerns", "Concerns found at screenings", "health-concerns")),
 
         ["Housing"] = new("Housing",
@@ -76,6 +93,8 @@ public static class ChartPages
             new ChartSection("transactions", "Sales per quarter", "housing-transactions"),
             new ChartSection("units", "Housing units", "housing-units"),
             new ChartSection("types", "Units by type", "housing-types"),
+            new ChartSection("rents", "Local market rents", "housing-rents"),
+            new ChartSection("affordability", "Prices compared with earnings", "housing-affordability"),
             new ChartSection("bedrooms", "Units by bedrooms", "housing-bedrooms")),
 
         ["Inflation"] = new("Inflation",
@@ -111,7 +130,8 @@ public static class ChartPages
             new ChartSection("offences", "Most common offences", "traffic-offences")),
 
         ["Transport"] = new("Transport",
-            new ChartSection("registered-vehicles", "Registered vehicles", "registered-vehicles")),
+            new ChartSection("registered-vehicles", "Registered vehicles", "registered-vehicles"),
+            new ChartSection("electric-vehicles", "Electric and hybrid vehicles", "transport-electric-vehicles")),
 
         ["Waste"] = new("Waste",
             new ChartSection("household", "Household waste", "waste-household"),
@@ -131,7 +151,9 @@ public static class ChartPages
             new ChartSection("temperature", "Temperature", "weather-temperature"),
             new ChartSection("rainfall", "Rainfall", "weather-rainfall"),
             new ChartSection("sunshine", "Sunshine", "weather-sunshine"),
-            new ChartSection("frost", "Frost days", "weather-frost-days"))
+            new ChartSection("frost", "Frost days", "weather-frost-days"),
+            new ChartSection("sea-temperature", "Sea temperature", "weather-sea-temperature"),
+            new ChartSection("fog", "Fog", "weather-fog"))
     };
 
     /// <summary>Where a chart from the catalogue appears: its topic stub and the id of its section, or null.</summary>

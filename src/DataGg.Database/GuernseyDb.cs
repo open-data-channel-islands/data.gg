@@ -102,6 +102,20 @@ public class GuernseyDb
             WeatherFrostDays = await GetWeatherFrostDays(),
             WeatherMetOfficeAnnual = await GetWeatherMetOfficeAnnual(),
             WeatherMetOfficeMonthly = await GetWeatherMetOfficeMonthly(),
+            CrimeDomesticAbuse = await GetCrimeDomesticAbuse(),
+            HousingAffordability = await GetHousingAffordability(),
+            HousingLocalRents = await GetHousingLocalRents(),
+            WeatherFog = await GetWeatherFog(),
+            WeatherSeaTemperature = await GetWeatherSeaTemperature(),
+            TransportElectricVehicles = await GetTransportElectricVehicles(),
+            HealthLifeExpectancy = await GetHealthLifeExpectancy(),
+            FishingCatches = await GetFishingCatches(),
+            EnvironmentAirQuality = await GetEnvironmentAirQuality(),
+            EnvironmentCattle = await GetEnvironmentCattle(),
+            EnvironmentAsianHornets = await GetEnvironmentAsianHornets(),
+            EconomyFreight = await GetEconomyFreight(),
+            EconomyCompanies = await GetEconomyCompanies(),
+            EconomyGdp = await GetEconomyGdp(),
         };
     }
 
@@ -594,5 +608,89 @@ public class GuernseyDb
         var json = await ReadJson("weather/metoffice_monthly_report.json");
         var metofficeMonthlyReport = JsonSerializer.Deserialize<MetOfficeMonthly[]>(json);
         return metofficeMonthlyReport;
+    }
+
+    public async Task<DataGg.Core.Guernsey.Economy.Gdp[]> GetEconomyGdp()
+    {
+        var json = await ReadJson("economy/gdp.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Economy.Gdp[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Economy.Companies[]> GetEconomyCompanies()
+    {
+        var json = await ReadJson("economy/companies.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Economy.Companies[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Economy.Freight[]> GetEconomyFreight()
+    {
+        var json = await ReadJson("economy/freight.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Economy.Freight[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Environment.AsianHornets[]> GetEnvironmentAsianHornets()
+    {
+        var json = await ReadJson("environment/asian_hornets.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Environment.AsianHornets[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Environment.Cattle[]> GetEnvironmentCattle()
+    {
+        var json = await ReadJson("environment/cattle.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Environment.Cattle[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Environment.AirQuality[]> GetEnvironmentAirQuality()
+    {
+        var json = await ReadJson("environment/air_quality.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Environment.AirQuality[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Fishing.Catches[]> GetFishingCatches()
+    {
+        var json = await ReadJson("fishing/catches.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Fishing.Catches[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Health.LifeExpectancy[]> GetHealthLifeExpectancy()
+    {
+        var json = await ReadJson("health/life_expectancy.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Health.LifeExpectancy[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Transport.ElectricVehicles[]> GetTransportElectricVehicles()
+    {
+        var json = await ReadJson("transport/electric_vehicles.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Transport.ElectricVehicles[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Weather.SeaTemperature[]> GetWeatherSeaTemperature()
+    {
+        var json = await ReadJson("weather/sea_temperature.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Weather.SeaTemperature[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Weather.Fog[]> GetWeatherFog()
+    {
+        var json = await ReadJson("weather/fog.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Weather.Fog[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Houses.LocalRents[]> GetHousingLocalRents()
+    {
+        var json = await ReadJson("houses/local_rents.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Houses.LocalRents[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Houses.Affordability[]> GetHousingAffordability()
+    {
+        var json = await ReadJson("houses/affordability.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Houses.Affordability[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Crime.DomesticAbuse[]> GetCrimeDomesticAbuse()
+    {
+        var json = await ReadJson("crime/domestic_abuse.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Crime.DomesticAbuse[]>(json);
     }
 }
