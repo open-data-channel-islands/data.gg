@@ -1,0 +1,231 @@
+@page
+@using DataGg.Web.Charts
+@model FactsModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+    ViewData["Title"] = "Facts and figures";
+}
+
+@functions {
+    private static string Arrow(Fact fact) => fact.RawChange > 0 ? "▲" : fact.RawChange < 0 ? "▼" : "•";
+}
+
+<p class="lead">How Guernsey's headline figures have moved, with the biggest jumps and losses picked out. Choose how far back to look.</p>
+
+<div class="facts-range">
+    <ul class="chart-nav" aria-label="Range">
+        @foreach (var years in FactsModel.Presets)
+        {
+            <li><a href="/Facts?years=@years" aria-current="@(Model.IsPreset(years) ? "true" : null)">@FactsModel.PresetLabel(years)</a></li>
+        }
+    </ul>
+
+    @if (Model.HasData)
+    {
+        <form method="get" action="/Facts" class="facts-years">
+            <label>
+                From
+                <select name="from">
+                    @for (var year = Model.FirstYear; year <= Model.LastYear; year++)
+                    {
+                        <option value="@year" selected="@(year == (Model.From ?? Model.LastYear - 5))">@year</option>
+                    }
+                </select>
+            </label>
+            <label>
+                to
+                <select name="to">
+                    @for (var year = Model.FirstYear; year <= Model.LastYear; year++)
+                    {
+                        <option value="@year" selected="@(year == (Model.To ?? Model.LastYear))">@year</option>
+                    }
+                </select>
+            </label>
+            <button type="submit" class="button button-small">Show these years</button>
+        </form>
+    }
+</div>
+
+@if (!Model.HasData)
+{
+    <div class="notice"><p>The data is still loading. Please try again in a moment.</p></div>
+}
+else if (Model.All.Count == 0)
+{
+    <div class="notice"><p>None of the figures have data for @Model.Range.Describe(). Try a wider range.</p></div>
+}
+else
+{
+    <p class="muted">
+        @if (Model.Range.IsCustom)
+        {
+            <span>Comparing the first and last figures within @Model.Range.Describe(). Figures with no data in those years are left out.</span>
+        }
+        else
+        {
+            <span>Each figure is compared across @Model.Range.Describe() it has, so the dates differ from row to row and are shown beside each one.</span>
+        }
+    </p>
+
+    <section class="section">
+        <div class="section-head">
+            <h2>What stands out</h2>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card">
+                <h3>Biggest jumps</h3>
+                @if (Model.Rises.Count == 0)
+                {
+                    <p class="muted">Nothing rose sharply over this range.</p>
+                }
+                else
+                {
+                    <ul class="fact-list">
+                        @foreach (var fact in Model.Rises)
+                        {
+                            <li>
+                                <a href="@fact.Url">@fact.Label</a>
+                                <span class="fact-move">▲ @(fact.PercentText ?? fact.Change)</span>
+                                <span class="fact-detail">@fact.StartValue → @fact.EndValue, @fact.StartPeriod to @fact.EndPeriod</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <div class="card">
+                <h3>Biggest losses</h3>
+                @if (Model.Falls.Count == 0)
+                {
+                    <p class="muted">Nothing fell sharply over this range.</p>
+                }
+                else
+                {
+                    <ul class="fact-list">
+                        @foreach (var fact in Model.Falls)
+                        {
+                            <li>
+                                <a href="@fact.Url">@fact.Label</a>
+                                <span class="fact-move">▼ @(fact.PercentText ?? fact.Change)</span>
+                                <span class="fact-detail">@fact.StartValue → @fact.EndValue, @fact.StartPeriod to @fact.EndPeriod</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <div class="card">
+                <h3>Record highs and lows</h3>
+                @if (Model.Records.Count == 0)
+                {
+                    <p class="muted">No figure is at its highest or lowest on record.</p>
+                }
+                else
+                {
+                    <ul class="fact-list">
+                        @foreach (var fact in Model.Records)
+                        {
+                            <li>
+                                <a href="@fact.Url">@fact.Label</a>
+                                <span class="fact-move">@(fact.RecordHigh ? "Highest on record" : "Lowest on record")</span>
+                                <span class="fact-detail">@fact.EndValue in @fact.EndPeriod</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <p class="muted facts-rule">
+            A big jump or loss is a change of at least @Facts.BigChangePercent(1).ToString("0")% over one year, rising to
+            @Facts.BigChangePercent(5).ToString("0")% over five and @Facts.BigChangePercent(11).ToString("0")% over ten or more,
+            or @Facts.BigChangePoints.ToString("0") percentage points for a rate. Very small counts are not flagged.
+            Comparisons that start or end in 2020 or 2021 reflect the Covid-19 restrictions.
+            @if (Model.StaleCount > 0)
+            {
+                <span>@Model.StaleCount figures whose data ends more than @Facts.StaleAfterYears years ago are in the tables below but left out of these highlights.</span>
+            }
+        </p>
+    </section>
+
+    @foreach (var topic in Model.ByTopic)
+    {
+        <section class="section">
+            <h2>@topic.Key</h2>
+            <div class="table-wrap">
+                <table class="table-facts">
+                    <thead>
+                        <tr>
+                            <th scope="col">Figure</th>
+                            <th scope="col" class="num">From</th>
+                            <th scope="col" class="num">To</th>
+                            <th scope="col" class="num">Change</th>
+                            <th scope="col" class="fact-trend-head">Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var fact in topic)
+                        {
+                            var points = fact.SparklinePoints();
+                            <tr>
+                                <th scope="row">
+                                    <a href="@fact.Url">@fact.Label</a>
+                                    <span class="fact-tags">
+                                        @if (fact.BigRise)
+                                        {
+                                            <span class="badge">Big jump</span>
+                                        }
+                                        @if (fact.BigFall)
+                                        {
+                                            <span class="badge">Big loss</span>
+                                        }
+                                        @if (fact.RecordHigh)
+                                        {
+                                            <span class="badge">Record high</span>
+                                        }
+                                        @if (fact.RecordLow)
+                                        {
+                                            <span class="badge">Record low</span>
+                                        }
+                                        @if (fact.Dated)
+                                        {
+                                            <span class="badge badge-quiet">Data ends @fact.EndPeriod</span>
+                                        }
+                                        @if (fact.Shortened)
+                                        {
+                                            <span class="badge badge-quiet">Starts @fact.StartPeriod</span>
+                                        }
+                                    </span>
+                                </th>
+                                <td class="num">
+                                    @fact.StartValue
+                                    <span class="fact-period">@fact.StartPeriod</span>
+                                </td>
+                                <td class="num">
+                                    @fact.EndValue
+                                    <span class="fact-period">@fact.EndPeriod</span>
+                                </td>
+                                <td class="num">
+                                    <span class="fact-move">@Arrow(fact) @(fact.PercentText ?? fact.Change)</span>
+                                    @if (fact.PercentText != null)
+                                    {
+                                        <span class="fact-period">@fact.Change</span>
+                                    }
+                                </td>
+                                <td class="fact-trend">
+                                    @if (points != null)
+                                    {
+                                        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+                                            <polyline points="@points" />
+                                        </svg>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+}

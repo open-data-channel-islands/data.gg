@@ -427,3 +427,36 @@ main:has(> .band-pink:last-child) { padding-bottom: 0; }
 .island-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-2); pointer-events: none; }
 .island.is-ready .island-status { display: none; }
 .island.is-failed canvas { display: none; }
+
+/* ---------- facts and figures ---------- */
+
+.facts-range { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }
+.facts-range .chart-nav { margin: 0; }
+.facts-range .chart-nav a[aria-current="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.facts-years { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9375rem; }
+.facts-years select {
+  margin-left: 0.25rem; padding: 0.3rem 0.5rem; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.facts-rule { margin-top: 1rem; font-size: 0.8125rem; }
+.fact-list { list-style: none; margin: 0; padding: 0; }
+.fact-list li { display: grid; grid-template-columns: 1fr auto; gap: 0 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.fact-list li:first-child { border-top: 0; padding-top: 0; }
+.fact-list li:last-child { padding-bottom: 0; }
+.fact-move { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fact-detail { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.table-facts th, .table-facts td { vertical-align: middle; }
+.table-facts tbody th { font-weight: 400; min-width: 14rem; }
+.table-facts .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fact-period { display: block; color: var(--ink-2); font-size: 0.8125rem; }
+.fact-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+.fact-tags:empty { display: none; }
+.fact-trend, .fact-trend-head { width: 9rem; }
+.fact-trend .sparkline { display: block; width: 8rem; height: 1.75rem; margin: 0; }
+
+/* ---------- about page ---------- */
+
+.about-photo { float: right; width: 11rem; margin: 0 0 1rem 1.5rem; }
+.about-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.about-photo figcaption { margin-top: 0.375rem; font-size: 0.8125rem; color: var(--ink-2); text-align: center; }
+@media (max-width: 30rem) { .about-photo { float: none; width: 9rem; margin: 0 auto 1rem; } }

@@ -132,6 +132,23 @@ public static class ChartPages
             new ChartSection("frost", "Frost days", "weather-frost-days"))
     };
 
+    /// <summary>Where a chart from the catalogue appears: its topic stub and the id of its section, or null.</summary>
+    public static (string Stub, string SectionId)? Locate(string chart)
+    {
+        foreach (var page in Pages)
+        {
+            foreach (var section in page.Value.Sections)
+            {
+                if (string.Equals(section.Chart, chart, StringComparison.OrdinalIgnoreCase))
+                {
+                    return (page.Key, section.Id);
+                }
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>The chart page for a topic, or null when the topic has no charts.</summary>
     public static ChartPage Find(string stub) =>
         stub != null && Pages.TryGetValue(stub, out var page) ? page : null;
