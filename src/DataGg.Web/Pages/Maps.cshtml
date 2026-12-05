@@ -2,14 +2,53 @@
 @model MapsModel
 @{
     Layout = "Shared/_NormalPageLayout.cshtml";
-    ViewData["Title"] = "Maps";
+    ViewData["Title"] = "3D map";
     ViewData[Seo.TitleKey] = "3D map of Guernsey - data.gg";
-    ViewData[Seo.DescriptionKey] = "An interactive 3D model of Guernsey, Herm and Sark with the roads laid over the terrain, that you can turn, zoom and stretch in height.";
+    ViewData[Seo.DescriptionKey] = "An interactive 3D map of Guernsey, Herm, Sark and Alderney with roads, place names, parish populations and today's flights and ferries.";
 }
 
-<h2>Guernsey, Herm and Sark in 3D</h2>
+<h2>The Bailiwick in 3D</h2>
 
-<p class="lead">Drag to turn the island, scroll or pinch to zoom, and right-drag or two-finger drag to move around.</p>
+<p class="lead">Drag to turn the islands, scroll or pinch to zoom, and right-drag or two-finger drag to move around.</p>
+
+<div class="island-toolbar">
+    <div class="island-goto" role="group" aria-label="Go to an island">
+        <span>Go to</span>
+        <button type="button" class="button button-small" data-island-goto="-2.585,49.458,1">Guernsey</button>
+        <button type="button" class="button button-small" data-island-goto="-2.450,49.472,0.22">Herm</button>
+        <button type="button" class="button button-small" data-island-goto="-2.362,49.430,0.38">Sark</button>
+        <button type="button" class="button button-small" data-island-goto="-2.205,49.716,0.3">Alderney</button>
+    </div>
+    <div class="table-actions">
+        <button type="button" class="button button-small button-primary" aria-pressed="false" data-island-tour>&#9654; Fly-by</button>
+        <button type="button" class="button button-small" data-island-reset>Reset view</button>
+        <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
+    </div>
+</div>
+
+<div class="island-toolbar">
+    <div class="island-goto" role="group" aria-label="What the map shows">
+        <span>Show</span>
+        <button type="button" class="button button-small" aria-pressed="true" data-island-roads>Roads</button>
+        <button type="button" class="button button-small" aria-pressed="true" data-island-places>Names</button>
+        <button type="button" class="button button-small" aria-pressed="false" data-island-live>Flights and ferries</button>
+        <button type="button" class="button button-small" aria-pressed="false" data-island-wire>Mesh</button>
+    </div>
+    <label class="island-height">
+        Parishes
+        <select data-island-figures>
+            <option value="">By height</option>
+            <option value="population">By population</option>
+            <option value="density">By people per km²</option>
+        </select>
+    </label>
+    <label class="island-height">
+        Ride along
+        <select data-island-ride-choice>
+            <option value="">Choose a ride</option>
+        </select>
+    </label>
+</div>
 
 <div class="island-toolbar">
     <label class="island-height">
@@ -17,18 +56,16 @@
         <input type="range" min="1" max="5" step="0.5" value="2" data-island-height />
         <span data-island-height-label>2×</span>
     </label>
-    <div class="island-goto" role="group" aria-label="Go to an island">
-        <span>Go to</span>
-        <button type="button" class="button button-small" data-island-goto="-2.585,49.458,1">Guernsey</button>
-        <button type="button" class="button button-small" data-island-goto="-2.450,49.472,0.22">Herm</button>
-        <button type="button" class="button button-small" data-island-goto="-2.362,49.430,0.38">Sark</button>
-    </div>
-    <div class="table-actions">
-        <button type="button" class="button button-small" aria-pressed="true" data-island-roads>Roads</button>
-        <button type="button" class="button button-small" aria-pressed="false" data-island-wire>Show mesh</button>
-        <button type="button" class="button button-small" data-island-reset>Reset view</button>
-        <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
-    </div>
+    <label class="island-height">
+        Sea level
+        <input type="range" min="0" max="10" step="0.5" value="0" data-island-sea />
+        <span data-island-sea-label>today</span>
+    </label>
+    <label class="island-height">
+        Sun
+        <input type="range" min="5" max="21" step="0.25" value="13" data-island-sun />
+        <span data-island-sun-label>13:00</span>
+    </label>
 </div>
 
 <div class="island-toolbar">
@@ -43,7 +80,19 @@
 </div>
 
 <div class="island" data-island="/meshes/bailiwick/">
-    <p class="island-status" data-island-status>Loading the island…</p>
+    <p class="island-status" data-island-status>Loading the islands…</p>
+    <div class="island-labels" data-island-labels aria-hidden="true"></div>
+    <div class="island-legend" data-island-legend hidden>
+        <strong data-island-legend-title></strong>
+        <span class="island-legend-bar" data-island-legend-bar></span>
+        <span class="island-legend-ends"><span data-island-legend-low></span><span data-island-legend-high></span></span>
+        <span class="island-legend-note">Grey has no figure</span>
+    </div>
+    <div class="island-ride" data-island-ride hidden>
+        <span data-island-ride-text></span>
+        <span class="island-ride-hint">Drag to look around</span>
+        <button type="button" class="button button-small" data-island-ride-leave>Leave</button>
+    </div>
     <div class="island-slide" aria-hidden="true">
         <p class="island-slide-title" data-island-slide-title></p>
         <span class="island-slide-logo">data<span>.gg</span></span>
@@ -52,14 +101,23 @@
     <noscript><img src="/meshes/guernsey/guernsey-only-mesh-render.png" alt="Render of the Guernsey terrain mesh" /></noscript>
 </div>
 
-<p class="muted">
-    For a presentation, type a title and choose Present to show the map full screen with the title and the data.gg mark over it,
-    or Save as image to download the view you have set up as a 1920 by 1080 picture for a slide background.
-</p>
+<p class="muted" data-island-live-status role="status"></p>
+
+<div class="prose">
+    <ul>
+        <li><strong>Parishes</strong> colours each parish by its population, or by how closely people live together, from the <a href="/Charts/Population">population figures</a>.</li>
+        <li><strong>Flights and ferries</strong> shows today's arrivals and departures from the <a href="/Flights">flights</a> and <a href="/Sailings">sailings</a> boards as they come and go. The positions are worked out from the board times along the usual routes; nothing is being tracked.</li>
+        <li><strong>Ride along</strong> puts you in the cockpit of a flight or on the bridge of a ferry and replays its way in or out, quicker than life. Pick one from the list, or click a flight or ferry on the map. The routes are a simplification.</li>
+        <li><strong>Sea level</strong> raises the sea by up to 10 metres to show the low ground. It is a simple fill by height, not a flood forecast.</li>
+        <li><strong>Sun</strong> moves the sun through a summer's day, with shadows.</li>
+        <li><strong>Fly-by</strong> flies slowly round the coast and out to Herm and Sark until you touch the map.</li>
+        <li><strong>Present</strong> shows the map full screen with your title and the data.gg mark over it, and <strong>Save as image</strong> downloads the view you have set up as a 1920 by 1080 picture for a slide.</li>
+    </ul>
+</div>
 
 <p class="muted">
-    Heights are measured every 30 metres or so and coloured from the shore up to the highest ground. They are of the surface as seen
-    from above, so woods and buildings stand a little proud of the land around them. The roads are the island's public roads, with the main routes in white and the airport runway in grey.
+    Heights are measured every 30 metres or so. They are of the surface as seen from above, so woods and buildings stand a little proud
+    of the land around them. The roads are the public roads, with the main routes in white and the airport runways in grey.
 </p>
 
 <div class="section">
@@ -68,7 +126,7 @@
         Terrain: produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018,
         provided under COPERNICUS by the European Union and ESA; all rights reserved.
     </p>
-    <p>Roads: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence.</p>
+    <p>Roads, parish boundaries and place names: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence.</p>
 </div>
 
 <div class="section">
