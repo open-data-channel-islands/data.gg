@@ -128,7 +128,7 @@ public static class Facts
         new("Work and finance", "Self-employed", "employment-totals", "Self-employed"),
         new("Work and finance", "Registered unemployed", "employment-totals", "Registered unemployed"),
         new("Work and finance", "Bank deposits", "finance-deposits", "Total deposits"),
-        new("Work and finance", "Banking licences", "finance-licences", "Banking licences"),
+        new("Work and finance", "Licensed banks", "finance-licences", "Banking licences"),
 
         new("Population", "Population", "population-age-bands"),
         new("Population", "People aged 65 and over", "population-age-bands", "65 and over"),
@@ -148,12 +148,12 @@ public static class Facts
         new("Crime and safety", "Fire and rescue attendances", "fire-attendances"),
 
         new("Energy and environment", "Greenhouse gas emissions (kt CO₂e)", "emission-types"),
-        new("Energy and environment", "Electricity consumption", "energy-consumption"),
-        new("Energy and environment", "Renewable share of electricity", "energy-renewable", "Renewable"),
+        new("Energy and environment", "Electricity imported (MWh)", "energy-imported-vs-generated", "Imported"),
+        new("Energy and environment", "Electricity generated on island (MWh)", "energy-imported-vs-generated", "Generated on island"),
         new("Energy and environment", "Household waste recycled (thousand tonnes)", "waste-household", "Recycled"),
         new("Energy and environment", "Water pollution incidents", "water-pollution", "Incidents"),
 
-        new("Education and aid", "GCSE: 5+ A*–C including English and Maths", "education-gcse-overall", "5+ A*– C (including English and Maths)"),
+        new("Education and aid", "GCSE Attainment 8, Bailiwick", "education-gcse-attainment", "Bailiwick"),
         new("Education and aid", "Students in UK higher education", "education-students-in-uk"),
         new("Education and aid", "Overseas aid and emergency relief", "overseas-aid")
     ];

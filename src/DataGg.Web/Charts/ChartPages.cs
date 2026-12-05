@@ -37,7 +37,8 @@ public static class ChartPages
             new ChartSection("freight", "Freight", "economy-freight")),
 
         ["Education"] = new("Education",
-            new ChartSection("gcse", "GCSE results", "education-gcse-overall"),
+            new ChartSection("attainment-8", "GCSE Attainment 8", "education-gcse-attainment"),
+            new ChartSection("gcse", "GCSE results to 2022", "education-gcse-overall"),
             new ChartSection("gcse-schools", "GCSE results by school", "education-gcse-school"),
             new ChartSection("a-level", "A level grades", "education-a-level"),
             new ChartSection("btec", "BTEC grades", "education-btec"),
@@ -66,7 +67,7 @@ public static class ChartPages
 
         ["Finance"] = new("Finance",
             new ChartSection("deposits", "Bank deposits", "finance-deposits"),
-            new ChartSection("licences", "Banking licences", "finance-licences"),
+            new ChartSection("licences", "Licensed banks", "finance-licences"),
             new ChartSection("funds-value", "Value of funds under management", "finance-funds-nav"),
             new ChartSection("funds", "Number of funds", "finance-funds-count")),
 
@@ -155,6 +156,35 @@ public static class ChartPages
             new ChartSection("sea-temperature", "Sea temperature", "weather-sea-temperature"),
             new ChartSection("fog", "Fog", "weather-fog"))
     };
+
+    /// <summary>
+    /// The charts on a page whose data is no longer updated: every dataset behind them is marked as
+    /// archived in the index. A chart that cannot be built is left where it is.
+    /// </summary>
+    public static HashSet<string> Archived(ChartPage page, DataGg.Core.Types.DataCache data, IEnumerable<DataGg.Core.Types.DataCategoryDto> categories)
+    {
+        var stale = categories.SelectMany(c => c.DataSets)
+            .Where(ds => ds.Stale != null)
+            .Select(ds => ds.Filename)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var archived = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var section in page.Sections)
+        {
+            try
+            {
+                var files = ChartCatalog.Build(section.Chart, data).DataFiles;
+                if (files.Length > 0 && files.All(stale.Contains)) archived.Add(section.Chart);
+            }
+            catch (Exception)
+            {
+                // the chart itself reports the problem where it is drawn
+            }
+        }
+
+        return archived;
+    }
 
     /// <summary>Where a chart from the catalogue appears: its topic stub and the id of its section, or null.</summary>
     public static (string Stub, string SectionId)? Locate(string chart)

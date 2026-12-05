@@ -57,6 +57,7 @@ public class Startup
 
         // normal services
         services.AddSingleton<CacheManager>();
+        services.AddSingleton<NewsService>();
 
         // hosted services
         services.AddHostedService<CacheBackgroundService>();

@@ -18,6 +18,21 @@
 
 <div class="container">
 
+    @if (Model.News != null)
+    {
+        <aside class="news-home" aria-label="News">
+            <span class="badge">News</span>
+            <div>
+                <a class="news-home-title" href="/News/@Model.News.Slug">@Model.News.Title</a>
+                <span class="news-date"><time datetime="@Model.News.Date.ToString("yyyy-MM-dd")">@Model.News.Date.ToString("d MMMM yyyy")</time></span>
+                @if (Model.News.Summary.Length > 0)
+                {
+                    <p>@Model.News.Summary <a href="/News/@Model.News.Slug">Read more<span class="visually-hidden">: @Model.News.Title</span></a></p>
+                }
+            </div>
+        </aside>
+    }
+
     @if (Model.Headlines.Count > 0)
     {
         <section class="section" aria-labelledby="headlines-heading">

@@ -65,7 +65,7 @@
         "Source": "http://www.guernsey.police.uk/article/6078/Publications",
         "Stale": "2024-05-19",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. The survey behind these figures has not been repeated.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -99,9 +99,9 @@
         "Filename": "earnings/earnings_age_group.json",
         "Live": false,
         "Source": "http://www.gov.gg/earnings",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Earnings by age group were last published for 2014.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -148,11 +148,24 @@
         "Filename": "education/post16results.json",
         "Live": false,
         "Source": "http://www.education.gg/",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Results in this form were last published for 2015-16.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
+      },
+      {
+        "Name": "GCSE Attainment 8",
+        "Stub": "GcseAttainment",
+        "Desc": "Attainment 8 scores for States-maintained schools, the Bailiwick and England",
+        "Filename": "education/gcse_attainment.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/Level2-Results-2026",
+        "Stale": null,
+        "Unit": "Average Attainment 8 score",
+        "Notes": "Attainment 8 is a student\u0027s average grade across eight subjects including English and maths. It was not published for 2020 or 2021, when exams did not take place, and there is no Bailiwick figure for 2022.",
+        "Updated": "2026-12-05T12:00:00",
+        "DataTo": "2026-08-31"
       },
       {
         "Name": "GCSE Overall",
@@ -161,9 +174,9 @@
         "Filename": "education/gcse_overall.json",
         "Live": false,
         "Source": "http://www.education.gg/",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. These measures were last published for 2022; GCSE results are now reported as Attainment 8.",
         "Updated": "2026-12-05T07:07:53",
         "DataTo": "2022-08-31"
       },
@@ -174,9 +187,9 @@
         "Filename": "education/gcse_school.json",
         "Live": false,
         "Source": "http://www.education.gg/",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Results by school in this form were last published for 2015-16.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -282,9 +295,9 @@
         "Filename": "energy/electricity_consumption.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Consumption split by domestic and commercial use was last published for 2021.",
         "Updated": "2023-06-14T05:07:17",
         "DataTo": null
       },
@@ -294,12 +307,12 @@
         "Desc": "Imported vs generated electricity",
         "Filename": "energy/electricity_import_vs_generated.json",
         "Live": false,
-        "Source": "http://electricity.gg/",
-        "Stale": "2024-05-19",
+        "Source": "https://www.electricity.gg/about/our-company/carbon-reporting/",
+        "Stale": null,
         "Unit": null,
-        "Notes": null,
-        "Updated": "2022-03-05T18:02:16",
-        "DataTo": null
+        "Notes": "From 2021 the figures are for calendar years as published by Guernsey Electricity, and generation includes community solar.",
+        "Updated": "2026-12-05T12:00:00",
+        "DataTo": "2025-12-31"
       },
       {
         "Name": "Gas",
@@ -334,9 +347,9 @@
         "Filename": "energy/renewable_energy.json",
         "Live": false,
         "Source": "http://www.gov.gg/pru",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. This measure was last published for 2019.",
         "Updated": "2022-03-05T17:37:16",
         "DataTo": null
       }
@@ -356,12 +369,12 @@
         "Desc": "Banking data",
         "Filename": "finance/banking.json",
         "Live": false,
-        "Source": "http://www.gov.gg/pru",
+        "Source": "https://www.gfsc.gg/industry-sectors/banking/statistics",
         "Stale": null,
         "Unit": null,
-        "Notes": "Total deposits are in millions of pounds. The number of banking licences is not in the published figures after mid-2017.",
-        "Updated": "2026-12-05T07:15:47",
-        "DataTo": "2026-03-31"
+        "Notes": "Total deposits are in millions of pounds. From mid-2017 the number of banks is as published by the Guernsey Financial Services Commission.",
+        "Updated": "2026-12-05T12:00:00",
+        "DataTo": "2026-09-30"
       },
       {
         "Name": "Funds under Management",
@@ -369,12 +382,12 @@
         "Desc": "Funds under management",
         "Filename": "finance/fundsundermanagement.json",
         "Live": false,
-        "Source": "http://www.gov.gg/pru",
+        "Source": "https://www.gfsc.gg/industry-sectors/investment/statistics",
         "Stale": null,
         "Unit": null,
-        "Notes": "Net asset values are in pounds. After early 2017 only the total net asset value is published, so the fund counts and the closed-ended and open-ended split are empty.",
-        "Updated": "2026-12-05T07:15:47",
-        "DataTo": "2026-03-31"
+        "Notes": "The number of funds and the split between closed-ended and open-ended funds are not filled in for mid-2017 to early 2025.",
+        "Updated": "2026-12-05T12:00:00",
+        "DataTo": "2026-06-30"
       }
     ]
   },
@@ -416,9 +429,9 @@
         "Filename": "health/chest_and_heart_concerns.json",
         "Live": false,
         "Source": "http://www.chestandheart.org.gg/",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Guernsey Chest and Heart last published these figures for 2017.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -429,9 +442,9 @@
         "Filename": "health/chest_and_heart_totals.json",
         "Live": false,
         "Source": "http://www.chestandheart.org.gg/",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Guernsey Chest and Heart last published these figures for 2017.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -444,7 +457,7 @@
         "Source": "http://www.gov.gg/pru",
         "Stale": "2024-05-19",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Replaced by the medical unit bed days dataset.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -742,9 +755,9 @@
         "Filename": "population/district.json",
         "Live": false,
         "Source": "http://www.gov.gg/population",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Population by electoral district was last published for 2017, before island-wide voting replaced the districts.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -791,9 +804,9 @@
         "Filename": "sailings/condor_punctuality.json",
         "Live": false,
         "Source": "http://www.condorferries.co.uk/performance/punctuality-reports.aspx",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Condor Ferries last published punctuality reports for 2014.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },
@@ -804,9 +817,9 @@
         "Filename": "sailings/cruises.json",
         "Live": false,
         "Source": "http://www.guernseyharbours.gov.gg/CHttpHandler.ashx?id=93382&p=0",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. Covers cruise ship calls to 2019; current cruise passenger numbers are under Tourism.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       }
@@ -928,9 +941,9 @@
         "Filename": "traffic/traffic_injuries.json",
         "Live": false,
         "Source": "http://www.guernsey.police.uk/article/6078/Publications",
-        "Stale": null,
+        "Stale": "2026-12-05",
         "Unit": null,
-        "Notes": null,
+        "Notes": "Archived. The police changed how road users are grouped after 2015, so the series stops there.",
         "Updated": "2019-12-11T00:00:00",
         "DataTo": null
       },

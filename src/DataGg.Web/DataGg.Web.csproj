@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <PackageReference Include="LigerShark.WebOptimizer.Core" Version="3.0.477" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="11.0.0" />
     <PackageReference Include="morelinq" Version="4.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
@@ -14,6 +15,11 @@
     <PackageReference Include="Serilog.Settings.Configuration" Version="11.0.1" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the news articles are read from disk, so they have to travel with a publish -->
+    <Content Include="News/**/*.md" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

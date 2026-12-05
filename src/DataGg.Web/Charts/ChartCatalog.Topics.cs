@@ -279,9 +279,9 @@ public static partial class ChartCatalog
 
     private static ChartSpec FinanceLicences(DataCache data) => new()
     {
-        Title = "Banking licences",
+        Title = "Licensed banks",
         XFormat = "quarter",
-        YTitle = "Licences",
+        YTitle = "Banks",
         Series = [Dated(data.FinanceBanking.Where(r => r.BankingLicences != null).OrderBy(r => ParseQuarter(r.Quarter)), r => ParseQuarter(r.Quarter),
             "Banking licences", r => r.BankingLicences)],
         DataFiles = ["finance/banking.json"]
@@ -307,7 +307,7 @@ public static partial class ChartCatalog
                 Dated(rows, r => ParseQuarter(r.Quarter), "Open-ended funds", r => Billions(r.OpenEndedFundNav)),
                 Dated(rows, r => ParseQuarter(r.Quarter), "All funds", r => r.ClosedEndedFundNav == null && r.OpenEndedFundNav == null ? Billions(r.TotalNav) : null)
             ],
-            Note = "The split between closed-ended and open-ended funds is not in the published figures after early 2017, so later quarters show all funds together.",
+            Note = "The split between closed-ended and open-ended funds is not filled in between early 2017 and mid-2025, so those quarters show all funds together.",
             DataFiles = ["finance/fundsundermanagement.json"]
         };
     }
@@ -316,7 +316,8 @@ public static partial class ChartCatalog
 
     private static ChartSpec FinanceFundsCount(DataCache data)
     {
-        var rows = data.FinanceFundsUnderManagement.Where(r => r.TotalFunds != null).OrderBy(r => ParseQuarter(r.Quarter)).ToList();
+        // every quarter is kept, so the line breaks where the counts are missing instead of bridging the gap
+        var rows = data.FinanceFundsUnderManagement.OrderBy(r => ParseQuarter(r.Quarter)).ToList();
 
         return new ChartSpec
         {
@@ -328,6 +329,7 @@ public static partial class ChartCatalog
                 Dated(rows, r => ParseQuarter(r.Quarter), "Closed-ended funds", r => r.ClosedEndedFunds),
                 Dated(rows, r => ParseQuarter(r.Quarter), "Open-ended funds", r => r.OpenEndedFunds)
             ],
+            Note = "The number of funds is not filled in between mid-2017 and early 2025.",
             DataFiles = ["finance/fundsundermanagement.json"]
         };
     }

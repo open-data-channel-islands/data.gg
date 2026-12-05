@@ -92,6 +92,7 @@ public class DataCache
     public IEnumerable<DataGg.Core.Guernsey.Environment.Cattle> EnvironmentCattle { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Environment.AsianHornets> EnvironmentAsianHornets { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Freight> EconomyFreight { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Education.GcseAttainment> EducationGcseAttainment { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Companies> EconomyCompanies { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Economy.Gdp> EconomyGdp { get; init; }
     public IEnumerable<Traffic> Traffic { get; init; }

@@ -15,5 +15,10 @@
   {"Year":2017,"Electricity Imported MWh":294310,"Electricity Generated MWh":76975},
   {"Year":2018,"Electricity Imported MWh":318572,"Electricity Generated MWh":53794},
   {"Year":2019,"Electricity Imported MWh":203968,"Electricity Generated MWh":165043},
-  {"Year":2020,"Electricity Imported MWh":394069,"Electricity Generated MWh":137809}
+  {"Year":2020,"Electricity Imported MWh":394069,"Electricity Generated MWh":137809},
+  {"Year":2021,"Electricity Imported MWh":355239,"Electricity Generated MWh":27250},
+  {"Year":2022,"Electricity Imported MWh":337248,"Electricity Generated MWh":29222},
+  {"Year":2023,"Electricity Imported MWh":330635,"Electricity Generated MWh":33596},
+  {"Year":2024,"Electricity Imported MWh":338709,"Electricity Generated MWh":27831},
+  {"Year":2025,"Electricity Imported MWh":334857,"Electricity Generated MWh":29681}
 ]

@@ -1,0 +1,51 @@
+@page "{slug?}"
+@model NewsModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+
+    if (Model.Article != null)
+    {
+        ViewData["Title"] = Model.Article.Title;
+        ViewData[Seo.TitleKey] = Model.Article.Title + " - data.gg";
+        if (Model.Article.Summary.Length > 0)
+        {
+            ViewData[Seo.DescriptionKey] = Model.Article.Summary;
+        }
+    }
+    else
+    {
+        ViewData["Title"] = "News";
+        ViewData[Seo.TitleKey] = "News from data.gg";
+        ViewData[Seo.DescriptionKey] = "What's new on data.gg: new Guernsey datasets, charts and features.";
+    }
+}
+
+@if (Model.Article != null)
+{
+    <article class="prose news-article">
+        <p class="news-date"><time datetime="@Model.Article.Date.ToString("yyyy-MM-dd")">@Model.Article.Date.ToString("d MMMM yyyy")</time></p>
+        @Html.Raw(Model.Article.Html)
+        <p class="news-back"><a href="/News">All news</a></p>
+    </article>
+}
+else if (Model.Articles.Count == 0)
+{
+    <div class="notice"><p>No news yet.</p></div>
+}
+else
+{
+    <ul class="news-list prose">
+        @foreach (var article in Model.Articles)
+        {
+            <li class="card">
+                <p class="news-date"><time datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time></p>
+                <h2><a href="/News/@article.Slug">@article.Title</a></h2>
+                @if (article.Summary.Length > 0)
+                {
+                    <p>@article.Summary</p>
+                }
+                <p><a href="/News/@article.Slug">Read more<span class="visually-hidden">: @article.Title</span></a></p>
+            </li>
+        }
+    </ul>
+}

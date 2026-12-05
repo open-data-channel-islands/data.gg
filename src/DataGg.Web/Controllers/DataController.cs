@@ -502,6 +502,15 @@ namespace DataGg.Web.Controllers
         }
 
         [HttpGet]
+        [Route("education/gcse_attainment")]
+        [Route("education/gcse_attainment.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Education.GcseAttainment>> EducationGcseAttainment()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.EducationGcseAttainment;
+        }
+
+        [HttpGet]
         [Route("economy/freight")]
         [Route("economy/freight.json")]
         public async Task<IEnumerable<DataGg.Core.Guernsey.Economy.Freight>> EconomyFreight()

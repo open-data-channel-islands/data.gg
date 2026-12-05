@@ -10,6 +10,7 @@ public static partial class ChartCatalog
 {
     private static readonly Dictionary<string, Func<DataCache, ChartSpec>> MoreBuilders = new(StringComparer.OrdinalIgnoreCase)
     {
+        ["education-gcse-attainment"] = EducationGcseAttainment,
         ["economy-gdp"] = EconomyGdp,
         ["economy-gdp-per-capita"] = EconomyGdpPerCapita,
         ["economy-companies"] = EconomyCompanies,
@@ -26,6 +27,20 @@ public static partial class ChartCatalog
         ["housing-rents"] = HousingRents,
         ["housing-affordability"] = HousingAffordability,
         ["crime-domestic-abuse"] = CrimeDomesticAbuse
+    };
+
+    private static ChartSpec EducationGcseAttainment(DataCache data) => new()
+    {
+        Title = "GCSE Attainment 8 scores",
+        Kind = "column",
+        YTitle = "Average Attainment 8 score",
+        Decimals = 1,
+        Series = Yearly(data.EducationGcseAttainment, r => r.Year,
+            ("States-maintained schools", r => r.StatesMaintainedSchools),
+            ("Bailiwick", r => r.Bailiwick),
+            ("England", r => r.England)),
+        Note = "The Bailiwick figure includes the grant-aided colleges. 2020 and 2021 are left out: exams were cancelled and grades were set by teachers. The latest year is provisional, and England's figure for it is published later.",
+        DataFiles = ["education/gcse_attainment.json"]
     };
 
     private static ChartSpec EconomyGdp(DataCache data) => new()

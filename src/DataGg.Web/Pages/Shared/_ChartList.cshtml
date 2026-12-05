@@ -5,6 +5,15 @@
     var dataCategories = CacheManager.DataCategories.IsCached ?
         (await CacheManager.DataCategories.Get()) :
         null;
+    var data = CacheManager.DataCache.IsCached ? await CacheManager.DataCache.Get() : null;
+
+    // a topic with nothing but archived charts says so on its card
+    bool AllArchived(string stub)
+    {
+        var page = ChartPages.Find(stub);
+        return data != null && dataCategories != null && page != null
+            && ChartPages.Archived(page, data, dataCategories).Count == page.Sections.Length;
+    }
 }
 
 @if (dataCategories != null)
@@ -15,7 +24,7 @@
             <a href="/Charts/@dc.Stub" class="category">
                 <span class="category-image @dc.Image" aria-hidden="true"></span>
                 <span>
-                    <h3>@dc.Name</h3>
+                    <h3>@dc.Name@if (AllArchived(dc.Stub)) { <span class="badge badge-quiet">Archive</span> }</h3>
                     <p>@dc.Desc</p>
                 </span>
             </a>

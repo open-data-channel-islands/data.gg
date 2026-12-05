@@ -13,19 +13,26 @@ namespace DataGg.Web.Pages;
 public class IndexModel : PageModel
 {
     private readonly CacheManager _cacheManager;
+    private readonly NewsService _news;
     public (DataCategoryDto Category, DataSetDto DataSet)[] LastUpdated { get; set; } = [];
     public List<HeadlineStat> Headlines { get; set; } = [];
 
     /// <summary>One quiz question that stays the same all day.</summary>
     public QuizQuestion Daily { get; set; }
 
-    public IndexModel(CacheManager cacheManager)
+    /// <summary>The newest news article, if there is one.</summary>
+    public NewsArticle News { get; set; }
+
+    public IndexModel(CacheManager cacheManager, NewsService news)
     {
         _cacheManager = cacheManager;
+        _news = news;
     }
 
     public async Task OnGetAsync()
     {
+        News = _news.Articles.FirstOrDefault();
+
         if (_cacheManager.DataCategories.IsCached)
         {
             LastUpdated = (await _cacheManager.DataCategories.Get())

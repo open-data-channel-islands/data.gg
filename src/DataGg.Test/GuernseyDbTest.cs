@@ -663,6 +663,14 @@ namespace DataGg.Test
         }
 
         [TestMethod]
+        public async Task EducationGcseAttainment()
+        {
+            var rows = await _guernseyDb.GetEducationGcseAttainment();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
         public async Task EconomyFreight()
         {
             var rows = await _guernseyDb.GetEconomyFreight();

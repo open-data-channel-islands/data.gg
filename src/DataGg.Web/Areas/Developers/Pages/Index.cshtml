@@ -42,8 +42,8 @@
                 <td>
                     @if (ds.Stale.HasValue)
                     {
-                        <span>Stale: @ds.Stale.Value.ToString("ddd dd MMM yy")</span>
-                        <br /><span>No newer data found</span>
+                        <span class="badge badge-quiet">Archive</span>
+                        <br /><span class="muted">No longer updated</span>
                     }
                     else
                     {

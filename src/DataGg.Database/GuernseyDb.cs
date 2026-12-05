@@ -114,6 +114,7 @@ public class GuernseyDb
             EnvironmentCattle = await GetEnvironmentCattle(),
             EnvironmentAsianHornets = await GetEnvironmentAsianHornets(),
             EconomyFreight = await GetEconomyFreight(),
+            EducationGcseAttainment = await GetEducationGcseAttainment(),
             EconomyCompanies = await GetEconomyCompanies(),
             EconomyGdp = await GetEconomyGdp(),
         };
@@ -620,6 +621,12 @@ public class GuernseyDb
     {
         var json = await ReadJson("economy/companies.json");
         return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Economy.Companies[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Education.GcseAttainment[]> GetEducationGcseAttainment()
+    {
+        var json = await ReadJson("education/gcse_attainment.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Education.GcseAttainment[]>(json);
     }
 
     public async Task<DataGg.Core.Guernsey.Economy.Freight[]> GetEconomyFreight()

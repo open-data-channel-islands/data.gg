@@ -25,14 +25,18 @@ else
     @if (Model.ChartPage.Sections.Length > 1)
     {
         <ul class="chart-nav" aria-label="Charts on this page">
-            @foreach (var part in Model.ChartPage.Sections)
+            @foreach (var part in Model.Current)
             {
                 <li><a href="#@part.Id">@part.Heading</a></li>
+            }
+            @foreach (var part in Model.Archived)
+            {
+                <li><a href="#@part.Id" class="is-archived">@part.Heading <span class="badge badge-quiet">Archive</span></a></li>
             }
         </ul>
     }
 
-    @foreach (var part in Model.ChartPage.Sections)
+    @foreach (var part in Model.Current)
     {
         <section class="chart-section" id="@part.Id">
             <h2><a href="#@part.Id">@part.Heading</a></h2>
@@ -40,5 +44,24 @@ else
                 @await Component.InvokeAsync("Chart", new { name = part.Chart })
             </div>
         </section>
+    }
+
+    @if (Model.Archived.Count > 0)
+    {
+        @* Charts whose figures stopped being published. They stay on the page, below everything current. *@
+        <div class="archive-head" id="archive">
+            <h2>Archive</h2>
+            <p>These charts are no longer updated, because the figures behind them stopped being published. They are kept here for reference.</p>
+        </div>
+
+        @foreach (var part in Model.Archived)
+        {
+            <section class="chart-section is-archived" id="@part.Id">
+                <h2><a href="#@part.Id">@part.Heading</a> <span class="badge badge-quiet">Archive</span></h2>
+                <div class="chart-card">
+                    @await Component.InvokeAsync("Chart", new { name = part.Chart })
+                </div>
+            </section>
+        }
     }
 }
