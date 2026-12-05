@@ -41,10 +41,11 @@ public class Startup
         /**/
 
 
-        //TODO: Revist. Not working for some reason?? maybe .net 5 issue?
+        // The files are named, not globbed: a deploy leaves old stylesheets on the server, and a
+        // glob would bundle those in too.
         services.AddWebOptimizer(pipeline =>
         {
-            pipeline.AddCssBundle("/css/bundle.css", ["wwwroot/css/*.css"]).UseContentRoot();
+            pipeline.AddCssBundle("/css/bundle.css", ["wwwroot/css/icons.css", "wwwroot/css/site.css"]).UseContentRoot();
         });
 
         // sensible use of http client
