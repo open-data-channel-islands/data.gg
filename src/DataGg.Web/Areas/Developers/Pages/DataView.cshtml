@@ -21,6 +21,10 @@ else
         <span class="muted" data-grid-count></span>
         <div class="table-actions">
             <a href="@viewUrl?handler=Csv" class="button button-small">Download CSV</a>
+            @if (!Model.DataSet.Live && Model.DataSet.Filename != null && Model.DataSet.Filename.EndsWith(".json"))
+            {
+                <a href="/report.pdf?d=@Model.DataSet.Filename[..^5].ToLowerInvariant()" class="button button-small">PDF</a>
+            }
             <a href="@Url.Action($"{Model.DataCategory.Stub}{Model.DataSet.Stub}", "Data")" class="button button-small">JSON</a>
         </div>
     </div>

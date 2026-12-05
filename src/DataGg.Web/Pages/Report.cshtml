@@ -1,0 +1,216 @@
+@page
+@model ReportPageModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+    ViewData["Title"] = "PDF report";
+    ViewData[Seo.TitleKey] = "Guernsey data as a PDF report - data.gg";
+    ViewData[Seo.DescriptionKey] = "Make a PDF of Guernsey statistics from data.gg: pick the topics, datasets and years you want, with headline figures, charts and data tables.";
+    ViewData[Seo.CanonicalKey] = "/Report";
+
+    var total = Model.Topics.Sum(t => t.Datasets.Count);
+}
+
+<div class="prose report-intro">
+    <h2>Guernsey data as a PDF</h2>
+    <p>
+        Everything is included to begin with: every topic, every dataset and every year. Untick what you do not
+        want, then make the PDF. Open a topic to choose single datasets inside it.
+    </p>
+</div>
+
+<form class="report-form" method="get" action="/report.pdf" target="_blank" data-report-form>
+    <section class="card report-step">
+        <h3>1. Topics and datasets</h3>
+        <p class="report-tools">
+            <button type="button" class="button button-small" data-report-all>Select all</button>
+            <button type="button" class="button button-small" data-report-none>Clear all</button>
+            <span class="muted" data-report-count aria-live="polite">@total of @total datasets</span>
+        </p>
+
+        <ul class="report-topics">
+            @foreach (var topic in Model.Topics)
+            {
+                var chosen = topic.Datasets.Count(d => d.Chosen);
+                <li>
+                    <details class="report-topic" data-report-topic="@topic.Category.Stub" open="@(chosen > 0 && chosen < topic.Datasets.Count)">
+                        <summary>
+                            <input type="checkbox" aria-label="All of @topic.Category.Name" data-report-topic-box checked="@(chosen > 0)" />
+                            <span class="report-topic-name">@topic.Category.Name</span>
+                            <span class="muted" data-report-topic-count>@chosen of @topic.Datasets.Count</span>
+                        </summary>
+                        <ul>
+                            @foreach (var dataset in topic.Datasets)
+                            {
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="d" value="@dataset.Entry.Id" checked="@dataset.Chosen" />
+                                        <span>
+                                            @dataset.Entry.DataSet.Name
+                                            @if (dataset.Entry.DataSet.Stale != null)
+                                            {
+                                                <span class="badge badge-quiet">Archive</span>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(dataset.Entry.DataSet.Desc))
+                                            {
+                                                <small class="muted">@dataset.Entry.DataSet.Desc</small>
+                                            }
+                                        </span>
+                                    </label>
+                                </li>
+                            }
+                        </ul>
+                    </details>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="card report-step">
+        <h3>2. What to show for each</h3>
+        <ul class="report-parts">
+            <li><label><input type="checkbox" name="show" value="figures" checked="@Model.Choice.Figures" /> <span>Headline figures <small class="muted">the latest number and how it has changed</small></span></label></li>
+            <li><label><input type="checkbox" name="show" value="charts" checked="@Model.Choice.Charts" /> <span>Charts</span></label></li>
+            <li><label><input type="checkbox" name="show" value="tables" checked="@Model.Choice.Tables" /> <span>Data tables <small class="muted">every row; these make up most of the pages</small></span></label></li>
+        </ul>
+    </section>
+
+    <section class="card report-step">
+        <h3>3. Years</h3>
+        <p class="report-years">
+            <label>From
+                <select name="from">
+                    <option value="">The start</option>
+                    @for (var year = Model.LastYear; year >= Model.FirstYear; year--)
+                    {
+                        <option value="@year" selected="@(Model.Choice.From == year)">@year</option>
+                    }
+                </select>
+            </label>
+            <label>To
+                <select name="to">
+                    <option value="">The latest data</option>
+                    @for (var year = Model.LastYear; year >= Model.FirstYear; year--)
+                    {
+                        <option value="@year" selected="@(Model.Choice.To == year)">@year</option>
+                    }
+                </select>
+            </label>
+        </p>
+        <p class="muted">Charts that compare categories rather than years, such as population by parish, always show their latest figures.</p>
+    </section>
+
+    <div class="report-go">
+        <button type="submit" class="button button-primary" data-report-submit>Make the PDF</button>
+        <span class="muted" data-report-hint>The full report is a few hundred pages and can take a few seconds to make.</span>
+    </div>
+
+    <p class="report-link" data-report-link hidden>
+        <label for="report-address">Link to this report</label>
+        <input id="report-address" type="text" readonly data-report-address />
+        <button type="button" class="button button-small" data-report-copy>Copy</button>
+    </p>
+</form>
+
+<p class="muted">The live flight and sailing boards are not in the report, because they change by the minute.</p>
+
+<script>
+    // Keeps the topic boxes in step with the datasets inside them, and turns the choice into the
+    // shortest address that means the same thing. Without this the form still works as plain HTML.
+    (function () {
+        var form = document.querySelector('[data-report-form]');
+        if (!form) return;
+
+        var topics = Array.prototype.slice.call(form.querySelectorAll('[data-report-topic]'));
+        var count = form.querySelector('[data-report-count]');
+        var submit = form.querySelector('[data-report-submit]');
+        var link = form.querySelector('[data-report-link]');
+        var address = form.querySelector('[data-report-address]');
+
+        function boxes(topic) {
+            return Array.prototype.slice.call(topic.querySelectorAll('input[name="d"]'));
+        }
+
+        function url() {
+            var query = [];
+            var every = true;
+            var chosen = [];
+
+            topics.forEach(function (topic) {
+                var all = boxes(topic);
+                var ticked = all.filter(function (b) { return b.checked; });
+                if (ticked.length === all.length) {
+                    chosen.push('t=' + encodeURIComponent(topic.getAttribute('data-report-topic')));
+                } else {
+                    every = false;
+                    ticked.forEach(function (b) { chosen.push('d=' + encodeURIComponent(b.value).replace(/%2F/g, '/')); });
+                }
+            });
+
+            if (!every) query = chosen;
+
+            var parts = Array.prototype.slice.call(form.querySelectorAll('input[name="show"]'));
+            var shown = parts.filter(function (b) { return b.checked; });
+            if (shown.length < parts.length) {
+                query.push('show=' + (shown.map(function (b) { return b.value; }).join(',') || 'none'));
+            }
+
+            ['from', 'to'].forEach(function (name) {
+                var value = form.elements[name].value;
+                if (value) query.push(name + '=' + value);
+            });
+
+            return '/report.pdf' + (query.length ? '?' + query.join('&') : '');
+        }
+
+        function refresh() {
+            var total = 0, picked = 0;
+
+            topics.forEach(function (topic) {
+                var all = boxes(topic);
+                var ticked = all.filter(function (b) { return b.checked; }).length;
+                var box = topic.querySelector('[data-report-topic-box]');
+                box.checked = ticked > 0;
+                box.indeterminate = ticked > 0 && ticked < all.length;
+                topic.querySelector('[data-report-topic-count]').textContent = ticked + ' of ' + all.length;
+                total += all.length;
+                picked += ticked;
+            });
+
+            count.textContent = picked + ' of ' + total + ' datasets';
+            submit.disabled = picked === 0;
+            address.value = location.origin + url();
+            link.hidden = picked === 0;
+        }
+
+        function setAll(scope, on) {
+            Array.prototype.slice.call(scope.querySelectorAll('input[name="d"]')).forEach(function (b) { b.checked = on; });
+            refresh();
+        }
+
+        topics.forEach(function (topic) {
+            topic.querySelector('[data-report-topic-box]').addEventListener('change', function () {
+                setAll(topic, this.checked);
+            });
+        });
+
+        form.addEventListener('change', refresh);
+        form.querySelector('[data-report-all]').addEventListener('click', function () { setAll(form, true); });
+        form.querySelector('[data-report-none]').addEventListener('click', function () { setAll(form, false); });
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (!window.open(url(), '_blank')) location.href = url();
+        });
+
+        form.querySelector('[data-report-copy]').addEventListener('click', function () {
+            var button = this;
+            address.select();
+            if (navigator.clipboard) navigator.clipboard.writeText(address.value);
+            else document.execCommand('copy');
+            button.textContent = 'Copied';
+            setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+        });
+
+        refresh();
+    })();
+</script>

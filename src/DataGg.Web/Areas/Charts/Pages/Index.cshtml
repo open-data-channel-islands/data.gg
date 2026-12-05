@@ -36,6 +36,11 @@ else
         </ul>
     }
 
+    <p class="chart-report">
+        <a href="/report.pdf?t=@Model.Stub" class="button button-small">Download this topic as a PDF</a>
+        <a href="/Report?t=@Model.Stub">Choose what goes in it</a>
+    </p>
+
     @foreach (var part in Model.Current)
     {
         <section class="chart-section" id="@part.Id">

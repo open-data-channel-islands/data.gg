@@ -63,6 +63,7 @@ public class Startup
         services.AddSingleton<CacheManager>();
         services.AddSingleton<NewsService>();
         services.AddSingleton<DatasetCatalog>();
+        services.AddSingleton<DataGg.Web.Reports.ReportBuilder>();
 
         services.AddCors(options => options.AddPolicy(OpenDataCors, policy =>
             policy.AllowAnyOrigin().WithMethods("GET").AllowAnyHeader()));

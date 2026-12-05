@@ -687,3 +687,33 @@ body.app { background: var(--bg); }
 .news-home-title { font-weight: 600; margin-right: 0.5rem; }
 .news-home .news-date { display: inline; }
 .news-home p { margin: 0.25rem 0 0; color: var(--ink-2); }
+
+/* ---------- PDF report picker ---------- */
+.chart-report { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1.25rem; font-size: 0.875rem; }
+.report-intro { max-width: 46rem; }
+.report-form { max-width: 46rem; display: grid; gap: 1rem; margin-bottom: 1rem; }
+.report-step h3 { margin: 0 0 0.75rem; font-size: 1.0625rem; }
+.report-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; }
+.report-topics, .report-topics ul, .report-parts { list-style: none; margin: 0; padding: 0; }
+.report-topics > li { border-top: 1px solid var(--line); }
+.report-topics > li:last-child { border-bottom: 1px solid var(--line); }
+.report-topic > summary { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.25rem; cursor: pointer; list-style: none; }
+.report-topic > summary::-webkit-details-marker { display: none; }
+.report-topic > summary::after { content: ""; width: 0.5rem; height: 0.5rem; margin-left: auto; margin-right: 0.375rem; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform 0.15s; }
+.report-topic[open] > summary::after { transform: rotate(-135deg); }
+.report-topic > summary:hover { background: var(--accent-soft); }
+.report-topic-name { font-weight: 500; }
+.report-topic > summary .muted { font-size: 0.8125rem; }
+.report-topic > ul { padding: 0 0 0.625rem 1.875rem; }
+.report-form label { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.25rem 0; cursor: pointer; }
+.report-form input[type="checkbox"] { flex: none; width: 1rem; height: 1rem; margin: 0.1875rem 0 0; accent-color: var(--accent); }
+.report-form label small { display: block; font-size: 0.8125rem; }
+.report-years { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0 0 0.75rem; }
+.report-years label { align-items: center; }
+.report-years select { padding: 0.3125rem 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+.report-step > p:last-child { margin-bottom: 0; }
+.report-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.report-go .button[disabled] { opacity: 0.5; cursor: not-allowed; }
+.report-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.875rem; }
+.report-link label { padding: 0; cursor: default; }
+.report-link input { flex: 1 1 16rem; min-width: 0; padding: 0.3125rem 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); font-family: var(--mono); font-size: 0.8125rem; }
