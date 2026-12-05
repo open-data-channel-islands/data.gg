@@ -40,25 +40,45 @@ namespace DataGg.Web.Services
                 async() =>
                 {
                     // TODO: Figure out good way to use the injected client
-                    using var client = new HttpClient();
+                    using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
 
-                    var airportScraper = new AirportScraper(client);
-                    var airportScraperTask = airportScraper.Get();
+                    var airportTask = Scrape("Airport", () => new AirportScraper(client).Get());
+                    var harbourTask = Scrape("Harbour", () => new HarbourScraper(client).Get());
 
-                    var harbourScraper = new HarbourScraper(client);
-                    var harbourScraperTask = harbourScraper.Get();
+                    var airportLatest = await airportTask;
+                    var harbourLatest = await harbourTask;
 
-                    var airportLatest = await airportScraperTask;
-                    var harbourLatest = await harbourScraperTask;
+                    // a board that could not be read keeps what it last showed, and never takes the other down
+                    _memoryCache.TryGetValue(nameof(LiveDataCache), out LiveDataCache previous);
 
                     return new LiveDataCache
                     {
-                        AirportArrivals = airportLatest.Arrivals,
-                        AirportDepartures = airportLatest.Departures,
-                        Harbour = harbourLatest,
- 
+                        AirportArrivals = airportLatest?.Arrivals ?? previous?.AirportArrivals ?? [],
+                        AirportDepartures = airportLatest?.Departures ?? previous?.AirportDepartures ?? [],
+                        Harbour = harbourLatest ?? previous?.Harbour ?? []
                     };
                 });
+        }
+
+        /// <summary>Runs one live scrape. A failure is logged and gives null instead of an exception.</summary>
+        private async Task<T> Scrape<T>(string name, Func<Task<T>> scrape) where T : class
+        {
+            try
+            {
+                var result = await scrape();
+
+                if (result == null)
+                {
+                    _logger.LogWarning("Live scrape {Scrape} returned nothing; keeping the last result", name);
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Live scrape {Scrape} failed; keeping the last result", name);
+                return null;
+            }
         }
 
         public async Task<LiveDataCache> GetLiveDataCache()
