@@ -1,0 +1,19 @@
+[
+  {"Year":2008,"Landfill":20.2,"Recovery":null,"Recycled":15.3,"Composted":5.1,"Misc. disposal*":8.6,"Total":49.2},
+  {"Year":2009,"Landfill":19.4,"Recovery":null,"Recycled":12.8,"Composted":5.3,"Misc. disposal*":8.7,"Total":46.2},
+  {"Year":2010,"Landfill":19.6,"Recovery":null,"Recycled":14.3,"Composted":5.5,"Misc. disposal*":8.2,"Total":47.7},
+  {"Year":2011,"Landfill":18.3,"Recovery":null,"Recycled":14.2,"Composted":6.1,"Misc. disposal*":9,"Total":47.6},
+  {"Year":2012,"Landfill":18,"Recovery":null,"Recycled":13.7,"Composted":7,"Misc. disposal*":9.6,"Total":48.3},
+  {"Year":2013,"Landfill":16.9,"Recovery":null,"Recycled":11.3,"Composted":7,"Misc. disposal*":9.3,"Total":44.5},
+  {"Year":2014,"Landfill":18,"Recovery":null,"Recycled":12.7,"Composted":7.3,"Misc. disposal*":9.9,"Total":47.9},
+  {"Year":2015,"Landfill":15.3,"Recovery":null,"Recycled":11.2,"Composted":6.7,"Misc. disposal*":11.2,"Total":44.4},
+  {"Year":2016,"Landfill":14.1,"Recovery":null,"Recycled":11.5,"Composted":7.1,"Misc. disposal*":11.4,"Total":44.1},
+  {"Year":2017,"Landfill":13.2,"Recovery":null,"Recycled":12.7,"Composted":7.6,"Misc. disposal*":13.2,"Total":46.8},
+  {"Year":2018,"Landfill":11.3,"Recovery":null,"Recycled":12.1,"Composted":7,"Misc. disposal*":14.7,"Total":45},
+  {"Year":2019,"Landfill":3.5,"Recovery":14.8,"Recycled":12.9,"Composted":7,"Misc. disposal*":2.2,"Total":40.3},
+  {"Year":2020,"Landfill":3.1,"Recovery":12.4,"Recycled":14.2,"Composted":6.8,"Misc. disposal*":2.2,"Total":38.7},
+  {"Year":2021,"Landfill":2.1,"Recovery":13.5,"Recycled":12.6,"Composted":7.0,"Misc. disposal*":2.0,"Total":37.1},
+  {"Year":2022,"Landfill":2.7,"Recovery":13.8,"Recycled":15.4,"Composted":6.3,"Misc. disposal*":2.1,"Total":40.3},
+  {"Year":2023,"Landfill":2.5,"Recovery":14.3,"Recycled":14.8,"Composted":6.4,"Misc. disposal*":1.8,"Total":39.8},
+  {"Year":2024,"Landfill":2.4,"Recovery":14.4,"Recycled":13.2,"Composted":6.9,"Misc. disposal*":1.8,"Total":38.8}
+]

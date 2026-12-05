@@ -1,5 +1,4 @@
 using DataGg.Database;
-using Microsoft.Extensions.Configuration;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Threading.Tasks;
 
@@ -13,11 +12,7 @@ namespace DataGg.Test
         [TestInitialize]
         public void Init()
         {
-            var config = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.development.json")
-                .Build();
-
-            _guernseyDb = new GuernseyDb(config);
+            _guernseyDb = new GuernseyDb();
         }
 
         [TestMethod]

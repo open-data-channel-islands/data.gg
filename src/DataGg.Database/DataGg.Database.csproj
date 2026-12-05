@@ -5,17 +5,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.100" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\DataGg.Core\DataGg.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Remove="Guernsey\herm_trident.json" />
     <EmbeddedResource Include="Guernsey\colours.json" />
+  </ItemGroup>
+
+  <!-- The datasets themselves. Copied next to whatever uses this project, and published with it. -->
+  <ItemGroup>
+    <None Remove="Data\**" />
+    <Content Include="Data\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

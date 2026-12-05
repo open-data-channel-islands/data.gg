@@ -1,0 +1,18 @@
+[
+  {"Year":2011,"January":90006,"February":92883,"March":111688,"April":123742,"May":145696,"June":160023,"July":173537,"August":186954,"September":156097,"October":121407,"November":102665,"December":99268},
+  {"Year":2012,"January":90022,"February":91115,"March":109016,"April":109037,"May":145029,"June":148708,"July":163663,"August":176848,"September":152458,"October":111010,"November":97131,"December":92168},
+  {"Year":2013,"January":86955,"February":85835,"March":89883,"April":112822,"May":136824,"June":120960,"July":151394,"August":159493,"September":130074,"October":105352,"November":90068,"December":85333},
+  {"Year":2014,"January":83440,"February":78870,"March":97381,"April":104925,"May":136879,"June":150660,"July":172226,"August":176443,"September":155028,"October":115663,"November":95870,"December":99718},
+  {"Year":2015,"January":89692,"February":81962,"March":97303,"April":114465,"May":148609,"June":157860,"July":170188,"August":163826,"September":154946,"October":122697,"November":98907,"December":106346},
+  {"Year":2016,"January":88290,"February":94760,"March":109504,"April":128097,"May":153692,"June":165453,"July":185131,"August":193896,"September":171282,"October":134097,"November":109642,"December":119901},
+  {"Year":2017,"January":100019,"February":102032,"March":125639,"April":139292,"May":164847,"June":184971,"July":192477,"August":203997,"September":178204,"October":145859,"November":126713,"December":123519},
+  {"Year":2018,"January":111572,"February":107027,"March":119782,"April":136911,"May":179514,"June":188129,"July":199929,"August":209130,"September":179675,"October":150695,"November":126906,"December":128290},
+  {"Year":2019,"January":120046,"February":119084,"March":136543,"April":149306,"May":185749,"June":188581,"July":217882,"August":217795,"September":189297,"October":157057,"November":129348,"December":132570},
+  {"Year":2020,"January":126427,"February":121683,"March":87992,"April":10060,"May":18780,"June":68545,"July":120539,"August":132091,"September":132803,"October":124902,"November":124790,"December":124603},
+  {"Year":2021,"January":84323,"February":11916,"March":63990,"April":117323,"May":125681,"June":129096,"July":149874,"August":154070,"September":156297,"October":136052,"November":117665,"December":103821},
+  {"Year":2022,"January":96274,"February":105869,"March":117053,"April":113955,"May":142875,"June":153140,"July":169876,"August":182188,"September":160204,"October":143324,"November":126567,"December":118236},
+  {"Year":2023,"January":112297,"February":117122,"March":140018,"April":140064,"May":166533,"June":185133,"July":199488,"August":194942,"September":183447,"October":147291,"November":124974,"December":126688},
+  {"Year":2024,"January":118599,"February":122434,"March":128159,"April":147075,"May":171411,"June":176679,"July":182913,"August":187359,"September":168283,"October":153809,"November":132110,"December":126919},
+  {"Year":2025,"January":122334,"February":119273,"March":140860,"April":147880,"May":176651,"June":175547,"July":185666,"August":184161,"September":170410,"October":140049,"November":125602,"December":128551},
+  {"Year":2026,"January":108759,"February":110649,"March":133997,"April":143970,"May":165331,"June":166274,"July":180980,"August":172949,"September":150031,"October":null,"November":null,"December":null}
+]

@@ -1,0 +1,20 @@
+[
+  {"Year":2008,"Transport Petrol":24.5,"Transport Diesel":9.4,"Transport Other":11.2,"Heating Electricity":64.7},
+  {"Year":2009,"Transport Petrol":24.4,"Transport Diesel":9.7,"Transport Other":8.4,"Heating Electricity":81.8},
+  {"Year":2010,"Transport Petrol":23.8,"Transport Diesel":10.0,"Transport Other":6.2,"Heating Electricity":68.6},
+  {"Year":2011,"Transport Petrol":23.0,"Transport Diesel":10.3,"Transport Other":6.1,"Heating Electricity":62.2},
+  {"Year":2012,"Transport Petrol":22.2,"Transport Diesel":10.7,"Transport Other":5.1,"Heating Electricity":93.2},
+  {"Year":2013,"Transport Petrol":21.6,"Transport Diesel":10.7,"Transport Other":5.1,"Heating Electricity":88.7},
+  {"Year":2014,"Transport Petrol":21.2,"Transport Diesel":10.4,"Transport Other":4.5,"Heating Electricity":75.9},
+  {"Year":2015,"Transport Petrol":21.1,"Transport Diesel":10.4,"Transport Other":4.8,"Heating Electricity":54.4},
+  {"Year":2016,"Transport Petrol":20.7,"Transport Diesel":10.5,"Transport Other":4.7,"Heating Electricity":62.2},
+  {"Year":2017,"Transport Petrol":20.1,"Transport Diesel":10.3,"Transport Other":4.7,"Heating Electricity":49.6},
+  {"Year":2018,"Transport Petrol":19.8,"Transport Diesel":10.5,"Transport Other":3.8,"Heating Electricity":65.3},
+  {"Year":2019,"Transport Petrol":19.4,"Transport Diesel":10.1,"Transport Other":4.2,"Heating Electricity":82.7},
+  {"Year":2020,"Transport Petrol":17.3,"Transport Diesel":9.1,"Transport Other":2.1,"Heating Electricity":44.2},
+  {"Year":2021,"Transport Petrol":17.5,"Transport Diesel":9.3,"Transport Other":3.5,"Heating Electricity":44.4},
+  {"Year":2022,"Transport Petrol":17.4,"Transport Diesel":9.6,"Transport Other":6,"Heating Electricity":42.9},
+  {"Year":2023,"Transport Petrol":17.2,"Transport Diesel":9.4,"Transport Other":5.8,"Heating Electricity":39.6},
+  {"Year":2024,"Transport Petrol":17,"Transport Diesel":7.1,"Transport Other":7,"Heating Electricity":40.7},
+  {"Year":2025,"Transport Petrol":16.9,"Transport Diesel":8.8,"Transport Other":7.9,"Heating Electricity":39.9}
+]

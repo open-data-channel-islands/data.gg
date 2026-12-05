@@ -12,9 +12,9 @@ Because we are far behind other places in the world, and to push forward with so
 
 ## Contributing
 
-Don't panic. This is a Ruby on Rails application. You will mostly be interested in the [/storage](https://github.com/open-data-channel-islands/data.gg/tree/master/storage) folder which contains all the data in JSON files. JSON is a good format for storing data and you can generate it from a CSV by using tools such as http://www.convertcsv.com/csv-to-json.htm.
+The site is an ASP.NET Core application; the solution is in [/src](src).
 
-The [/app](https://github.com/open-data-channel-islands/data.gg/tree/master/app) folder will be of interest to developers. In here you will find folder for [models](https://github.com/open-data-channel-islands/data.gg/tree/master/app/models), [views](https://github.com/open-data-channel-islands/data.gg/tree/master/app/views) and [controllers](https://github.com/open-data-channel-islands/data.gg/tree/master/app/controllers). [Models](https://github.com/open-data-channel-islands/data.gg/tree/master/app/models) and [controllers](https://github.com/open-data-channel-islands/data.gg/tree/master/app/controllers) are Ruby based and the [views](https://github.com/open-data-channel-islands/data.gg/tree/master/app/views) are ERB files which allow you to blend HTML and Ruby.
+All the data is in [/src/DataGg.Database/Data](src/DataGg.Database/Data) as JSON files, one per dataset with one row per line. [index.json](src/DataGg.Database/Data/index.json) lists the topics and their datasets, including each dataset's source, the date it was last updated and the period its data runs to. To update a dataset, edit its file and change `Updated` and `DataTo` for it in the index. The tests in `DataGg.Test` check that every file still loads.
 
 ## Contributors
 

@@ -1,0 +1,1205 @@
+[
+  {
+    "Name": "Buses",
+    "Stub": "Buses",
+    "Desc": "Monthly usage of buses since 2011",
+    "Image": "i-814-bus-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Usage",
+        "Stub": "Usage",
+        "Desc": "Bus usage by year and month from 2011",
+        "Filename": "buses/bus_usage.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/PublicTransport",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      }
+    ]
+  },
+  {
+    "Name": "Crime",
+    "Stub": "Crime",
+    "Desc": "Detailed crime data from published reports",
+    "Image": "i-828-shield-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Crimes",
+        "Stub": "Crimes",
+        "Desc": "Crime by offence since 2005",
+        "Filename": "crime/crime.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Prison Population",
+        "Stub": "PrisonPopulation",
+        "Desc": "Number of people in the prison",
+        "Filename": "crime/prison_population.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/prison",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Worried",
+        "Stub": "Worried",
+        "Desc": "Percentage of people worried about crime from a survey",
+        "Filename": "crime/worried.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": "2024-05-19",
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Earnings",
+    "Stub": "Earnings",
+    "Desc": "Earnings by age group, sector, and sex",
+    "Image": "i-826-money-1-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Earnings Age Group",
+        "Stub": "EarningsAgeGroup",
+        "Desc": "Earnings by age group since 2012, includes lower quartile, median and upper quartile.",
+        "Filename": "earnings/earnings_age_group.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/earnings",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Earnings Sector",
+        "Stub": "EarningsSector",
+        "Desc": "Earnings by sector since 2012, includes lower quartile, median and upper quartile.",
+        "Filename": "earnings/earnings_sector.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/earnings",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2023-06-08T19:12:09",
+        "DataTo": null
+      },
+      {
+        "Name": "Earnings Sex",
+        "Stub": "EarningsSex",
+        "Desc": "Earnings by sex since 2005.",
+        "Filename": "earnings/earnings_sex.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/earnings",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-06-30"
+      }
+    ]
+  },
+  {
+    "Name": "Education",
+    "Stub": "Education",
+    "Desc": "Post-16 results, overall GCSE grades and GCSE grades by school",
+    "Image": "i-897-graduation-cap-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Post 16 Results",
+        "Stub": "Post16results",
+        "Desc": "Post 16 results since 2010 by type, grade and percentage",
+        "Filename": "education/post16results.json",
+        "Live": false,
+        "Source": "http://www.education.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "GCSE Overall",
+        "Stub": "GcseOverall",
+        "Desc": "GCSE overall since 2009 by result and percentage",
+        "Filename": "education/gcse_overall.json",
+        "Live": false,
+        "Source": "http://www.education.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2022-08-31"
+      },
+      {
+        "Name": "GCSE School",
+        "Stub": "GcseSchool",
+        "Desc": "GCSE results for schools since 2010 by result and percentage",
+        "Filename": "education/gcse_school.json",
+        "Live": false,
+        "Source": "http://www.education.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Students in UK",
+        "Stub": "StudentsInUk",
+        "Desc": "Students studying in the UK",
+        "Filename": "education/students_in_uk.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-11-30"
+      }
+    ]
+  },
+  {
+    "Name": "Emissions",
+    "Stub": "Emissions",
+    "Desc": "Emissions from published reports",
+    "Image": "i-1022-factory-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Types",
+        "Stub": "Types",
+        "Desc": "Emissions since 1990 by type in kt for Carbon Dioxide and kt of CO2 equivalent for others",
+        "Filename": "emissions/type.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/ghg",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-12-31"
+      },
+      {
+        "Name": "Source",
+        "Stub": "Source",
+        "Desc": "Percentage contribution of emissions by source since 1990",
+        "Filename": "emissions/source.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/data",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Employment",
+    "Stub": "Employment",
+    "Desc": "Employment data from published reports",
+    "Image": "i-780-building-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Totals",
+        "Stub": "Totals",
+        "Desc": "Employed, unemployed and employer totals since 1994",
+        "Filename": "employment/totals.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-06-30"
+      },
+      {
+        "Name": "Sectors",
+        "Stub": "Sectors",
+        "Desc": "Employment sectors",
+        "Filename": "employment/sectors.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2023-06-08T19:25:14",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Energy",
+    "Stub": "Energy",
+    "Desc": "Electricity, gas, oil and renewable energy",
+    "Image": "i-965-lightning-bolt-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Electricity Consumption",
+        "Stub": "ElectricityConsumption",
+        "Desc": "Domestic and commercial electricity consumption",
+        "Filename": "energy/electricity_consumption.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2023-06-14T05:07:17",
+        "DataTo": null
+      },
+      {
+        "Name": "Electricity Import vs Generated",
+        "Stub": "ElectricityImportVsGenerated",
+        "Desc": "Imported vs generated electricity",
+        "Filename": "energy/electricity_import_vs_generated.json",
+        "Live": false,
+        "Source": "http://electricity.gg/",
+        "Stale": "2024-05-19",
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2022-03-05T18:02:16",
+        "DataTo": null
+      },
+      {
+        "Name": "Gas",
+        "Stub": "Gas",
+        "Desc": "Gas usage from 1990",
+        "Filename": "energy/gas.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Oil",
+        "Stub": "Oil",
+        "Desc": "Oil imports since 2008",
+        "Filename": "energy/oil_imports.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Renewable",
+        "Stub": "Renewable",
+        "Desc": "Renewable energy since 2008",
+        "Filename": "energy/renewable_energy.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2022-03-05T17:37:16",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Finance",
+    "Stub": "Finance",
+    "Desc": "Finance industry stats",
+    "Image": "i-827-money-2-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Banking",
+        "Stub": "Banking",
+        "Desc": "Banking data",
+        "Filename": "finance/banking.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Funds under Management",
+        "Stub": "FundsUnderManagement",
+        "Desc": "Funds under management",
+        "Filename": "finance/fundsundermanagement.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Fire & Rescue",
+    "Stub": "FireAndRescue",
+    "Desc": "Fires, false alarms and other incidents attended",
+    "Image": "i-923-spray-can-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Attendances",
+        "Stub": "Attendances",
+        "Desc": "Attendances by Fire and Rescue services",
+        "Filename": "fire_and_rescue/attendances.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Health",
+    "Stub": "Health",
+    "Desc": "Health data from Chest & Heart screenings and government",
+    "Image": "i-892-bandaid-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Concerns",
+        "Stub": "Concerns",
+        "Desc": "Concerns found during screenings",
+        "Filename": "health/chest_and_heart_concerns.json",
+        "Live": false,
+        "Source": "http://www.chestandheart.org.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Totals",
+        "Stub": "Totals",
+        "Desc": "Total numbers of screenings by age",
+        "Filename": "health/chest_and_heart_totals.json",
+        "Live": false,
+        "Source": "http://www.chestandheart.org.gg/",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Medical Unit Bed Days Five Year Average Old",
+        "Stub": "MedUnitBedDaysFiveYrAvg",
+        "Desc": "Medical Unit bed days five year average (series replaced after 2016)",
+        "Filename": "health/med_unit_bed_days_five_yr_avg.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": "2024-05-19",
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Medical Unit Bed Days",
+        "Stub": "MedicalUnitBedDays",
+        "Desc": "Medical Unit bed days yearly from 2019",
+        "Filename": "health/medical_unit_bed_days.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Housing",
+    "Stub": "Housing",
+    "Desc": "Detailed quarterly house prices from 1981 to today",
+    "Image": "i-750-home-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Local Prices",
+        "Stub": "LocalPrices",
+        "Desc": "House prices by quarter since 1981 includes numerous stats",
+        "Filename": "houses/local_prices.json",
+        "Live": false,
+        "Source": "http://gov.gg/article/112353/Quarterly-Residential-Property-Prices-and-Annual-Housing-Stock-Bulletins-2014",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Open Prices",
+        "Stub": "OpenPrices",
+        "Desc": "House prices by quarter since 1981 includes numerous stats",
+        "Filename": "houses/open_prices.json",
+        "Live": false,
+        "Source": "http://gov.gg/article/112353/Quarterly-Residential-Property-Prices-and-Annual-Housing-Stock-Bulletins-2014",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Bedrooms",
+        "Stub": "Bedrooms",
+        "Desc": "Total bedrooms per unit with market since 2011",
+        "Filename": "houses/bedrooms.json",
+        "Live": false,
+        "Source": "http://gov.gg/property",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Types",
+        "Stub": "Types",
+        "Desc": "Total units with market and type for 2014",
+        "Filename": "houses/types.json",
+        "Live": false,
+        "Source": "http://gov.gg/property",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Units",
+        "Stub": "Units",
+        "Desc": "Total units by market since 2010",
+        "Filename": "houses/units.json",
+        "Live": false,
+        "Source": "http://gov.gg/property",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Inflation",
+    "Stub": "Inflation",
+    "Desc": "RPI & RPIX inflation data from 1949",
+    "Image": "i-754-scale-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Changes",
+        "Stub": "Changes",
+        "Desc": "RPI & RPIX changes since 1949",
+        "Filename": "inflation/changes.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/rpi",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "RPI Group Changes",
+        "Stub": "RpiGroupChanges",
+        "Desc": "RPI group changes since Q4 2004",
+        "Filename": "inflation/rpi_group_changes.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/rpi",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "RPIX Group Changes",
+        "Stub": "RpixGroupChanges",
+        "Desc": "RPIX group changes since Q4 2014",
+        "Filename": "inflation/rpix_group_changes.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/rpi",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T06:19:11",
+        "DataTo": "2026-09-30"
+      }
+    ]
+  },
+  {
+    "Name": "Overseas Aid",
+    "Stub": "OverseasAid",
+    "Desc": "Aid and emergency relief sent overseas",
+    "Image": "i-950-ekg-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Contributions",
+        "Stub": "Contributions",
+        "Desc": "Aid and emergency relief sent overseas",
+        "Filename": "overseas_aid/contributions.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Population",
+    "Stub": "Population",
+    "Desc": "Guernsey population data from published reports",
+    "Image": "i-895-user-group-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Population",
+        "Stub": "Population",
+        "Desc": "Population values by year, sex and age. Ages are in ranges.",
+        "Filename": "population/population.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-03-31"
+      },
+      {
+        "Name": "Age",
+        "Stub": "Age",
+        "Desc": "Population values by year and age. Individual year ages. Mixed sex.",
+        "Filename": "population/age.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "Age Male",
+        "Stub": "AgeMale",
+        "Desc": "Population values by year and age. Individual year ages. Male only.",
+        "Filename": "population/age_male.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "Age Female",
+        "Stub": "AgeFemale",
+        "Desc": "Population values by year and age. Individual year ages. Female only.",
+        "Filename": "population/age_female.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "Birthplace",
+        "Stub": "Birthplace",
+        "Desc": "Population by birthplace.",
+        "Filename": "population/birthplace.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Changes",
+        "Stub": "Changes",
+        "Desc": "Population changes by quarter. Has births, deaths, immigration and emigration.",
+        "Filename": "population/changes.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-12-31"
+      },
+      {
+        "Name": "District",
+        "Stub": "District",
+        "Desc": "Population by voting district.",
+        "Filename": "population/district.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Parish",
+        "Stub": "Parish",
+        "Desc": "Population by parish.",
+        "Filename": "population/parish.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/population",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2023-03-31"
+      }
+    ]
+  },
+  {
+    "Name": "Sailings",
+    "Stub": "Sailings",
+    "Desc": "Sailing details refreshed live from Guernsey Harbour",
+    "Image": "i-1094-sail-boat-2-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Harbour",
+        "Stub": "Harbour",
+        "Desc": "Live sailings data from the Guernsey Harbour. Includes both arrivals and departures",
+        "Filename": "get_harbour_sailings",
+        "Live": true,
+        "Source": "http://www.guernseyharbours.gov.gg/article/100192/Arrivals--Departures",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": null,
+        "DataTo": null
+      },
+      {
+        "Name": "Condor Punctuality",
+        "Stub": "CondorPunctuality",
+        "Desc": "Condor punctuality from published reports",
+        "Filename": "sailings/condor_punctuality.json",
+        "Live": false,
+        "Source": "http://www.condorferries.co.uk/performance/punctuality-reports.aspx",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Cruises",
+        "Stub": "Cruises",
+        "Desc": "Visiting cruise ships",
+        "Filename": "sailings/cruises.json",
+        "Live": false,
+        "Source": "http://www.guernseyharbours.gov.gg/CHttpHandler.ashx?id=93382&p=0",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Tourism",
+    "Stub": "Tourism",
+    "Desc": "Incoming visitors",
+    "Image": "i-881-globe-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Cruises",
+        "Stub": "Cruises",
+        "Desc": "Incoming cruise passengers",
+        "Filename": "tourism/cruises.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2026-09-30"
+      },
+      {
+        "Name": "Air by Month",
+        "Stub": "AirByMonth",
+        "Desc": "Incoming air passengers by month",
+        "Filename": "tourism/air_by_month.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2024-05-16T19:06:15",
+        "DataTo": null
+      },
+      {
+        "Name": "Sea by Month",
+        "Stub": "SeaByMonth",
+        "Desc": "Incoming sea passengers by month",
+        "Filename": "tourism/sea_by_month.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2024-05-16T19:12:17",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Traffic",
+    "Stub": "Traffic",
+    "Desc": "Traffic data from published reports",
+    "Image": "i-815-car-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Traffic",
+        "Stub": "Traffic",
+        "Desc": "Traffic incidents by offence and year",
+        "Filename": "traffic/traffic.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Collisions",
+        "Stub": "Collisions",
+        "Desc": "Traffic collisions by year",
+        "Filename": "traffic/traffic_collisions.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2021-08-12T17:03:39",
+        "DataTo": null
+      },
+      {
+        "Name": "Injuries",
+        "Stub": "Injuries",
+        "Desc": "Traffic injuries by type and extent of injury",
+        "Filename": "traffic/traffic_injuries.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      },
+      {
+        "Name": "Classifications",
+        "Stub": "Classifications",
+        "Desc": "Traffic injury classifications (fatal, serious, slight)",
+        "Filename": "traffic/traffic_classifications.json",
+        "Live": false,
+        "Source": "http://www.guernsey.police.uk/article/6078/Publications",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2021-08-12T17:12:57",
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Transport",
+    "Stub": "Transport",
+    "Desc": "Vehicle usage",
+    "Image": "i-917-speedometer-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Registered Vehicles",
+        "Stub": "RegisteredVehicles",
+        "Desc": "Registered vehicles",
+        "Filename": "transport/registered_vehicles.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Water",
+    "Stub": "Water",
+    "Desc": "Water data from published reports",
+    "Image": "i-934-measuring-cup-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Domestic Consumption",
+        "Stub": "DomesticConsumption",
+        "Desc": "Domestic water consumption since 2008 in ML",
+        "Filename": "water/domestic_consumption.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Nitrate Concentration",
+        "Stub": "NitrateConcentration",
+        "Desc": "Nitrate concentration since 2008",
+        "Filename": "water/nitrate_concentration.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Pollution Incidents",
+        "Stub": "PollutionIncidents",
+        "Desc": "Incidents of pollution since 2002",
+        "Filename": "water/pollution_incidents.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Unaccounted Water",
+        "Stub": "UnaccountedWater",
+        "Desc": "Water unaccounted for since 2011",
+        "Filename": "water/unaccounted_water.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Water Consumption",
+        "Stub": "WaterConsumption",
+        "Desc": "Water consumption since 1998",
+        "Filename": "water/water_consumption.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Water Quality Compliance",
+        "Stub": "WaterQualityCompliance",
+        "Desc": "Water quality compliance since 2002",
+        "Filename": "water/water_quality_compliance.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Water Storage",
+        "Stub": "WaterStorage",
+        "Desc": "Water storage since 2004",
+        "Filename": "water/water_storage.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2026-04-01"
+      }
+    ]
+  },
+  {
+    "Name": "Weather",
+    "Stub": "Weather",
+    "Desc": "Weather from published reports",
+    "Image": "i-862-sun-cloud-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Annual",
+        "Stub": "Annual",
+        "Desc": "Annual weather stats from 2010",
+        "Filename": "weather/metoffice_annual_report.json",
+        "Live": false,
+        "Source": "http://www.metoffice.gov.gg/annualwxreports.html",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Monthly",
+        "Stub": "Monthly",
+        "Desc": "Monthly weather stats from Jan 2010",
+        "Filename": "weather/metoffice_monthly_report.json",
+        "Live": false,
+        "Source": "http://www.metoffice.gov.gg/annualwxreports.html",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      },
+      {
+        "Name": "Frost Days",
+        "Stub": "FrostDays",
+        "Desc": "Frost days since 1946 (below 0°C)",
+        "Filename": "weather/frost_days.json",
+        "Live": false,
+        "Source": "http://www.metoffice.gov.gg/annualwxreports.html",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Flights",
+    "Stub": "Flights",
+    "Desc": "Flight details refreshed live from Guernsey Airport",
+    "Image": "i-893-airplane-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Arrivals",
+        "Stub": "Arrivals",
+        "Desc": "Live arrival data from the Guernsey Airport",
+        "Filename": "get_flights_arrivals",
+        "Live": true,
+        "Source": "https://www.airport.gg/arrivals-departures",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": null,
+        "DataTo": null
+      },
+      {
+        "Name": "Departures",
+        "Stub": "Departures",
+        "Desc": "Live departure data from the Guernsey Airport",
+        "Filename": "get_flights_departures",
+        "Live": true,
+        "Source": "https://www.airport.gg/arrivals-departures",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": null,
+        "DataTo": null
+      }
+    ]
+  },
+  {
+    "Name": "Fuel",
+    "Stub": "Fuel",
+    "Desc": "Coming soon",
+    "Image": "i-931-gas-pump-2x",
+    "ComingSoon": true,
+    "ShowOnSite": true,
+    "DataSets": [
+    ]
+  },
+  {
+    "Name": "Sports",
+    "Stub": "Sports",
+    "Desc": "Coming soon",
+    "Image": "i-1090-ping-pong-paddle-2x",
+    "ComingSoon": true,
+    "ShowOnSite": true,
+    "DataSets": [
+    ]
+  },
+  {
+    "Name": "Broadband",
+    "Stub": "Broadband",
+    "Desc": "Coming soon",
+    "Image": "i-937-wifi-signal-2x",
+    "ComingSoon": true,
+    "ShowOnSite": true,
+    "DataSets": [
+    ]
+  },
+  {
+    "Name": "Waste",
+    "Stub": "Waste",
+    "Desc": "Waste and recycling",
+    "Image": "i-776-recycle-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Commercial and Industrial",
+        "Stub": "CommercialAndIndustrial",
+        "Desc": "Commercial and industrial waste since 2008",
+        "Filename": "waste/commercial_and_industrial_waste.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-12-31"
+      },
+      {
+        "Name": "Construction and Demolition",
+        "Stub": "ConstructionAndDemolition",
+        "Desc": "Construction and demolition waste since 2008",
+        "Filename": "waste/construction_and_demolition_waste.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-12-31"
+      },
+      {
+        "Name": "Household",
+        "Stub": "Household",
+        "Desc": "Household waste since 2008",
+        "Filename": "waste/household_waste.json",
+        "Live": false,
+        "Source": "http://www.gov.gg/pru",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2026-12-05T07:07:53",
+        "DataTo": "2024-12-31"
+      }
+    ]
+  },
+  {
+    "Name": "Roadworks",
+    "Stub": "Roadworks",
+    "Desc": "Coming soon",
+    "Image": "i-1032-route-2x",
+    "ComingSoon": true,
+    "ShowOnSite": true,
+    "DataSets": [
+    ]
+  },
+  {
+    "Name": "Fishing",
+    "Stub": "Fishing",
+    "Desc": "Coming soon",
+    "Image": "i-1029-fish-2x",
+    "ComingSoon": true,
+    "ShowOnSite": true,
+    "DataSets": [
+    ]
+  },
+  {
+    "Name": "Government spending",
+    "Stub": "GovernmentSpending",
+    "Desc": "Government spending since 2014",
+    "Image": "i-798-filter-2x",
+    "ComingSoon": false,
+    "ShowOnSite": false,
+    "DataSets": [
+      {
+        "Name": "Breakdown",
+        "Stub": "Breakdown",
+        "Desc": "Government spending breakdown from 2014",
+        "Filename": "government_spending/breakdown.json",
+        "Live": false,
+        "Source": "https://www.gov.gg/data",
+        "Stale": null,
+        "Unit": null,
+        "Notes": null,
+        "Updated": "2019-12-11T00:00:00",
+        "DataTo": null
+      }
+    ]
+  }
+]

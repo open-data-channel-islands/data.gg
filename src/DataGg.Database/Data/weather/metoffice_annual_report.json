@@ -1,0 +1,22 @@
+[
+  {"year":2006,"temperature":12.1,"temperaturedifferencefromaverage":1.1,"rainfall":762.1,"rainfallpercentofaverage":92.5,"sunshine":1811.8,"sunshinepercentofaverage":99.5},
+  {"year":2007,"temperature":11.9,"temperaturedifferencefromaverage":0.9,"rainfall":868.7,"rainfallpercentofaverage":105.5,"sunshine":1908.6,"sunshinepercentofaverage":104.9},
+  {"year":2008,"temperature":11.4,"temperaturedifferencefromaverage":0.4,"rainfall":917.2,"rainfallpercentofaverage":111.3,"sunshine":1959.7,"sunshinepercentofaverage":107.7},
+  {"year":2009,"temperature":11.3,"temperaturedifferencefromaverage":0.3,"rainfall":899.6,"rainfallpercentofaverage":109.2,"sunshine":1892.3,"sunshinepercentofaverage":104},
+  {"year":2010,"temperature":10.5,"temperaturedifferencefromaverage":-0.5,"rainfall":878.3,"rainfallpercentofaverage":106.6,"sunshine":1994,"sunshinepercentofaverage":109.6},
+  {"year":2011,"temperature":12,"temperaturedifferencefromaverage":0.6,"rainfall":727.5,"rainfallpercentofaverage":86.7,"sunshine":1863.5,"sunshinepercentofaverage":100},
+  {"year":2012,"temperature":11.3,"temperaturedifferencefromaverage":-0.1,"rainfall":1049.4,"rainfallpercentofaverage":125.1,"sunshine":1752.3,"sunshinepercentofaverage":94},
+  {"year":2013,"temperature":11.1,"temperaturedifferencefromaverage":-0.3,"rainfall":900.1,"rainfallpercentofaverage":107.3,"sunshine":1832,"sunshinepercentofaverage":98.3},
+  {"year":2014,"temperature":12.4,"temperaturedifferencefromaverage":1,"rainfall":1033.2,"rainfallpercentofaverage":123.2,"sunshine":2114.5,"sunshinepercentofaverage":113.4},
+  {"year":2015,"temperature":11.9,"temperaturedifferencefromaverage":0.5,"rainfall":729.4,"rainfallpercentofaverage":87,"sunshine":1889.9,"sunshinepercentofaverage":101.4},
+  {"year":2016,"temperature":11.7,"temperaturedifferencefromaverage":0.3,"rainfall":768,"rainfallpercentofaverage":91.6,"sunshine":1864.8,"sunshinepercentofaverage":100},
+  {"year":2017,"temperature":12,"temperaturedifferencefromaverage":0.6,"rainfall":878.5,"rainfallpercentofaverage":104.7,"sunshine":1901.6,"sunshinepercentofaverage":102},
+  {"year":2018,"temperature":12.1,"temperaturedifferencefromaverage":0.7,"rainfall":719.5,"rainfallpercentofaverage":85.8,"sunshine":2016,"sunshinepercentofaverage":108.2},
+  {"year":2019,"temperature":12,"temperaturedifferencefromaverage":0.6,"rainfall":896.9,"rainfallpercentofaverage":106.9,"sunshine":1874.7,"sunshinepercentofaverage":100.6},
+  {"year":2020,"temperature":12.4,"temperaturedifferencefromaverage":1,"rainfall":1056.1,"rainfallpercentofaverage":125.9,"sunshine":2059.8,"sunshinepercentofaverage":110.5},
+  {"year":2021,"temperature":11.7,"temperaturedifferencefromaverage":0,"rainfall":773.2,"rainfallpercentofaverage":89.8,"sunshine":1916.2,"sunshinepercentofaverage":101.4},
+  {"year":2022,"temperature":12.8,"temperaturedifferencefromaverage":1.1,"rainfall":729.8,"rainfallpercentofaverage":84.8,"sunshine":2117.3,"sunshinepercentofaverage":112.1},
+  {"year":2023,"temperature":12.6,"temperaturedifferencefromaverage":0.9,"rainfall":1026.5,"rainfallpercentofaverage":119.2,"sunshine":1814.1,"sunshinepercentofaverage":96},
+  {"year":2024,"temperature":12.3,"temperaturedifferencefromaverage":0.6,"rainfall":902.9,"rainfallpercentofaverage":104.9,"sunshine":1793.8,"sunshinepercentofaverage":94.9},
+  {"year":2025,"temperature":12.6,"temperaturedifferencefromaverage":0.9,"rainfall":769.4,"rainfallpercentofaverage":89.4,"sunshine":2068.3,"sunshinepercentofaverage":109.5}
+]
