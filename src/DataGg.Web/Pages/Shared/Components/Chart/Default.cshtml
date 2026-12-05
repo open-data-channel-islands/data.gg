@@ -28,6 +28,7 @@
                     <span>Updated <time datetime="@source.Updated.Value.ToString("yyyy-MM-dd")">@source.Updated.Value.ToString("d MMM yyyy")</time></span>
                 }
                 <span><a href="@source.ViewUrl">View data</a></span>
+                <span><a href="@source.ViewUrl?handler=Csv">CSV</a></span>
                 @if (source.JsonUrl != null)
                 {
                     <span><a href="@source.JsonUrl">JSON</a></span>

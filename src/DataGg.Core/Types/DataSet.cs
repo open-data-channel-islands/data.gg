@@ -20,6 +20,6 @@ public class DataSetDto : DataSet
 {
     public DataJson[] DataJsons { get; set; }
 
-    public DataJson CurrentDataJson => DataJsons.OrderBy(dj => dj.Stamp).FirstOrDefault(dj => !dj.Draft);
+    public DataJson CurrentDataJson => DataJsons.OrderByDescending(dj => dj.Stamp).FirstOrDefault(dj => !dj.Draft);
 
 }

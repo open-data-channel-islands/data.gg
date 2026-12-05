@@ -381,4 +381,110 @@
             navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
     }
+
+    // ---------- data grid on the "View" pages (Tabulator) ----------
+
+    (function () {
+        var holder = document.querySelector('[data-grid]');
+        var source = document.querySelector('[data-grid-data]');
+        if (!holder || !source || !window.Tabulator) return;
+
+        var rows;
+        try { rows = JSON.parse(source.textContent); } catch (e) { return; }
+        if (!Array.isArray(rows) || !rows.length) return;
+
+        var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+            'august', 'september', 'october', 'november', 'december'];
+
+        // Values arrive as stored: numbers, "31/03/2019", "Q3 2026", month names. Sort each as what it is.
+        function sortKey(value) {
+            if (value === null || value === undefined || value === '') return null;
+            if (typeof value === 'number') return value;
+            var text = String(value).trim(), m;
+            if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text))) return Date.UTC(+m[3], m[2] - 1, +m[1]);
+            if ((m = /^Q([1-4])\s+(\d{4})$/i.exec(text))) return m[2] * 4 + (+m[1]);
+            if (/^\d{4}-\d{2}-\d{2}/.test(text) && !isNaN(Date.parse(text))) return Date.parse(text);
+            if (MONTHS.indexOf(text.toLowerCase()) >= 0) return MONTHS.indexOf(text.toLowerCase());
+            if (/^-?[\d,]+(\.\d+)?%?$/.test(text)) return parseFloat(text.replace(/[,%]/g, ''));
+            return text.toLowerCase();
+        }
+
+        function smartSort(a, b, aRow, bRow, column, dir) {
+            var ka = sortKey(a), kb = sortKey(b);
+            if (ka === null || kb === null) {
+                if (ka === kb) return 0;
+                // blanks stay at the bottom whichever way the column is sorted
+                return (ka === null ? 1 : -1) * (dir === 'asc' ? 1 : -1);
+            }
+            if (typeof ka === 'number' && typeof kb === 'number') return ka - kb;
+            if (typeof ka === 'number') return -1;
+            if (typeof kb === 'number') return 1;
+            return ka.localeCompare(kb);
+        }
+
+        function display(cell) {
+            var value = cell.getValue();
+            if (value === null || value === undefined) return '';
+            return typeof value === 'object' ? JSON.stringify(value) : String(value);
+        }
+
+        var names = [];
+        rows.forEach(function (row) {
+            Object.keys(row).forEach(function (key) { if (names.indexOf(key) < 0) names.push(key); });
+        });
+
+        var columns = names.map(function (name, index) {
+            var numeric = rows.every(function (row) {
+                return row[name] === null || row[name] === undefined || typeof row[name] === 'number';
+            });
+            return {
+                title: name, field: name, sorter: smartSort, formatter: display,
+                hozAlign: numeric && index > 0 ? 'right' : 'left',
+                headerHozAlign: numeric && index > 0 ? 'right' : 'left',
+                frozen: index === 0 && names.length > 4
+            };
+        });
+
+        holder.hidden = false;
+
+        var table = new Tabulator(holder, {
+            data: rows,
+            columns: columns,
+            nestedFieldSeparator: false,
+            layout: 'fitDataFill',
+            maxHeight: '70vh',
+            columnDefaults: { headerSortTristate: true, minWidth: 80 }
+        });
+
+        var fallback = document.querySelector('[data-grid-fallback]');
+        var search = document.querySelector('[data-grid-search]');
+        var count = document.querySelector('[data-grid-count]');
+
+        function showCount(shown) {
+            if (!count) return;
+            count.textContent = shown === rows.length
+                ? rows.length.toLocaleString('en-GB') + ' rows'
+                : shown.toLocaleString('en-GB') + ' of ' + rows.length.toLocaleString('en-GB') + ' rows';
+        }
+
+        table.on('tableBuilt', function () {
+            if (fallback) fallback.hidden = true;
+            if (search) search.hidden = false;
+            showCount(rows.length);
+        });
+        table.on('dataFiltered', function (filters, shown) { showCount(shown.length); });
+
+        if (search) {
+            search.addEventListener('input', function () {
+                var words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+                if (!words.length) { table.clearFilter(); return; }
+                table.setFilter(function (row) {
+                    var text = names.map(function (name) {
+                        return row[name] === null || row[name] === undefined ? '' : String(row[name]);
+                    }).join(' ').toLowerCase();
+                    return words.every(function (word) { return text.indexOf(word) >= 0; });
+                });
+            });
+        }
+    })();
 })();
