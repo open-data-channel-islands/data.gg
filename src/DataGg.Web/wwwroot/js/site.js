@@ -445,6 +445,39 @@
             };
         });
 
+        // Datasets are stored oldest first; show the latest period at the top.
+        function column(pattern) {
+            return names.filter(function (name) { return pattern.test(name); })[0];
+        }
+        var dateCol = column(/date/i), yearCol = column(/^year$/i),
+            quarterCol = column(/^quarter$/i), monthCol = column(/^month$/i);
+
+        function periodKey(row) {
+            var key, m;
+            if (dateCol && typeof (key = sortKey(row[dateCol])) === 'number') return key;
+            if (quarterCol) {
+                m = /^Q([1-4])$/i.exec(String(row[quarterCol] === null ? '' : row[quarterCol]).trim());
+                if (m && yearCol) return parseInt(row[yearCol], 10) * 12 + (m[1] - 1) * 3;
+                if (typeof (key = sortKey(row[quarterCol])) === 'number') return key;
+            }
+            if (monthCol && yearCol && typeof (key = sortKey(row[monthCol])) === 'number') {
+                return parseInt(row[yearCol], 10) * 12 + key;
+            }
+            if (yearCol && !isNaN(key = parseInt(row[yearCol], 10))) return key;
+            return null;
+        }
+
+        if (dateCol || yearCol || quarterCol) {
+            rows = rows.map(function (row, index) { return { row: row, key: periodKey(row), index: index }; })
+                .sort(function (a, b) {
+                    if (a.key === null || b.key === null || isNaN(a.key) || isNaN(b.key)) {
+                        return (a.key === null) - (b.key === null) || a.index - b.index;
+                    }
+                    return b.key - a.key || a.index - b.index;
+                })
+                .map(function (item) { return item.row; });
+        }
+
         holder.hidden = false;
 
         var table = new Tabulator(holder, {
