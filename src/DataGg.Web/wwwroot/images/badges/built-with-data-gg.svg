@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 40" width="196" height="40" role="img" aria-label="Built with data.gg">
+  <title>Built with data.gg</title>
+  <rect x="1.5" y="1.5" width="193" height="37" rx="2" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+  <text x="14" y="24.5" font-family="'IBM Plex Mono', ui-monospace, Consolas, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1" textLength="72" fill="#111111">BUILT WITH</text>
+  <text x="143" y="27" text-anchor="end" font-family="'Bagel Fat One', 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" textLength="46" lengthAdjust="spacingAndGlyphs" fill="#111111">data</text>
+  <rect x="146" y="19" width="8" height="8" fill="#f2c230" stroke="#111111" stroke-width="1.5"/>
+  <text x="157" y="27" font-family="'Bagel Fat One', 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#111111">gg</text>
+</svg>

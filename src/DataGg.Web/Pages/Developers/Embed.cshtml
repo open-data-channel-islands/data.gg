@@ -54,6 +54,20 @@
         <p class="muted">The small "Guernsey data from data.gg" line is part of the embed. Please leave it showing.</p>
     </section>
 
+    <section id="badge">
+        <h3>A "Built with data.gg" badge</h3>
+        <p>Made something with the data? Add the badge to your site or app so people know where the numbers come from.</p>
+        <p class="badge-samples">
+            <img src="/images/badges/built-with-data-gg.svg" alt="Built with data.gg" width="196" height="40" />
+            <span class="badge-sample-dark"><img src="/images/badges/built-with-data-gg-dark.svg" alt="Built with data.gg, dark version" width="196" height="40" /></span>
+        </p>
+        <pre class="code"><code>&lt;a href="@Seo.Site"&gt;&lt;img src="@Seo.Site/images/badges/built-with-data-gg.svg" alt="Built with data.gg" width="196" height="40"&gt;&lt;/a&gt;</code></pre>
+        <p>
+            For a dark background, use <code>built-with-data-gg-dark.svg</code> instead. Keep it at least 24 pixels tall and do not
+            recolour or stretch it. Get in touch and we will list what you made on the <a href="/Apps">apps page</a>.
+        </p>
+    </section>
+
     <section id="figures">
         <h3>Every figure</h3>
         @if (Model.Figures.Count == 0)

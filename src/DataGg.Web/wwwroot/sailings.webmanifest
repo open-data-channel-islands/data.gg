@@ -7,8 +7,8 @@
   "scope": "/Sailings",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#2b68b8",
-  "background_color": "#f9f9f9",
+  "theme_color": "#111111",
+  "background_color": "#ffffff",
   "lang": "en-GB",
   "categories": ["travel"],
   "icons": [

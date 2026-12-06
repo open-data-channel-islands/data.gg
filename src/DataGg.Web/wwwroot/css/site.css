@@ -194,7 +194,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   rotate: -4deg; padding: 0.2em 0.15em;
 }
 .logo-pixel {
-  display: inline-block; width: 0.3em; height: 0.3em; margin: 0 0.07em;
+  position: relative; z-index: 1; display: inline-block; width: 0.3em; height: 0.3em; margin: 0 0.13em;
   background: var(--gold); border: 0.055em solid var(--sticker-ink);
   box-shadow: 0 0 0 0.1em #ffffff;
 }
@@ -470,6 +470,7 @@ body.embed::before { display: none; }
 .app-card img { max-height: 12rem; width: auto; margin-bottom: 0.75rem; }
 .app-card h3 { margin: 0; }
 .app-card p { margin: 0.25rem 0 0; }
+.app-card p:has(.button) { margin-top: 1rem; }
 
 .gallery img { border-radius: var(--radius); border: 1px solid var(--line); display: block; width: 100%; }
 
@@ -587,8 +588,11 @@ html.island-open { overflow: hidden; }
 }
 .island.is-presenting .island-slide { display: flex; }
 .island-slide-title { margin: 0; font-size: clamp(1.75rem, 4.5vw, 4.5rem); font-weight: 700; line-height: 1.1; text-wrap: balance; }
-.island-slide-logo { margin-left: auto; font-size: clamp(1.25rem, 2.3vw, 2.25rem); font-weight: 700; white-space: nowrap; }
-.island-slide-logo span { color: var(--gold); }
+.island-slide-logo { margin-left: auto; font-size: clamp(1.5rem, 2.8vw, 2.75rem); }
+
+.badge-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.badge-samples img { display: block; }
+.badge-sample-dark { padding: 0.75rem; background: #111111; }
 
 /* ---------- facts and figures ---------- */
 
@@ -684,7 +688,7 @@ body.app { background: var(--bg); }
   padding: calc(0.5rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) 0.5rem calc(1rem + env(safe-area-inset-left));
   background: var(--brand); color: var(--brand-ink);
 }
-.app-bar img { display: block; border-radius: 7px; }
+.app-bar img { display: block; border-radius: 2px; }
 .app-bar h1 { flex: 1; margin: 0; font-size: 1.125rem; font-weight: 600; }
 .app-bar-link { color: inherit; font-size: 0.875rem; opacity: 0.85; }
 
@@ -694,6 +698,8 @@ body.app { background: var(--bg); }
 }
 .app-foot { margin-top: 1.5rem; font-size: 0.8125rem; color: var(--ink-2); }
 .app-foot p { margin: 0 0 0.5rem; }
+.app-foot .app-foot-badge { margin-top: 1.25rem; }
+.app-foot-badge img { display: block; }
 
 .board { --good: #0a7a3d; --bad: #b3261e; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .board { --good: #5fd08d; --bad: #ff8a80; } }

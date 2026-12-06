@@ -2,7 +2,7 @@
    It only handles the two board pages and the few files they need, so they open with no signal.
    Everything else on the site goes straight to the network, untouched. */
 
-var CACHE = 'boards-v1';
+var CACHE = 'boards-v2';
 
 var PAGES = ['/flights', '/sailings'];
 

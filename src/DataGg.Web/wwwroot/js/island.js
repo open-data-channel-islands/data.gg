@@ -1150,12 +1150,34 @@ function start() {
         context.fillStyle = shade;
         context.fillRect(0, height * 0.6, width, height * 0.4);
 
-        context.font = '700 44px ' + font;
-        const dataWidth = context.measureText('data').width, markWidth = dataWidth + context.measureText('.gg').width;
+        // the sticker logo: black letters, white outline, soft shadow, a gold square for the full stop, tilted
+        context.font = '400 60px "Bagel Fat One", ' + font;
+        const dataWidth = context.measureText('data').width, ggWidth = context.measureText('gg').width;
+        const pixel = 18, gap = 6, markWidth = dataWidth + ggWidth + pixel + gap * 2 + 16;
+        const ggLeft = dataWidth + pixel + gap * 2;
+        context.save();
+        context.translate(width - 96 - markWidth + 8, height - 80);
+        context.rotate(-4 * Math.PI / 180);
+        context.textAlign = 'left';
+        context.textBaseline = 'alphabetic';
+        context.lineJoin = 'round';
+        context.lineWidth = 18;
+        context.strokeStyle = '#ffffff';
         context.fillStyle = '#ffffff';
-        context.fillText('data', width - 96 - markWidth, height - 80);
-        context.fillStyle = cssVar('--pink-bright') || '#ff6aa9';
-        context.fillText('.gg', width - 96 - markWidth + dataWidth, height - 80);
+        context.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        context.shadowBlur = 6;
+        context.shadowOffsetY = 3;
+        context.strokeText('data', 0, 0);
+        context.strokeText('gg', ggLeft, 0);
+        context.fillRect(dataWidth + gap - 6, -pixel - 6, pixel + 12, pixel + 12);
+        context.shadowColor = 'transparent';
+        context.fillStyle = '#111111';
+        context.fillText('data', 0, 0);
+        context.fillText('gg', ggLeft, 0);
+        context.fillRect(dataWidth + gap, -pixel, pixel, pixel);
+        context.fillStyle = '#f2c230';
+        context.fillRect(dataWidth + gap + 3, -pixel + 3, pixel - 6, pixel - 6);
+        context.restore();
 
         const words = title().split(/\s+/).filter(Boolean);
         if (words.length) {
