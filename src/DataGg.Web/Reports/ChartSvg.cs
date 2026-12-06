@@ -17,9 +17,9 @@ public static class ChartSvg
 {
     /// <summary>The site's series colours, in the same fixed order as the --series tokens in site.css.</summary>
     public static readonly string[] Colours =
-        ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+        ["#1c6e8c", "#24497a", "#4b6a2e", "#a9482a", "#7fb3c6", "#8a9fc4", "#a3b98a", "#d7a08c"];
 
-    private const string Ink = "#191919";
+    private const string Ink = "#111111";
     private const string Ink2 = "#666666";
     private const string Grid = "#e7e7e7";
     private const string Axis = "#c2c2c2";

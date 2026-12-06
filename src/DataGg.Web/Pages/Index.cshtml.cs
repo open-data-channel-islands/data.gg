@@ -17,6 +17,9 @@ public class IndexModel : PageModel
     public (DataCategoryDto Category, DataSetDto DataSet)[] LastUpdated { get; set; } = [];
     public List<HeadlineStat> Headlines { get; set; } = [];
 
+    /// <summary>How many datasets the site publishes, for the line above the headline.</summary>
+    public int DatasetCount { get; set; }
+
     /// <summary>One quiz question that stays the same all day.</summary>
     public QuizQuestion Daily { get; set; }
 
@@ -35,6 +38,10 @@ public class IndexModel : PageModel
 
         if (_cacheManager.DataCategories.IsCached)
         {
+            DatasetCount = (await _cacheManager.DataCategories.Get())
+                .Where(dc => dc.ShowOnSite && !dc.ComingSoon)
+                .Sum(dc => dc.DataSets.Length);
+
             LastUpdated = (await _cacheManager.DataCategories.Get())
                 .SelectMany(dc => dc.DataSets.Select(ds => (Category: dc, DataSet: ds)))
                 .Where(x => x.DataSet.CurrentDataJson is not null)

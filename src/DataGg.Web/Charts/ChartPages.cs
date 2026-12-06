@@ -213,6 +213,9 @@ public static class ChartPages
         return archived;
     }
 
+    /// <summary>How many charts the topic pages hold between them.</summary>
+    public static int ChartCount => Pages.Values.Sum(page => page.Sections.Length);
+
     /// <summary>Where a chart from the catalogue appears: its topic stub and the id of its section, or null.</summary>
     public static (string Stub, string SectionId)? Locate(string chart)
     {

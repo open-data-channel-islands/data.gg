@@ -12,14 +12,13 @@ namespace DataGg.Web.Reports;
 /// <summary>Lays a <see cref="ReportModel"/> out as a PDF in the site's colours: a cover, a contents page, then a section per topic.</summary>
 public static class ReportDocument
 {
-    // the site's light theme, from wwwroot/css/site.css
-    private const string Brand = "#2b68b8";
-    private const string Accent = "#1f5fae";
-    private const string AccentSoft = "#e6eefa";
-    private const string Pink = "#d6246f";
-    private const string PinkBright = "#ff6aa9";
-    private const string Ink = "#191919";
-    private const string Ink2 = "#666666";
+    // the brand book palette, as in wwwroot/css/site.css: paper, ink, Harbour for links, and gold as the one highlight
+    private const string Brand = "#111111";
+    private const string Accent = "#1c6e8c";
+    private const string AccentSoft = "#e8f1f4";
+    private const string Gold = "#f2c230";
+    private const string Ink = "#111111";
+    private const string Ink2 = "#5c5c5c";
     private const string Rule = "#e7e7e7";
 
     private const float Margin = 40;
@@ -50,11 +49,7 @@ public static class ReportDocument
 
                 page.Header().PaddingBottom(14).BorderBottom(0.75f).BorderColor(Rule).PaddingBottom(6).Row(row =>
                 {
-                    row.AutoItem().Hyperlink(Seo.Site).Text(t =>
-                    {
-                        t.Span("data").Bold().FontSize(12);
-                        t.Span(".gg").Bold().FontSize(12).FontColor(Pink);
-                    });
+                    row.AutoItem().Hyperlink(Seo.Site).Element(c => Logo(c, 12, Ink));
                     row.RelativeItem().AlignRight().AlignBottom().Text(model.Title).FontSize(7.5f).FontColor(Ink2);
                 });
 
@@ -106,19 +101,16 @@ public static class ReportDocument
     {
         page.Size(PageSizes.A4);
         page.Margin(0);
-        page.PageColor(Brand);
-        page.DefaultTextStyle(t => t.FontColor(Colors.White).FontSize(11));
+        page.PageColor(Colors.White);
+        page.DefaultTextStyle(t => t.FontColor(Ink).FontSize(11));
 
         page.Content().Padding(56).Column(column =>
         {
-            column.Item().Text(t =>
-            {
-                t.Span("data").Bold().FontSize(30);
-                t.Span(".gg").Bold().FontSize(30).FontColor(PinkBright);
-            });
+            column.Item().Element(c => Logo(c, 30, Ink));
 
-            column.Item().PaddingTop(210).Width(64).Height(5).Background(PinkBright);
-            column.Item().PaddingTop(18).Text(model.Title).Bold().FontSize(38).LineHeight(1.05f);
+            // the one gold thing on the page
+            column.Item().PaddingTop(210).Width(22).Height(22).Background(Gold).Border(2).BorderColor(Ink);
+            column.Item().PaddingTop(18).Text(model.Title).ExtraBold().FontSize(44).LineHeight(1f);
             column.Item().PaddingTop(12).Text(model.Subtitle).FontSize(14);
 
             column.Item().PaddingTop(28).Text(t =>
@@ -137,6 +129,18 @@ public static class ReportDocument
             t.Span("The latest data, charts and downloads are at ");
             t.Hyperlink("data.gg", Seo.Site).Bold();
             t.Span(".");
+        });
+    }
+
+    /// <summary>The name with a gold pixel for the full stop, as in the logo. The logo typeface itself is not embedded.</summary>
+    private static void Logo(IContainer container, float size, string colour)
+    {
+        container.Row(row =>
+        {
+            row.AutoItem().Text("data").ExtraBold().FontSize(size).FontColor(colour);
+            row.AutoItem().AlignBottom().PaddingHorizontal(size * 0.08f).PaddingBottom(size * 0.2f)
+                .Width(size * 0.3f).Height(size * 0.3f).Background(Gold).Border(size * 0.05f).BorderColor(colour);
+            row.AutoItem().Text("gg").ExtraBold().FontSize(size).FontColor(colour);
         });
     }
 
@@ -167,7 +171,7 @@ public static class ReportDocument
         container.Column(column =>
         {
             column.Item().Text("Contents").Bold().FontSize(20);
-            column.Item().PaddingTop(6).PaddingBottom(10).Width(40).Height(3).Background(Pink);
+            column.Item().PaddingTop(6).PaddingBottom(10).Width(40).Height(3).Background(Gold);
 
             foreach (var topic in model.Topics)
             {
@@ -195,7 +199,7 @@ public static class ReportDocument
         container.Column(column =>
         {
             column.Item().Text(topic.Category.Name).Bold().FontSize(22);
-            column.Item().PaddingTop(5).Width(40).Height(3).Background(Pink);
+            column.Item().PaddingTop(5).Width(40).Height(3).Background(Gold);
             if (!string.IsNullOrWhiteSpace(topic.Category.Desc))
             {
                 column.Item().PaddingTop(8).Text(topic.Category.Desc).FontSize(10.5f).FontColor(Ink2);
@@ -316,7 +320,7 @@ public static class ReportDocument
 
                 if (!string.IsNullOrWhiteSpace(set.Notes))
                 {
-                    head.Item().PaddingTop(3).Text(set.Notes).FontSize(8).FontColor(Ink2).Italic();
+                    head.Item().PaddingTop(3).Text(set.Notes).FontSize(8).FontColor(Ink2);
                 }
 
                 if (first != null) head.Item().PaddingTop(12).Element(c => Chart(c, first));

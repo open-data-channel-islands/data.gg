@@ -382,6 +382,19 @@
         });
     }
 
+    // The "More" sticker opens the list of pages that have no sticker of their own.
+    var more = document.querySelector('[data-nav-more]');
+    if (more) {
+        var moreButton = more.querySelector('button');
+        var setMore = function (open) {
+            more.classList.toggle('is-open', open);
+            moreButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        moreButton.addEventListener('click', function () { setMore(!more.classList.contains('is-open')); });
+        document.addEventListener('click', function (event) { if (!more.contains(event.target)) setMore(false); });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape') setMore(false); });
+    }
+
     // ---------- "Share this chart" links ----------
     //
     // On a phone or tablet the link opens the system share sheet; elsewhere it copies the chart's address.

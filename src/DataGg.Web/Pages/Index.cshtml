@@ -5,14 +5,19 @@
     ViewData[Seo.TitleKey] = "data.gg - Guernsey data, statistics and charts";
 }
 
-<section class="band hero">
-    <div class="container">
-        <h1>One Source, All The Data.</h1>
-        <p>Get the latest Bailiwick of Guernsey data for your apps and websites, any place, any time.</p>
-        <div class="hero-actions">
-            <a class="button button-primary" href="/Charts">Browse the charts</a>
-            <a class="button" href="/Developers">Use the API</a>
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="eyebrow">@(Model.DatasetCount > 0 ? $"{Model.DatasetCount} datasets \u00b7 " : "")@DataGg.Web.Charts.ChartPages.ChartCount charts &middot; free API</p>
+            <h1>Guernsey,<br />in numbers.</h1>
+            <p class="hero-lead">House prices, buses, fog, fish, cows and more. Free, up to date, and yours to use.</p>
+            <div class="hero-actions">
+                <a class="sticker sticker-ink" href="/Charts">Explore the data</a>
+                <a class="sticker" href="/Quiz">Take the quiz</a>
+            </div>
         </div>
+        @* Placeholder artwork until the dithered photographs arrive. *@
+        <figure class="hero-photo"><img src="/images/hero-placeholder.svg" width="640" height="360" alt="" /></figure>
     </div>
 </section>
 
@@ -43,7 +48,8 @@
                 @foreach (var stat in Model.Headlines)
                 {
                     var points = stat.SparklinePoints();
-                    <a class="card stat" href="@stat.Url">
+                    @* the last figure sits in the ink panel, as the one to notice *@
+                    <a class="card stat @(stat == Model.Headlines[^1] ? "stat-ink" : null)" href="@stat.Url">
                         <div class="stat-label">@stat.Label</div>
                         <div class="stat-value">@stat.Value</div>
                         <div class="stat-meta">
