@@ -46,6 +46,7 @@ public class SitemapController : ControllerBase
             Entry("/", latest),
             Entry("/Charts", latest),
             Entry("/Facts", latest),
+            Entry("/Outlook", latest),
             Entry("/Quiz", latest),
             Entry("/Flights", null),
             Entry("/Sailings", null),

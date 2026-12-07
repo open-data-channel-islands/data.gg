@@ -1,0 +1,82 @@
+@page
+@using DataGg.Web.Charts
+@model OutlookModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+    ViewData["Title"] = "Outlook";
+    ViewData[Seo.TitleKey] = "Guernsey outlook: where the trends lead - data.gg";
+    ViewData[Seo.DescriptionKey] = "Where Guernsey's published figures would lead if their trends carried on: births and deaths, rents, house prices, electric vehicles, the sea, dairy farms and more, with the working shown.";
+}
+
+<p class="lead">Where Guernsey's numbers would end up if they carried on the way they have been going.</p>
+
+<div class="notice outlook-rules">
+    <p><strong>This is arithmetic, not forecasting.</strong> Each entry takes figures already published on data.gg, draws a line through them and follows it. The working is shown every time.</p>
+    <p>Nothing on this page is official, and none of it is in the datasets, the API or the facts. Trends bend, and the <a href="#banks">last entry</a> shows one that did.</p>
+</div>
+
+@if (!Model.HasData)
+{
+    <p class="notice">The data is still loading. Please check back in a moment.</p>
+}
+else
+{
+    <ul class="chart-nav outlook-nav" aria-label="On this page">
+        @foreach (var item in Model.Items)
+        {
+            <li><a href="#@item.Id">@item.Nav</a></li>
+        }
+    </ul>
+
+    @foreach (var item in Model.Items)
+    {
+        <section class="outlook-item@(item.Lesson ? " outlook-lesson" : "")" id="@item.Id">
+            <p class="eyebrow">@(item.Lesson ? "When the line was wrong" : item.Topic)</p>
+            <h2><a href="#@item.Id">@item.Headline</a></h2>
+
+            <div class="outlook-body">
+                <div class="outlook-text">
+                    <p class="outlook-number">@item.Number</p>
+                    <p class="outlook-number-label">@item.NumberLabel</p>
+
+                    <h3>So far</h3>
+                    <ul>
+                        @foreach (var line in item.SoFar)
+                        {
+                            <li>@line</li>
+                        }
+                    </ul>
+
+                    @if (item.Projection != null)
+                    {
+                        <h3>@(item.Lesson ? "What a straight line said" : "If it carries on")</h3>
+                        <p class="outlook-projection">@item.Projection</p>
+                    }
+                    else
+                    {
+                        <p class="outlook-none">@item.NoProjection</p>
+                    }
+                </div>
+
+                <figure class="outlook-figure">
+                    @Html.Raw(Outlook.Svg(item))
+                    <figcaption>
+                        <span class="outlook-key outlook-key-history">Published figures</span>
+                        @if (item.Projected.Count > 0)
+                        {
+                            <span class="outlook-key outlook-key-projected">@(item.Lesson ? "The straight line" : item.Projected.Count > 1 ? "Two ways of carrying on" : "If it carries on")</span>
+                        }
+                    </figcaption>
+                </figure>
+            </div>
+
+            <dl class="outlook-working">
+                <dt>How</dt>
+                <dd>@item.Method</dd>
+                <dt>But</dt>
+                <dd>@item.Caveat</dd>
+            </dl>
+            <p class="outlook-source"><a href="@item.Url">See the full chart and its source</a></p>
+        </section>
+    }
+}

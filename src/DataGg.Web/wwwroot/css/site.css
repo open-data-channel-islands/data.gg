@@ -821,3 +821,39 @@ thead th { font-size: 0.6875rem; color: var(--label); }
 .hero-photo { margin: 0; }
 .hero-photo img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 @media (max-width: 47.99rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- outlook: where the trends lead ---------- */
+
+.outlook-rules { margin-bottom: 1.5rem; max-width: 46rem; }
+.outlook-nav { margin-bottom: 0.5rem; }
+.outlook-item { padding: 1.5rem 0 2rem; border-top: 2px solid var(--ink); margin-top: 1.5rem; scroll-margin-top: 5rem; }
+.outlook-item h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.1; max-width: 22em; text-wrap: balance; }
+.outlook-item h2 a { color: inherit; text-decoration: none; }
+.outlook-item h3 { margin: 1.25rem 0 0.375rem; font-family: var(--mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
+.outlook-body { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.outlook-number { margin: 0; font-size: clamp(2.75rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.outlook-number-label { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--ink-2); }
+.outlook-text ul { margin: 0; padding-left: 1.125rem; }
+.outlook-text li { margin-bottom: 0.25rem; }
+.outlook-projection { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.outlook-none { margin: 1.25rem 0 0; color: var(--ink-2); }
+.outlook-figure { margin: 0; }
+.outlook-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.outlook-chart polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.outlook-history { stroke: var(--series-1); stroke-width: 3; }
+.outlook-projected { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 2 7; }
+.outlook-projected-second { stroke: var(--series-4); }
+.outlook-dot { fill: var(--surface); stroke: var(--series-1); stroke-width: 3; }
+.outlook-zero { stroke: var(--line-strong); stroke-width: 1; }
+.outlook-chart text { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+.outlook-chart .outlook-value { font-family: var(--font); font-size: 13px; font-weight: 600; fill: var(--ink); }
+.outlook-figure figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.outlook-key::before { content: ""; display: inline-block; width: 1.5rem; margin-right: 0.5rem; vertical-align: middle; border-top: 3px solid var(--series-1); }
+.outlook-key-projected::before { border-top: 3px dotted var(--ink); }
+.outlook-working { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.375rem 1rem; margin: 1.5rem 0 0; max-width: 46rem; font-size: 0.9375rem; }
+.outlook-working dt { font-family: var(--mono); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); padding-top: 0.2rem; }
+.outlook-working dd { margin: 0; color: var(--ink-2); }
+.outlook-source { margin: 0.75rem 0 0; font-size: 0.875rem; }
+.outlook-lesson { border-top-color: var(--granite); }
+.outlook-lesson .eyebrow { color: var(--granite); }
+@media (max-width: 47.99rem) { .outlook-body { grid-template-columns: minmax(0, 1fr); } }
