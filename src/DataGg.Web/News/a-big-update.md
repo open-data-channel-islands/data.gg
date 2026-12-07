@@ -1,7 +1,7 @@
 ---
 title: The biggest update data.gg has had in years
-date: 2026-12-05
-summary: New data, a new look, a quiz, a 3D map, PDF reports, charts you can put on your own website, and a tidy-up of everything that had gone out of date.
+date: 2026-12-06
+summary: New data, a new look and logo, a quiz, a 3D map, PDF reports, charts you can put on your own website, and a tidy-up of everything that had gone out of date.
 ---
 
 data.gg had been left alone for far too long. Some of the figures were years old, the charts were showing their age and the phone apps had fallen behind. Over the last few weeks nearly all of it has been rebuilt. Here is what has changed.
@@ -23,6 +23,7 @@ Not everything could be rescued. Some figures simply stopped being published, su
 ## A new look, and charts you can use
 
 - The whole site has been redesigned, with a dark theme and pages that work properly on a phone.
+- data.gg has a brand for the first time, designed by [Segment](https://segment.gg/): a sticker logo with a gold square for the full stop, a new set of colours and type, and a line that says what the site is for. Guernsey, in numbers.
 - Every chart has been rebuilt. Each one names its source, says how recent its data is, and can be shared with a link.
 - You can see the numbers behind any chart as a table and download them as CSV.
 - Any chart can be saved as part of a [PDF report](/Report). Pick the topics, datasets and years you want, or take the whole lot: about 270 pages of figures, charts and tables.
@@ -39,7 +40,7 @@ The [quiz](/Quiz) asks ten questions drawn fresh from the data every time you pl
 
 ## Flights and sailings on your phone
 
-The Guernsey Flights and Guernsey Sailings apps have moved out of the app stores and into the site. Open [Flights](/Flights) or [Sailings](/Sailings) on your phone, add it to your home screen and it behaves like an app. You can track a flight or a sailing and, while the board is open, it will tell you when it has landed or docked.
+The Guernsey Flights and Guernsey Sailings apps have moved out of the app stores and into the site. Open [Flights](/Flights) or [Sailings](/Sailings) on your phone, add it to your home screen and it behaves like an app. You can track a flight or a sailing and, while the board is open, it will tell you when it has landed or docked. Both have new icons to match the new look.
 
 ## For developers
 
@@ -48,7 +49,7 @@ Every dataset is still free to use as JSON or CSV through the [API](/Developers)
 Three things make the data easier to use:
 
 - The [starter kit](/Developers/Start) gets you to a first chart in five minutes, with snippets to copy for JavaScript, Python and Google Sheets, and steps for Make and Zapier if you would rather not write code.
-- [Embeds](/Developers/Embed) put a live chart or a single figure on your own website with one line. A blog, a school site or a business page can show the latest house price or bus numbers, and it updates by itself.
+- [Embeds](/Developers/Embed) put a live chart or a single figure on your own website with one line. A blog, a school site or a business page can show the latest house price or bus numbers, and it updates by itself. If you build something with the data, there is a "Built with data.gg" badge on the same page to show where your numbers come from.
 - The [MCP server](/Developers/Mcp) lets AI assistants such as Claude look figures up on data.gg, with the period they cover and where they came from, instead of guessing.
 
 ## What next
