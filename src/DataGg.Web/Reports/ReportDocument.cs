@@ -35,6 +35,15 @@ public static class ReportDocument
         QuestPDF.Settings.ThrowOnMissingTextGlyphs = false;
     }
 
+    /// <summary>
+    /// Lets a long unbroken value, such as a web address, wrap inside a table cell by adding invisible break points
+    /// after its slashes, dots and dashes. Without them a cell wider than its column stops the whole document laying out.
+    /// </summary>
+    private static string Breakable(string text) =>
+        string.IsNullOrEmpty(text) || text.Length < 18 || text.Contains(' ')
+            ? text
+            : System.Text.RegularExpressions.Regex.Replace(text, @"([/._\-?=&])", "$1​");
+
     public static byte[] Generate(ReportModel model)
     {
         return Document.Create(document =>
@@ -340,8 +349,9 @@ public static class ReportDocument
 
     private static void Chart(IContainer container, ReportChart chart)
     {
-        // a chart taller than a page cannot be kept whole, so it is scaled to fit one instead
-        const float tallest = 640;
+        // a chart that would not fit a page along with its heading and note cannot be kept whole, so it is scaled
+        // into a fixed height instead
+        const float tallest = 580;
         var fits = chart.Height <= tallest;
 
         (fits ? container.ShowEntire() : container).Column(column =>
@@ -413,7 +423,7 @@ public static class ReportDocument
                             foreach (var i in part)
                             {
                                 var cell = header.Cell().Background(AccentSoft).BorderBottom(0.75f).BorderColor(Accent).Padding(3).AlignBottom();
-                                (table.Numeric[i] ? cell.AlignRight() : cell).Text(table.Columns[i]).Bold().FontSize(TableSize).LineHeight(1.1f);
+                                (table.Numeric[i] ? cell.AlignRight() : cell).Text(Breakable(table.Columns[i])).Bold().FontSize(TableSize).LineHeight(1.1f);
                             }
                         });
 
@@ -422,7 +432,7 @@ public static class ReportDocument
                             foreach (var i in part)
                             {
                                 var cell = grid.Cell().BorderBottom(0.5f).BorderColor(Rule).PaddingVertical(2).PaddingHorizontal(3);
-                                (table.Numeric[i] ? cell.AlignRight() : cell).Text(row[i]).FontSize(TableSize).LineHeight(1.1f);
+                                (table.Numeric[i] ? cell.AlignRight() : cell).Text(Breakable(row[i])).FontSize(TableSize).LineHeight(1.1f);
                             }
                         }
                     });

@@ -123,6 +123,8 @@ public class GuernseyDb
             ElectionsResults = await GetElectionsResults(),
             ElectionsTurnout = await GetElectionsTurnout(),
             ElectionsReferendum = await GetElectionsReferendum(),
+            DeputiesVoting = await GetDeputiesVoting(),
+            DeputiesMeetings = await GetDeputiesMeetings(),
             BenefitsClaimants = await GetBenefitsClaimants(),
             BenefitsExpenditure = await GetBenefitsExpenditure(),
             BenefitsInsuranceFund = await GetBenefitsInsuranceFund(),
@@ -654,6 +656,18 @@ public class GuernseyDb
     {
         var json = await ReadJson("elections/referendum.json");
         return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Elections.Referendum[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Deputies.Voting[]> GetDeputiesVoting()
+    {
+        var json = await ReadJson("deputies/voting.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Deputies.Voting[]>(json);
+    }
+
+    public async Task<DataGg.Core.Guernsey.Deputies.Meetings[]> GetDeputiesMeetings()
+    {
+        var json = await ReadJson("deputies/meetings.json");
+        return JsonSerializer.Deserialize<DataGg.Core.Guernsey.Deputies.Meetings[]>(json);
     }
 
     public async Task<DataGg.Core.Guernsey.Benefits.Claimants[]> GetBenefitsClaimants()

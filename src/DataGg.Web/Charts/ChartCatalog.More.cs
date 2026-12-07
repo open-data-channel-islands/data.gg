@@ -23,6 +23,10 @@ public static partial class ChartCatalog
         ["elections-turnout"] = ElectionsTurnout,
         ["elections-roll"] = ElectionsRoll,
         ["elections-referendum"] = ElectionsReferendum,
+        ["deputies-present"] = DeputiesPresent,
+        ["deputies-votes"] = DeputiesVotes,
+        ["deputies-meeting-absence"] = DeputiesMeetingAbsence,
+        ["deputies-meeting-votes"] = DeputiesMeetingVotes,
         ["benefits-pension"] = BenefitsPension,
         ["benefits-claimants"] = BenefitsClaimants,
         ["benefits-expenditure"] = BenefitsExpenditure,
@@ -354,6 +358,102 @@ public static partial class ChartCatalog
             ],
             Note = "Voters ranked the options. The least popular was removed each round and its votes passed on, until option A beat option C by 6,017 votes to 5,448. Turnout was 45.1%.",
             DataFiles = ["elections/referendum.json"]
+        };
+    }
+
+    // ---- deputies ----
+
+    private static ChartSpec DeputiesPresent(DataCache data)
+    {
+        var rows = data.DeputiesVoting.Where(r => r.Current).OrderByDescending(r => r.PresentPercent).ThenBy(r => r.Name).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Votes each sitting member was present for",
+            Kind = "bar",
+            XType = "category",
+            XTitle = "Member",
+            Categories = rows.Select(r => r.Name).ToArray(),
+            YTitle = "Share of their recorded votes",
+            Suffix = "%",
+            Decimals = 1,
+            Series = [new ChartSeries { Name = "Present", Data = rows.Select(r => (object)r.PresentPercent).ToList() }],
+            Note = "The share of each member's recorded votes where they were not marked absent, for members with a vote at the latest meeting. "
+                + "Members are absent for many reasons, including illness and States business, and those elected in 2025 have far fewer votes behind their figure. "
+                + "The data file lists former members too.",
+            DataFiles = ["deputies/voting.json"]
+        };
+    }
+
+    private static ChartSpec DeputiesVotes(DataCache data)
+    {
+        var rows = data.DeputiesVoting.Where(r => r.Current).OrderBy(r => r.Name.Split(' ')[^1]).ThenBy(r => r.Name).ToList();
+        List<object> Share(Func<DataGg.Core.Guernsey.Deputies.Voting, long> count) =>
+            rows.Select(r => (object)Math.Round(100.0 * count(r) / r.Votes, 1)).ToList();
+
+        return new ChartSpec
+        {
+            Title = "How each sitting member voted",
+            Kind = "bar",
+            Stacked = true,
+            XType = "category",
+            XTitle = "Member",
+            Categories = rows.Select(r => r.Name).ToArray(),
+            YTitle = "Share of their recorded votes",
+            Suffix = "%",
+            Decimals = 1,
+            Series =
+            [
+                new ChartSeries { Name = "Pour", Data = Share(r => r.Pour) },
+                new ChartSeries { Name = "Contre", Data = Share(r => r.Contre) },
+                new ChartSeries { Name = "Ne vote pas", Data = Share(r => r.NeVotePas) },
+                new ChartSeries { Name = "Did not vote", Data = Share(r => r.DidNotVote) },
+                new ChartSeries { Name = "Absent", Data = Share(r => r.Absent) }
+            ],
+            Note = "Pour is for and contre is against. Ne vote pas is a formal abstention. Did not vote and absent are repeated as the States records them. "
+                + "The data file has the counts behind each share.",
+            DataFiles = ["deputies/voting.json"]
+        };
+    }
+
+    private static string MeetingLabel(DataGg.Core.Guernsey.Deputies.Meetings row) =>
+        DateTime.ParseExact(row.Date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).ToString("d MMM yyyy", Gb);
+
+    private static ChartSpec DeputiesMeetingAbsence(DataCache data)
+    {
+        var rows = data.DeputiesMeetings.OrderBy(r => r.Date).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Absences at each States meeting",
+            Kind = "column",
+            XType = "category",
+            XTitle = "Meeting",
+            Categories = rows.Select(MeetingLabel).ToArray(),
+            YTitle = "Share of individual votes marked absent",
+            Suffix = "%",
+            Decimals = 1,
+            Series = [new ChartSeries { Name = "Absent", Data = rows.Select(r => (object)r.AbsentPercent).ToList() }],
+            Note = "Every member's vote on every proposition at the meeting, and the share of those marked absent. Meetings can run over several days.",
+            DataFiles = ["deputies/meetings.json"]
+        };
+    }
+
+    private static ChartSpec DeputiesMeetingVotes(DataCache data)
+    {
+        var rows = data.DeputiesMeetings.OrderBy(r => r.Date).ToList();
+
+        return new ChartSpec
+        {
+            Title = "Recorded votes held at each States meeting",
+            Kind = "column",
+            XType = "category",
+            XTitle = "Meeting",
+            Categories = rows.Select(MeetingLabel).ToArray(),
+            YTitle = "Votes held",
+            Series = [new ChartSeries { Name = "Votes held", Data = rows.Select(r => (object)r.VotesHeld).ToList() }],
+            Note = "Propositions put to a recorded electronic vote. Electronic voting records begin on 7 September 2022.",
+            DataFiles = ["deputies/meetings.json"]
         };
     }
 

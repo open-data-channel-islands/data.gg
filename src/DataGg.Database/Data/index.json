@@ -258,6 +258,42 @@
     ]
   },
   {
+    "Name": "Deputies",
+    "Stub": "Deputies",
+    "Desc": "How members of the States of Deliberation voted, and how often they were there, since September 2022",
+    "Image": "i-895-user-group-2x",
+    "ComingSoon": false,
+    "ShowOnSite": true,
+    "DataSets": [
+      {
+        "Name": "Voting",
+        "Stub": "Voting",
+        "Desc": "Every member, their photo and how they voted across all recorded votes",
+        "Filename": "deputies/voting.json",
+        "Live": false,
+        "Source": "https://statesvoting-records.gov.gg/",
+        "Stale": null,
+        "Unit": "Votes",
+        "Notes": "Counted from the States' electronic voting records, which begin on 7 September 2022. Each row is one member and every recorded vote they have an entry for. Pour is for, contre is against and ne vote pas is a formal abstention; did not vote and absent are repeated as recorded. Present percent is the share of a member's votes where they were not marked absent. Members are absent for many reasons, including illness and States business. Current is true for members with a vote at the latest meeting. Ten votes in July and September 2025 are in the States' totals but against no listed member, so they are in the meetings data and not here. Photos are copies of the members' official photos from the same records.",
+        "Updated": "2026-12-07T18:30:00",
+        "DataTo": "2026-11-25"
+      },
+      {
+        "Name": "Meetings",
+        "Stub": "Meetings",
+        "Desc": "Each meeting of the States of Deliberation: votes held and how members voted",
+        "Filename": "deputies/meetings.json",
+        "Live": false,
+        "Source": "https://statesvoting-records.gov.gg/",
+        "Stale": null,
+        "Unit": "Votes",
+        "Notes": "Votes held is the number of propositions put to a recorded vote. The other columns add up every member's vote on those propositions, from the totals the States publishes for each one. Two meetings whose dates were mistyped at the source (21 February 2024 and 25 September 2024) are dated by the day their voting opened.",
+        "Updated": "2026-12-07T18:30:00",
+        "DataTo": "2026-11-25"
+      }
+    ]
+  },
+  {
     "Name": "Elections",
     "Stub": "Elections",
     "Desc": "General election results and turnout since 2004",

@@ -23,18 +23,26 @@
 
 <div class="container">
 
-    @if (Model.News != null)
+    @if (Model.News.Count > 0)
     {
         <aside class="news-home" aria-label="News">
-            <span class="badge">News</span>
-            <div>
-                <a class="news-home-title" href="/News/@Model.News.Slug">@Model.News.Title</a>
-                <span class="news-date"><time datetime="@Model.News.Date.ToString("yyyy-MM-dd")">@Model.News.Date.ToString("d MMMM yyyy")</time></span>
-                @if (Model.News.Summary.Length > 0)
-                {
-                    <p>@Model.News.Summary <a href="/News/@Model.News.Slug">Read more<span class="visually-hidden">: @Model.News.Title</span></a></p>
-                }
+            <div class="news-home-head">
+                <span class="badge">News</span>
+                <a href="/News">All news</a>
             </div>
+            <ul class="news-home-list">
+                @foreach (var article in Model.News)
+                {
+                    <li>
+                        <span class="news-date"><time datetime="@article.Date.ToString("yyyy-MM-dd")">@article.Date.ToString("d MMMM yyyy")</time></span>
+                        <a class="news-home-title" href="/News/@article.Slug">@article.Title</a>
+                        @if (article.Summary.Length > 0)
+                        {
+                            <p>@article.Summary</p>
+                        }
+                    </li>
+                }
+            </ul>
         </aside>
     }
 

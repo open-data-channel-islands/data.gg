@@ -1,0 +1,107 @@
+@using System.Globalization
+@inject DataGg.Web.Services.CacheManager CacheManager
+@{
+    // Photo cards for the Deputies topic: every member, how they voted and how often they were there.
+    var members = CacheManager.DataCache.IsCached
+        ? (await CacheManager.DataCache.Get()).DeputiesVoting?.ToList() ?? []
+        : [];
+    var gb = CultureInfo.GetCultureInfo("en-GB");
+    string Day(string date) => DateTime.ParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture).ToString("d MMMM yyyy", gb);
+    string Width(long count, long votes) => (100.0 * count / votes).ToString("0.##", CultureInfo.InvariantCulture);
+}
+
+@if (members.Count > 0)
+{
+    <section class="deputies" id="members" data-deputies>
+        <h2><a href="#members">Members</a></h2>
+        <p class="muted">
+            Every member with a recorded electronic vote since @Day(members.Min(m => m.FirstVote)), from the
+            <a href="https://statesvoting-records.gov.gg/">States' voting records</a>.
+            "Present" is the share of a member's votes where they were not marked absent. Members are absent for many reasons,
+            including illness and States business, so read it alongside the full breakdown.
+        </p>
+
+        <div class="deputies-tools">
+            <label>
+                Sort by
+                <select data-deputies-sort>
+                    <option value="name">Name</option>
+                    <option value="present">Present, highest first</option>
+                    <option value="absent">Present, lowest first</option>
+                    <option value="votes">Votes recorded</option>
+                </select>
+            </label>
+            <label><input type="checkbox" data-deputies-former /> Show former members</label>
+        </div>
+
+        <ul class="deputies-key" aria-hidden="true">
+            <li class="vote-pour">Pour</li>
+            <li class="vote-contre">Contre</li>
+            <li class="vote-abstain">Ne vote pas</li>
+            <li class="vote-none">Did not vote</li>
+            <li class="vote-absent">Absent</li>
+        </ul>
+
+        <ul class="deputy-list">
+            @foreach (var member in members)
+            {
+                <li class="deputy@(member.Current ? "" : " deputy-former")" data-name="@member.Name.Split(' ')[^1] @member.Name"
+                    data-present="@member.PresentPercent.ToString(CultureInfo.InvariantCulture)" data-votes="@member.Votes" hidden="@(member.Current ? null : "hidden")">
+                    <img src="@member.Photo" alt="" width="160" height="160" loading="lazy" />
+                    <div class="deputy-text">
+                        <h3>@member.Name</h3>
+                        <p class="deputy-present"><strong>@member.PresentPercent.ToString("0.#", gb)%</strong> present</p>
+                        <p class="deputy-meta">
+                            @member.Votes.ToString("N0", gb) votes
+                            @if (!member.Current)
+                            {
+                                <span>· last vote @Day(member.LastVote)</span>
+                            }
+                        </p>
+                        <div class="deputy-bar" role="img"
+                             aria-label="Pour @member.Pour, contre @member.Contre, ne vote pas @member.NeVotePas, did not vote @member.DidNotVote, absent @member.Absent">
+                            <span class="vote-pour" style="width:@Width(member.Pour, member.Votes)%" title="Pour: @member.Pour.ToString("N0", gb)"></span>
+                            <span class="vote-contre" style="width:@Width(member.Contre, member.Votes)%" title="Contre: @member.Contre.ToString("N0", gb)"></span>
+                            <span class="vote-abstain" style="width:@Width(member.NeVotePas, member.Votes)%" title="Ne vote pas: @member.NeVotePas.ToString("N0", gb)"></span>
+                            <span class="vote-none" style="width:@Width(member.DidNotVote, member.Votes)%" title="Did not vote: @member.DidNotVote.ToString("N0", gb)"></span>
+                            <span class="vote-absent" style="width:@Width(member.Absent, member.Votes)%" title="Absent: @member.Absent.ToString("N0", gb)"></span>
+                        </div>
+                        <p class="deputy-counts">
+                            @member.Pour.ToString("N0", gb) pour · @member.Contre.ToString("N0", gb) contre · @member.NeVotePas.ToString("N0", gb) ne vote pas ·
+                            @member.DidNotVote.ToString("N0", gb) did not vote · @member.Absent.ToString("N0", gb) absent
+                        </p>
+                        <p class="deputy-link"><a href="@member.Profile">Every vote<span class="visually-hidden"> by @member.Name</span></a></p>
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <script>
+        (function () {
+            var root = document.querySelector('[data-deputies]');
+            if (!root) return;
+            var list = root.querySelector('.deputy-list');
+            var sort = root.querySelector('[data-deputies-sort]');
+            var former = root.querySelector('[data-deputies-former]');
+
+            function apply() {
+                var items = Array.prototype.slice.call(list.children);
+                var by = sort.value;
+                items.sort(function (a, b) {
+                    if (by === 'present') return b.dataset.present - a.dataset.present || a.dataset.name.localeCompare(b.dataset.name);
+                    if (by === 'absent') return a.dataset.present - b.dataset.present || a.dataset.name.localeCompare(b.dataset.name);
+                    if (by === 'votes') return b.dataset.votes - a.dataset.votes || a.dataset.name.localeCompare(b.dataset.name);
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                });
+                items.forEach(function (item) {
+                    item.hidden = item.classList.contains('deputy-former') && !former.checked;
+                    list.appendChild(item);
+                });
+            }
+
+            sort.addEventListener('change', apply);
+            former.addEventListener('change', apply);
+        })();
+    </script>
+}

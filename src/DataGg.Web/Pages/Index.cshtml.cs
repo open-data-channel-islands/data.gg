@@ -23,8 +23,10 @@ public class IndexModel : PageModel
     /// <summary>One quiz question that stays the same all day.</summary>
     public QuizQuestion Daily { get; set; }
 
-    /// <summary>The newest news article, if there is one.</summary>
-    public NewsArticle News { get; set; }
+    /// <summary>The newest news articles, newest first.</summary>
+    public List<NewsArticle> News { get; set; } = [];
+
+    private const int NewsCount = 3;
 
     public IndexModel(CacheManager cacheManager, NewsService news)
     {
@@ -34,7 +36,7 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        News = _news.Articles.FirstOrDefault();
+        News = _news.Articles.Take(NewsCount).ToList();
 
         if (_cacheManager.DataCategories.IsCached)
         {

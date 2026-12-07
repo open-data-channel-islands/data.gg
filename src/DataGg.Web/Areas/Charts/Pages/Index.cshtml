@@ -22,9 +22,15 @@
 }
 else
 {
+    var isDeputies = string.Equals(Model.Stub, "Deputies", StringComparison.OrdinalIgnoreCase);
+
     @if (Model.ChartPage.Sections.Length > 1)
     {
         <ul class="chart-nav" aria-label="Charts on this page">
+            @if (isDeputies)
+            {
+                <li><a href="#members">Members</a></li>
+            }
             @foreach (var part in Model.Current)
             {
                 <li><a href="#@part.Id">@part.Heading</a></li>
@@ -40,6 +46,12 @@ else
         <a href="/report.pdf?t=@Model.Stub" class="button button-small">Download this topic as a PDF</a>
         <a href="/Report?t=@Model.Stub">Choose what goes in it</a>
     </p>
+
+    @if (isDeputies)
+    {
+        @* photo cards for every member, above the charts *@
+        @await Html.PartialAsync("_DeputyCards")
+    }
 
     @foreach (var part in Model.Current)
     {

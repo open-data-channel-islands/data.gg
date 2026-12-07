@@ -101,6 +101,8 @@ public class DataCache
     public IEnumerable<DataGg.Core.Guernsey.Elections.Results> ElectionsResults { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Elections.Turnout> ElectionsTurnout { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Elections.Referendum> ElectionsReferendum { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Deputies.Voting> DeputiesVoting { get; init; }
+    public IEnumerable<DataGg.Core.Guernsey.Deputies.Meetings> DeputiesMeetings { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Benefits.Claimants> BenefitsClaimants { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Benefits.Expenditure> BenefitsExpenditure { get; init; }
     public IEnumerable<DataGg.Core.Guernsey.Benefits.InsuranceFund> BenefitsInsuranceFund { get; init; }

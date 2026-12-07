@@ -663,6 +663,26 @@ namespace DataGg.Test
         }
 
         [TestMethod]
+        public async Task DeputiesVoting()
+        {
+            var rows = await _guernseyDb.GetDeputiesVoting();
+
+            Assert.IsTrue(rows.Length > 0);
+            foreach (var row in rows)
+            {
+                Assert.AreEqual(row.Votes, row.Pour + row.Contre + row.NeVotePas + row.DidNotVote + row.Absent, row.Name);
+            }
+        }
+
+        [TestMethod]
+        public async Task DeputiesMeetings()
+        {
+            var rows = await _guernseyDb.GetDeputiesMeetings();
+
+            Assert.IsTrue(rows.Length > 0);
+        }
+
+        [TestMethod]
         public async Task ElectionsResults()
         {
             var rows = await _guernseyDb.GetElectionsResults();

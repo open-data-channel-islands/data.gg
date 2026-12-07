@@ -503,6 +503,24 @@ namespace DataGg.Web.Controllers
         }
 
         [HttpGet]
+        [Route("deputies/voting")]
+        [Route("deputies/voting.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Deputies.Voting>> DeputiesVoting()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.DeputiesVoting;
+        }
+
+        [HttpGet]
+        [Route("deputies/meetings")]
+        [Route("deputies/meetings.json")]
+        public async Task<IEnumerable<DataGg.Core.Guernsey.Deputies.Meetings>> DeputiesMeetings()
+        {
+            var dataCache = await _cacheManager.DataCache.Get();
+            return dataCache.DeputiesMeetings;
+        }
+
+        [HttpGet]
         [Route("elections/results")]
         [Route("elections/results.json")]
         public async Task<IEnumerable<DataGg.Core.Guernsey.Elections.Results>> ElectionsResults()

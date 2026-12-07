@@ -51,6 +51,12 @@ public static class ChartPages
             new ChartSection("btec", "BTEC grades", "education-btec"),
             new ChartSection("students-in-uk", "Students studying in the UK", "education-students-in-uk")),
 
+        ["Deputies"] = new("Deputies",
+            new ChartSection("present", "Present for votes", "deputies-present"),
+            new ChartSection("votes", "How members voted", "deputies-votes"),
+            new ChartSection("meeting-absence", "Absences by meeting", "deputies-meeting-absence"),
+            new ChartSection("meeting-votes", "Votes held by meeting", "deputies-meeting-votes")),
+
         ["Elections"] = new("Elections",
             new ChartSection("turnout", "Turnout", "elections-turnout"),
             new ChartSection("roll", "Electoral roll and voters", "elections-roll"),
