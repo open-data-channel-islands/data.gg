@@ -15,15 +15,8 @@ namespace DataGg.Web.Pages
                 return NotFound();
 
             Demo = !string.IsNullOrEmpty(mode);
-            if (Demo)
-            {
-                Breadcrums.Add(new Breadcrum("Santa radar", "/Santa"));
-                Breadcrums.Add(new Breadcrum("Quick run", string.Empty));
-            }
-            else
-            {
-                Breadcrums.Add(new Breadcrum("Santa radar", string.Empty));
-            }
+            // the same on both pages: nothing on the demo says it is the quick run
+            Breadcrums.Add(new Breadcrum("Santa radar", string.Empty));
 
             return Page();
         }

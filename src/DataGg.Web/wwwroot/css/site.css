@@ -931,3 +931,4 @@ thead th { font-size: 0.6875rem; color: var(--label); }
 .santa-stops li.is-current { border-color: #c81d32; box-shadow: 0 0 0 1px #c81d32; }
 .santa-stops li.is-visited { color: #10202c; background: #ffc74d; border-color: #ffc74d; }
 .santa-stops li.is-visited::before { content: "\2713  "; color: inherit; }
+.santa-small-print { font-size: 0.875rem; color: var(--ink-2); }

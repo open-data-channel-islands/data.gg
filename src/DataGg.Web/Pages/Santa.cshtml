@@ -9,15 +9,16 @@
 
 @if (Model.Demo)
 {
-    <h2>The whole night in two and a half minutes</h2>
-    <p class="lead">Santa's round of the Bailiwick, played quickly and on a loop. The live radar is at <a href="/Santa">data.gg/Santa</a>.</p>
+    @* Nothing on this page says it is the quick run, so a parent can play it whenever suits them. *@
+    <h2>Where is Santa?</h2>
+    <p class="lead">The radar is following the sleigh round Alderney, Sark, Herm and the ten Guernsey parishes.</p>
 }
 else
 {
     <h2>Where is Santa?</h2>
     <p class="lead">
-        From 5pm on Christmas Eve the radar follows the sleigh on its way round Alderney, Sark, Herm and the ten Guernsey parishes.
-        Until then it plays a preview of the night.
+        From 5pm on Christmas Eve the radar follows the sleigh round Alderney, Sark, Herm and the ten Guernsey parishes as Santa checks
+        who is asleep. He only lands once everyone is in bed, so the presents come at midnight.
     </p>
 }
 
@@ -27,7 +28,7 @@ else
         <button type="button" class="button button-small" data-island-reset>Reset view</button>
     </div>
     <div class="table-actions">
-        <button type="button" class="button button-small button-primary" data-santa-replay hidden>&#9654; Watch the whole night in 2 minutes</button>
+        <button type="button" class="button button-small button-primary" data-santa-replay hidden>&#9654; See what happened in the night</button>
         <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
     </div>
 </div>
@@ -64,14 +65,21 @@ else
 
 <p class="muted" data-santa-count-note></p>
 
+<p>Drag to turn the islands, and scroll or pinch to zoom. Turn off <strong>Follow the sleigh</strong> to look around on your own.</p>
+
 <div class="prose">
-    <p>
-        <strong>What is real and what is not.</strong> The sleigh's route and timings are made up for fun. On the night everyone looking at this page
-        sees the sleigh in the same place at the same moment; before then, and whenever it says Preview, it is the whole night played quickly. The map is the same one as the <a href="/Maps">3D map</a>, with snow that the weather
-        has not promised. The one real figure is the count of islanders, which adds up the
-        <a href="/Charts/Population">population of each parish</a> as the sleigh visits it.
-    </p>
-    <p>Drag to turn the islands, and scroll or pinch to zoom. Turn off <strong>Follow the sleigh</strong> to look around on your own.</p>
+    <h2>How the radar works</h2>
+    <ul>
+        <li><strong>From 5pm on Christmas Eve</strong> Santa flies round the islands, checking who is asleep.</li>
+        <li><strong>He only lands when everyone is in bed.</strong> That is why the presents come at midnight.</li>
+        <li><strong>A parish turns gold</strong> when he has been. The radar counts the islanders as he goes, using the <a href="/Charts/Population">number of people living in each parish</a>.</li>
+        <li><strong>On Christmas morning</strong> you can watch what happened while you were asleep.</li>
+@if (!Model.Demo)
+{
+        <li><strong>The reindeer practise all year.</strong> <a href="/Santa/Demo">Watch a training flight</a>.</li>
+}
+    </ul>
+    <p class="santa-small-print">Small print: this radar only works for children Santa likes.</p>
 </div>
 
 <p class="muted">

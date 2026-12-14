@@ -26,10 +26,12 @@ const STOPS = [
 const WAY_IN = [-2.06, 49.80], WAY_OUT = [-2.86, 49.53]; // from the north-east, away to the west
 const HOUR = 3600000;
 // Christmas Eve in Guernsey time, which in December is the same as UTC
-const SCOUT_HOUR = 17, SCOUT_HOURS = 2, DELIVER_HOUR = 23, DELIVER_HOURS = 1.5;
-const SCOUT_LAP = 5 * 60000;         // a practice pass takes five minutes, then goes round again
+// From 5pm to 9pm the sleigh goes round checking who is asleep, and it only delivers at midnight: nobody who is
+// still up sees their own parish done before the presents are there.
+const CHECK_HOUR = 17, CHECK_HOURS = 4, DELIVER_MINUTES = 15;
+const CHECK_LAP = 10 * 60000;        // a lap of the stops takes ten minutes, then goes round again
 const QUICK_RUN = 150, QUICK_REST = 15; // seconds: the whole night played quickly, and the pause before it starts again
-const STOP_HEIGHT = 60, CRUISE_HEIGHT = 320, SCOUT_HEIGHT = 650, FAR_HEIGHT = 1100; // metres
+const STOP_HEIGHT = 60, CRUISE_HEIGHT = 320, CHECK_HEIGHT = 150, FAR_HEIGHT = 1100; // metres; the checking lap flies that much higher
 const UNIT = 7000;                   // metres to one scene unit, as in island.js
 const GOLD = new THREE.Color('#ffc74d');
 
@@ -74,10 +76,10 @@ function start(island) {
     function realAt(ms) {
         let year = new Date(ms).getUTCFullYear();
         if (ms >= Date.UTC(year, 11, 27)) year++; // after Boxing Day it is next year's visit that is counted down to
-        const scout = Date.UTC(year, 11, 24, SCOUT_HOUR), wait = scout + SCOUT_HOURS * HOUR;
-        const deliver = Date.UTC(year, 11, 24, DELIVER_HOUR), done = deliver + DELIVER_HOURS * HOUR;
-        if (ms < scout) return { phase: 'before', until: scout };
-        if (ms < wait) return { phase: 'scout', share: (ms - scout) % SCOUT_LAP / SCOUT_LAP, until: deliver };
+        const check = Date.UTC(year, 11, 24, CHECK_HOUR), wait = check + CHECK_HOURS * HOUR;
+        const deliver = Date.UTC(year, 11, 25), done = deliver + DELIVER_MINUTES * 60000; // midnight
+        if (ms < check) return { phase: 'before', until: check };
+        if (ms < wait) return { phase: 'check', share: (ms - check) % CHECK_LAP / CHECK_LAP, until: deliver };
         if (ms < deliver) return { phase: 'wait', until: deliver };
         if (ms < done) return { phase: 'deliver', share: (ms - deliver) / (done - deliver) };
         return { phase: 'done' };
@@ -123,13 +125,11 @@ function start(island) {
         stop.ground = island.groundAt(stop.lon, stop.lat);
     });
 
-    // The night's flight as a list of legs, each a share of the whole: fly to a stop, then loop over it.
-    const legs = [];
-    (function plan() {
-        const points = [{ lon: WAY_IN[0], lat: WAY_IN[1], height: FAR_HEIGHT }]
-            .concat(STOPS.map(function (stop) { return { lon: stop.lon, lat: stop.lat, height: stop.ground + STOP_HEIGHT }; }))
-            .concat([{ lon: WAY_OUT[0], lat: WAY_OUT[1], height: FAR_HEIGHT }]);
-        const weights = [];
+    /** A flight as a list of legs, each a share of the whole: fly to a stop, then loop over it. */
+    function plan(from, to) {
+        const over = STOPS.map(function (stop) { return { lon: stop.lon, lat: stop.lat, height: stop.ground + STOP_HEIGHT }; });
+        const points = [from || over[over.length - 1]].concat(over).concat(to ? [to] : []);
+        const legs = [], weights = [];
         let total = 0;
         for (let i = 1; i < points.length; i++) {
             const metres = Math.hypot((points[i].lon - points[i - 1].lon) * map.metresPerDegreeLon, (points[i].lat - points[i - 1].lat) * map.metresPerDegreeLat);
@@ -147,10 +147,15 @@ function start(island) {
             }
         }
         legs[legs.length - 1].end = 1;
-    })();
+        return legs;
+    }
+
+    // the delivery run comes in from far off and leaves again; the checking lap ends where it began, so it can go round and round
+    const deliveryLegs = plan({ lon: WAY_IN[0], lat: WAY_IN[1], height: FAR_HEIGHT }, { lon: WAY_OUT[0], lat: WAY_OUT[1], height: FAR_HEIGHT });
+    const checkLegs = plan();
 
     /** Where the sleigh is at a share of the flight: longitude, latitude, height in metres, and what it is doing. */
-    function poseAt(share) {
+    function poseAt(legs, share) {
         const s = Math.min(1, Math.max(0, share));
         let leg = legs[legs.length - 1], visited = 0;
         for (let i = 0; i < legs.length; i++) {
@@ -345,12 +350,11 @@ function start(island) {
         }
     }
 
-    function say(status, next, until, now, preview) {
-        const words = (preview ? 'Preview · ' : '') + status;
-        if (words !== shownStatus) {
-            shownStatus = words;
+    function say(status, next, until, now) {
+        if (status !== shownStatus) {
+            shownStatus = status;
             if (statusText) statusText.textContent = status;
-            if (pill) pill.textContent = words;
+            if (pill) pill.textContent = status;
         }
         if (nextText) nextText.textContent = next;
         if (countdown) countdown.textContent = until ? span(until - now) : '';
@@ -363,8 +367,8 @@ function start(island) {
 
     island.eachFrame(function (frame) {
         const now = clock(), state = phaseAt(now);
-        const flying = state.phase === 'deliver' || state.phase === 'scout';
-        const pose = flying ? poseAt(state.share) : null;
+        const flying = state.phase === 'deliver' || state.phase === 'check';
+        const pose = flying ? poseAt(state.phase === 'check' ? checkLegs : deliveryLegs, state.share) : null;
         const stretch = island.land.scale.y;
         const seconds = Math.min(0.1, (frame - lastFrame) / 1000);
         lastFrame = frame;
@@ -373,7 +377,7 @@ function start(island) {
         if (santaLabel.element) santaLabel.element.style.visibility = flying ? '' : 'hidden';
 
         if (pose) {
-            const metres = state.phase === 'scout' ? Math.max(pose.height, SCOUT_HEIGHT) : pose.height;
+            const metres = pose.height + (state.phase === 'check' ? CHECK_HEIGHT : 0);
             at.copy(island.project(pose.lon, pose.lat, metres));
             santaPoint.copy(at);
             santaPoint.y += 0.012;
@@ -415,7 +419,7 @@ function start(island) {
         const visited = state.phase === 'deliver' ? pose.visited : state.phase === 'done' ? STOPS.length : 0;
         showVisited(visited);
 
-        const nowAt = state.phase === 'deliver' && pose.stop >= 0 ? pose.stop : -1;
+        const nowAt = flying && pose.stop >= 0 ? pose.stop : -1;
         if (nowAt !== current) {
             STOPS.forEach(function (stop, i) { if (stop.item) stop.item.classList.toggle('is-current', i === nowAt); });
             current = nowAt;
@@ -433,28 +437,28 @@ function start(island) {
             }
         }
 
-        if (replayButton) replayButton.hidden = !state.live;
+        // the replay is for the morning after: on the night it would show the presents arriving too soon
+        if (replayButton) replayButton.hidden = !(state.live && state.phase === 'done');
 
-        if (state.preview) {
-            // the quick run: what it is doing, and in the other tile how it relates to the real night
-            const stop = state.phase === 'deliver' && pose.stop >= 0 ? STOPS[pose.stop] : null;
-            say(stop ? (pose.delivering ? 'Delivering in ' : 'Flying to ') + stop.name : 'All delivered. Happy Christmas!',
-                state.replay ? 'The whole night, replayed quickly. Then back to the live radar.'
-                    : state.until ? 'A preview of the night. The real radar starts at 5pm on Christmas Eve, in'
-                    : 'The whole night in two and a half minutes, round and round.',
-                state.until, now, true);
-        } else if (state.phase === 'scout') {
-            say('Sleigh spotted: a practice pass high over the islands', 'Deliveries start once everyone is asleep, in', state.until, now);
+        // The quick run reads just like the real one, so a parent can play it at a time that suits them.
+        // Only the other tile differs: the countdown before the night, and a line about the replay after it.
+        const aside = state.replay ? 'What happened in the night, played back quickly.'
+            : state.preview && state.until ? 'The radar goes live at 5pm on Christmas Eve, in' : null;
+
+        if (state.phase === 'check') {
+            say((pose.delivering ? 'Checking who is asleep in ' : 'Flying to ') + STOPS[pose.stop].name,
+                'Santa cannot land until everyone is in bed. Deliveries start at midnight, in', state.until, now);
         } else if (state.phase === 'wait') {
-            say('Above the clouds, waiting for bedtime', 'Deliveries start once everyone is asleep, in', state.until, now);
+            say('Waiting above the clouds until the islands are asleep', 'Deliveries start at midnight, in', state.until, now);
         } else if (state.phase === 'done') {
-            say('All delivered. Happy Christmas!', 'Every stop visited. See you next year.', null, now);
+            say('All delivered. Happy Christmas!', aside || (state.preview ? 'Every stop visited.' : 'Every stop visited. See you next year.'), state.until, now);
         } else if (pose.stop < 0) {
-            say('All delivered, and away to the west', 'Every stop visited.', null, now);
+            say('All delivered, and away to the west', aside || 'Every stop visited.', state.until, now);
         } else {
             const stop = STOPS[pose.stop], after = STOPS[pose.stop + 1];
             say((pose.delivering ? 'Delivering in ' : 'Flying to ') + stop.name,
-                pose.delivering ? (after ? 'Next stop: ' + after.name : 'Last stop of the night') : 'Stop ' + (pose.stop + 1) + ' of ' + STOPS.length, null, now);
+                aside || (pose.delivering ? (after ? 'Next stop: ' + after.name : 'Last stop of the night') : 'Stop ' + (pose.stop + 1) + ' of ' + STOPS.length),
+                state.until, now);
         }
     });
 }
