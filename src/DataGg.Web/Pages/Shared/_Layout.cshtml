@@ -7,6 +7,9 @@
     var description = ViewData[Seo.DescriptionKey] as string ?? Seo.DefaultDescription;
     var robots = ViewData[Seo.RobotsKey] as string;
 
+    // The Santa radar is in the menu for December only.
+    var december = DateTime.UtcNow.Month == 12;
+
     // Routes ignore case and some pages take query strings, so every page names one address as the real one.
     var canonicalPath = ViewData[Seo.CanonicalKey] as string ?? ViewContext.RouteData.Values["page"] as string ?? path;
     if (canonicalPath == "/Index")
@@ -72,6 +75,10 @@
                     aria-controls="site-nav" aria-expanded="false">Menu</button>
 
             <ul class="site-nav" id="site-nav">
+                @if (december)
+                {
+                    <li><a class="sticker sticker-santa" href="/Santa" aria-current="@Current("/Santa")">Santa</a></li>
+                }
                 <li><a class="sticker" href="/Charts" aria-current="@Current("/Charts")">Explore</a></li>
                 <li><a class="sticker sticker-ink" href="/Quiz" aria-current="@Current("/Quiz")">Quiz</a></li>
                 <li class="nav-more" data-nav-more>
@@ -117,6 +124,10 @@
                 <li><a href="/Quiz">Quiz</a></li>
                 <li><a href="/Developers">Developers</a></li>
                 <li><a href="/Maps">3D Map</a></li>
+                @if (december)
+                {
+                    <li><a href="/Santa">Santa radar</a></li>
+                }
                 <li><a href="/Apps">Apps</a></li>
                 <li><a href="/News">News</a></li>
                 <li><a href="/About">About</a></li>

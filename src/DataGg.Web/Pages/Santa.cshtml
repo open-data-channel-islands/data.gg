@@ -1,0 +1,92 @@
+@page "{mode?}"
+@model SantaModel
+@{
+    Layout = "Shared/_NormalPageLayout.cshtml";
+    ViewData["Title"] = "Santa radar";
+    ViewData[Seo.TitleKey] = "Santa radar for Guernsey - data.gg";
+    ViewData[Seo.DescriptionKey] = "Follow Santa's sleigh over Alderney, Sark, Herm and the ten Guernsey parishes on Christmas Eve, on a snowy 3D map of the Bailiwick.";
+}
+
+@if (Model.Demo)
+{
+    <h2>The whole night in two and a half minutes</h2>
+    <p class="lead">Santa's round of the Bailiwick, played quickly and on a loop. The live radar is at <a href="/Santa">data.gg/Santa</a>.</p>
+}
+else
+{
+    <h2>Where is Santa?</h2>
+    <p class="lead">
+        From 5pm on Christmas Eve the radar follows the sleigh on its way round Alderney, Sark, Herm and the ten Guernsey parishes.
+        Until then it plays a preview of the night.
+    </p>
+}
+
+<div class="island-toolbar">
+    <div class="island-goto" role="group" aria-label="The view">
+        <button type="button" class="button button-small" aria-pressed="true" data-santa-follow>Follow the sleigh</button>
+        <button type="button" class="button button-small" data-island-reset>Reset view</button>
+    </div>
+    <div class="table-actions">
+        <button type="button" class="button button-small button-primary" data-santa-replay hidden>&#9654; Watch the whole night in 2 minutes</button>
+        <button type="button" class="button button-small" data-island-fullscreen>Full screen</button>
+    </div>
+</div>
+
+<input type="hidden" value="2" data-island-height />
+
+<div class="island is-santa" data-island="/meshes/bailiwick/" data-island-night data-santa="@(Model.Demo ? "demo" : "live")">
+    <p class="island-status" data-island-status>Warming up the radar…</p>
+    <div class="island-labels" data-island-labels aria-hidden="true"></div>
+    <div class="santa-pill" data-santa-pill aria-hidden="true"></div>
+    <div class="santa-scope" aria-hidden="true">
+        <span class="santa-scope-sweep"></span>
+        <span class="santa-scope-blip" data-santa-blip hidden></span>
+    </div>
+    <button type="button" class="button button-small island-exit" data-island-exit>Exit full screen</button>
+</div>
+
+<div class="santa-tiles">
+    <div class="santa-tile">
+        <span class="santa-tile-name">Radar</span>
+        <strong data-santa-status role="status">Warming up…</strong>
+    </div>
+    <div class="santa-tile">
+        <span class="santa-tile-name" data-santa-next></span>
+        <strong data-santa-countdown></strong>
+    </div>
+    <div class="santa-tile">
+        <span class="santa-tile-name">Islanders visited</span>
+        <strong data-santa-count>…</strong>
+    </div>
+</div>
+
+<ol class="santa-stops" data-santa-stops aria-label="The stops, in order"></ol>
+
+<p class="muted" data-santa-count-note></p>
+
+<div class="prose">
+    <p>
+        <strong>What is real and what is not.</strong> The sleigh's route and timings are made up for fun. On the night everyone looking at this page
+        sees the sleigh in the same place at the same moment; before then, and whenever it says Preview, it is the whole night played quickly. The map is the same one as the <a href="/Maps">3D map</a>, with snow that the weather
+        has not promised. The one real figure is the count of islanders, which adds up the
+        <a href="/Charts/Population">population of each parish</a> as the sleigh visits it.
+    </p>
+    <p>Drag to turn the islands, and scroll or pinch to zoom. Turn off <strong>Follow the sleigh</strong> to look around on your own.</p>
+</div>
+
+<p class="muted">
+    Terrain: produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018,
+    provided under COPERNICUS by the European Union and ESA; all rights reserved. Roads and parish boundaries:
+    &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence.
+</p>
+
+<!script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@@0.187.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@@0.187.0/examples/jsm/"
+    }
+}
+</!script>
+<script type="module" src="~/js/island.js" asp-append-version="true"></script>
+<script type="module" src="~/js/santa.js" asp-append-version="true"></script>

@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const holder = document.querySelector('[data-island]');
+// data-island-night: a snowy island under the moon, for the Santa radar
+const night = !!holder && holder.hasAttribute('data-island-night');
 const status = document.querySelector('[data-island-status]');
 
 function cssVar(name) {
@@ -34,6 +36,14 @@ const heightColour = ramp([
     [0.45, new THREE.Color('#5c9a4f')],
     [0.80, new THREE.Color('#3f7a45')],
     [1.00, new THREE.Color('#6f6a4f')]
+]);
+
+// The same heights under snow.
+const snowColour = ramp([
+    [0.00, new THREE.Color('#b9c4d0')],
+    [0.06, new THREE.Color('#e4ebf2')],
+    [0.60, new THREE.Color('#f4f7fa')],
+    [1.00, new THREE.Color('#ffffff')]
 ]);
 
 // Parish figures, low to high: one hue, light to dark.
@@ -142,8 +152,9 @@ function start() {
     const boundaries = new THREE.Group(); // parish boundaries, shown with the parish figures
     boundaries.visible = false;
     land.add(boundaries);
-    const mainRoadMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, clippingPlanes: waterline });
-    const minorRoadMaterial = new THREE.LineBasicMaterial({ color: 0xf4ecd6, transparent: true, opacity: 0.6, clippingPlanes: waterline });
+    // at night the roads are the street lights
+    const mainRoadMaterial = new THREE.LineBasicMaterial({ color: night ? 0xffc46b : 0xffffff, clippingPlanes: waterline });
+    const minorRoadMaterial = new THREE.LineBasicMaterial({ color: night ? 0xffb14a : 0xf4ecd6, transparent: true, opacity: night ? 0.45 : 0.6, clippingPlanes: waterline });
     const boundaryMaterial = new THREE.LineBasicMaterial({ color: 0x1c2733, transparent: true, opacity: 0.75, clippingPlanes: waterline });
     const runwayMaterial = new THREE.MeshStandardMaterial({ color: 0x4a5058, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, clippingPlanes: waterline });
     const taxiwayMaterial = new THREE.MeshStandardMaterial({ color: 0x666c74, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, clippingPlanes: waterline });
@@ -161,9 +172,9 @@ function start() {
     function applyTheme() {
         dark = cssVar('color-scheme') === 'dark'
             || getComputedStyle(document.documentElement).colorScheme === 'dark';
-        scene.background = new THREE.Color(cssVar('--surface') || '#ffffff');
+        scene.background = new THREE.Color(night ? '#071224' : cssVar('--surface') || '#ffffff');
         scene.fog = new THREE.Fog(scene.background, 8, 20);
-        sea.material.color.set(dark ? 0x1d4f73 : 0x3d8fc4);
+        sea.material.color.set(night ? 0x0c2a47 : dark ? 0x1d4f73 : 0x3d8fc4);
         wireMaterial.color.set(dark ? 0xffffff : 0x10202c);
         setSun();
     }
@@ -228,6 +239,14 @@ function start() {
 
     /** Puts the sun where it would be at that time on a summer's day: up in the east, round by the south, down in the west. */
     function setSun() {
+        if (night) {
+            // a moon high in the south-east
+            sunDirection.set(0.45, 0.62, 0.64).normalize();
+            sun.color.set(0xa9c2ff);
+            sun.intensity = 1.5;
+            sky.intensity = 0.55;
+            return;
+        }
         const hour = sunInput ? Number(sunInput.value) : 13;
         const day = Math.min(1, Math.max(0, (hour - 5) / 16));
         const bearing = (70 + day * 220) * Math.PI / 180;           // clockwise from north
@@ -318,6 +337,8 @@ function start() {
     const regions = [];
     let map = null;      // what map.json says
     let figures = null;  // the parish figures being shown, or null
+    let parishTint = null; // set by another script: gives a parish number a colour of its own, or nothing
+    const everyFrame = []; // what other scripts want run before each frame is drawn
 
     /** Longitude and latitude to a point in the scene, at a height in metres. */
     function project(lon, lat, metres) {
@@ -504,8 +525,10 @@ function start() {
                     if (value == null) colour.copy(NO_FIGURE);
                     else figureColour((value - figures.low) / ((figures.high - figures.low) || 1), colour);
                 } else {
-                    heightColour(Math.min(1, Math.max(0, region.heights[at] / top)), colour);
+                    (night ? snowColour : heightColour)(Math.min(1, Math.max(0, region.heights[at] / top)), colour);
                 }
+                const tint = parishTint && parishTint(region.parish[at]);
+                if (tint) colour.lerp(tint, 0.55);
                 colours.setXYZ(i, colour.r, colour.g, colour.b);
             }
             colours.needsUpdate = true;
@@ -604,6 +627,15 @@ function start() {
             });
             holder.classList.add('is-ready');
             if (status) status.textContent = '';
+
+            // other scripts on the page (the Santa radar) can draw on the map once it is there
+            holder.island = {
+                scene: scene, camera: camera, controls: controls, land: land, map: map, regions: regions, reduceMotion: reduceMotion,
+                project: project, groundAt: groundAt, addLabel: addLabel, removeLabels: removeLabels,
+                tintParishes: function (tint) { parishTint = tint; paint(); },
+                eachFrame: function (run) { everyFrame.push(run); }
+            };
+            holder.dispatchEvent(new CustomEvent('island-ready'));
         })
         .catch(function () {
             fail('The island could not be loaded.');
@@ -1235,6 +1267,7 @@ function start() {
             tour.positions.getPointAt(share, camera.position);
             tour.targets.getPointAt(share, controls.target);
         }
+        for (let i = 0; i < everyFrame.length; i++) everyFrame[i](now);
         if (!ride) controls.update();
 
         // the sun follows what is being looked at, so its shadows are sharpest there
